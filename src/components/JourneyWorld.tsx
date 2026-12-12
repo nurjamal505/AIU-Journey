@@ -13,10 +13,9 @@ type CatFriend = { id: string; name: string; x: number; y: number; outfit: strin
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const friends: CatFriend[] = [
-  { id: "ak-moor", name: "Ak-Moor", x: 40, y: 91, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
-  { id: "bai-barys", name: "Bai-Barys", x: 60, y: 91, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
-  { id: "kymyz", name: "Kymyz", x: 48, y: 94, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
-  { id: "tumar", name: "Tumar", x: 70, y: 94, outfit: "white kalpak", fur: "#f4f1eb", pattern: "tuxedo", line: "Мрр! Come sit with us for a little campus break. 🐾" },
+  { id: "ak-moor", name: "Ak-Moor", x: 18, y: 72, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
+  { id: "bai-barys", name: "Bai-Barys", x: 82, y: 72, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
+  { id: "kymyz", name: "Kymyz", x: 50, y: 89, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
 ];
 
 function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
@@ -225,14 +224,31 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   }, [move]);
 
   function walkToPlace(place: Place) {
-    const next = place.id === "main" ? { x: 50, y: 77 } : { x: clamp(place.x, 5, 95), y: clamp(place.y + 5, 20, 92) };
+    const destination = { x: clamp(place.x, 7, 93), y: clamp(place.y + 7, 13, 90) };
+    const route = [
+      { x: position.x + (destination.x - position.x) * 0.28, y: position.y + (destination.y - position.y) * 0.28 },
+      { x: position.x + (destination.x - position.x) * 0.68, y: position.y + (destination.y - position.y) * 0.68 },
+      destination,
+    ];
     if (arrivalTimer.current) window.clearTimeout(arrivalTimer.current);
-    setStoryPlace(null); setActivePlace(null); setActiveCat(null); setPosition(next); setWalking(true);
-    arrivalTimer.current = window.setTimeout(() => {
-      setWalking(false); setActivePlace(place); setStoryPlace(place); setJoy(true); window.setTimeout(() => setJoy(false), 1300);
-      setToast("You arrived at " + place.name + ". Your story is waiting here ✨");
-      setSparkle(value => value + 1); playSound("discover");
-    }, 760);
+    setStoryPlace(null); setActivePlace(null); setActiveCat(null); setWalking(true);
+    let step = 0;
+    const advance = () => {
+      const point = route[step];
+      setPosition(point);
+      if (step < route.length - 1) {
+        step += 1;
+        arrivalTimer.current = window.setTimeout(advance, 430);
+      } else {
+        arrivalTimer.current = window.setTimeout(() => {
+          setWalking(false); setActivePlace(place); setStoryPlace(place); setJoy(true);
+          window.setTimeout(() => setJoy(false), 1300);
+          setToast("You arrived at " + place.name + ". Your story is waiting here ✨");
+          setSparkle(value => value + 1); playSound("discover");
+        }, 260);
+      }
+    };
+    arrivalTimer.current = window.setTimeout(advance, 100);
   }
 
   function returnToPath() {
@@ -314,7 +330,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         <div className="world-discoveries"><span>YOUR DISCOVERIES</span><b>🌟 {sparkle} / {campusPlaces.length + friends.length}</b><small>{activeCat ? "Cat friend: "+activeCat.name : activePlace ? activePlace.name : "Find a place or a cat!"}</small></div>
       </footer>
       <div className="world-toybox"><button className={showDecor ? "toybox-toggle active" : "toybox-toggle"} onClick={()=>setShowDecor(value=>!value)}><Flower2 size={16}/> Decorate campus <span>＋</span></button>{showDecor && <div className="toybox-items"><b>Choose a decoration, then tap the map</b>{["🌸","🌷","🍓","🧋","🎀","⭐","🪴","🧸","💌","🐾"].map(item=><button key={item} className={selectedDecor===item?"chosen":""} onClick={()=>setSelectedDecor(value=>value===item?null:item)}>{item}</button>)}<button className="toybox-done" onClick={()=>setSelectedDecor(null)}>Done</button></div>}</div>
-      {storyPlace && <section className="world-story-overlay" role="dialog" aria-modal="true" aria-labelledby="world-story-title" onClick={event => event.stopPropagation()}><div className="world-story-card"><div className={"world-story-art room-scene room-"+storyPlace.id}>
+      {storyPlace && <section key={storyPlace.id} className="world-story-overlay room-opening" role="dialog" aria-modal="true" aria-labelledby="world-story-title" onClick={event => event.stopPropagation()}><div className="world-story-card"><div className={"world-story-art room-scene room-"+storyPlace.id}>
         <div className="room-ceiling-light">✧</div><div className="room-window"><span>☀</span><i>☁</i><b>AIU CAMPUS</b></div>
         <div className="room-wall-clock">◷</div><div className="room-poster"><b>{({main:"WELCOME TO AIU",faculty:"ENGINEERING • CODE • CREATE",library:"READ • LEARN • DISCOVER",gamelab:"GAME DESIGN LAB",student:"STUDENT COMMUNITY",garden:"TAKE A BREATH",international:"GLOBAL OPPORTUNITIES",cafeteria:"CAFÉ • FRIENDS • BREAK",arts:"SKETCH • DESIGN • MAKE",auditorium:"IDEAS ON STAGE","student-services":"HERE TO HELP",sports:"MOVE • PLAY • RESET",residence:"YOUR CAMPUS HOME"} as Record<string,string>)[storyPlace.id] || storyPlace.name.toUpperCase()}</b><span>✦　✧　✦</span></div>
         <div className="room-bookshelf"><i>📚</i><i>📗</i><i>📘</i><i>📙</i><i>📕</i></div>
