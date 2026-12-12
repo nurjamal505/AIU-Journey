@@ -534,3 +534,42 @@
  .room-scene .room-window{border-width:5px}
  .room-scene .room-desk{height:15%}
 }
+
+
+/* ===== Unified campus layout and avatar finishing pass ===== */
+.world-scene{background:#b8d9b0}
+.world-camera .anime-campus-backdrop{background:linear-gradient(180deg,#c8e8f3 0 18%,#dcebd2 18% 100%)!important}
+.world-camera .anime-campus-backdrop:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,#f5f1dc 0 32%,transparent 32.5%),linear-gradient(90deg,#a9d09b22,#fff0 18% 82%,#a9d09b22);pointer-events:none}
+.world-camera .anime-campus-title{top:2.5%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 20px;border:1px solid #fff;border-radius:18px;background:#fffaf0ed;box-shadow:0 5px 18px #5a705533;color:#465c70;letter-spacing:1.2px}
+.world-camera .campus-roads{opacity:1;z-index:1}
+.world-camera .campus-plaza{left:50%;top:49%;width:23%;z-index:3}
+.world-camera .campus-building{width:clamp(76px,8.2cqw,126px);z-index:7}
+.world-camera .campus-building .bld-label{max-width:140px;white-space:normal;text-align:center;line-height:1.2;font-size:clamp(8px,.72vw,10px);padding:4px 8px}
+.world-camera .campus-main-hotspot{left:50%;top:48%;width:29%;height:34%;z-index:9}
+.world-camera .campus-prop{z-index:4}
+.world-camera .world-cat-friend{z-index:22;padding:3px 6px 5px;border-radius:17px;background:#fffaf0f0;box-shadow:0 3px 0 #c9b6a8,0 7px 14px #4b526b25}
+.world-camera .world-cat-friend .ky-cat-svg{width:clamp(46px,5vw,68px);filter:drop-shadow(0 4px 3px #5b4c6130)}
+.world-camera .world-cat-friend b{font-size:9px}
+.world-camera .world-player{z-index:25}
+.world-camera .world-player .player-sprite{width:clamp(62px,6vw,82px);height:clamp(100px,10vw,132px)}
+.cb-redrawn{overflow:visible;filter:drop-shadow(0 4px 3px #40364a25)}
+.cb-redrawn .cb-bob{transform-box:fill-box;transform-origin:50% 90%}
+.cb-redrawn .cb-eye{animation:cbBlink 4.8s infinite}
+.cb-redrawn .cb-glasses{filter:drop-shadow(0 1px 1px #fff)}
+.world-player.walking .cb-redrawn .cb-legL,.world-player.walking .cb-redrawn .cb-armR{animation:cbSwing .34s ease-in-out infinite alternate}
+.world-player.walking .cb-redrawn .cb-legR,.world-player.walking .cb-redrawn .cb-armL{animation:cbSwing .34s ease-in-out infinite alternate-reverse}
+.world-story-overlay.room-opening{animation:roomOverlayIn .34s ease-out both}
+.world-story-overlay.room-opening .world-story-card{animation:roomCardIn .52s cubic-bezier(.18,.78,.2,1) both}
+.world-story-overlay.room-opening .room-scene{animation:roomSceneIn .7s cubic-bezier(.18,.78,.2,1) both}
+.world-story-overlay.room-opening .room-player-avatar{animation:roomAvatarIn .65s .16s cubic-bezier(.18,.78,.2,1) both}
+@keyframes roomOverlayIn{from{opacity:0}to{opacity:1}}
+@keyframes roomCardIn{from{opacity:0;transform:translateY(22px) scale(.965)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes roomSceneIn{from{filter:brightness(1.25);clip-path:inset(0 0 100% 0)}to{filter:brightness(1);clip-path:inset(0)}}
+@keyframes roomAvatarIn{from{opacity:0;transform:translate(-50%,20px) scale(.88)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:700px){
+ .world-camera .campus-building{width:clamp(66px,15cqw,96px)}
+ .world-camera .campus-building .bld-label{max-width:90px;font-size:8px}
+ .world-camera .campus-main-hotspot{width:34%;height:31%}
+ .world-camera .world-cat-friend .ky-cat-svg{width:45px}
+}
+@media(prefers-reduced-motion:reduce){.room-opening,.room-opening *{animation:none!important}}
