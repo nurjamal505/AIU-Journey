@@ -1,88 +1,64 @@
 import { useId } from "react";
-
 export type Look = { skin: string; hair: string; hairHi: string; eyes: string; top: string; bottom: string; accent: string };
-// Base looks; a future avatar editor only needs to pass a modified Look (hair, eyes, skin, outfit colours).
 export const LOOKS: Record<"girl" | "boy", Look> = {
-  girl: { skin: "#ffe3d0", hair: "#17151b", hairHi: "#514b55", eyes: "#17131a", top: "#2f4f8f", bottom: "#a8486e", accent: "#ff7fb0" },
-  boy: { skin: "#f8d5b8", hair: "#17151b", hairHi: "#514b55", eyes: "#17131a", top: "#4f78b8", bottom: "#3d4468", accent: "#ff6b57" },
+  girl: { skin: "#f6d7c5", hair: "#17151b", hairHi: "#514b55", eyes: "#211b2a", top: "#526fa7", bottom: "#8e668e", accent: "#e8a7bd" },
+  boy: { skin: "#eec9ad", hair: "#24202a", hairHi: "#625565", eyes: "#211b2a", top: "#5685a8", bottom: "#394c68", accent: "#e7bd75" },
 };
-const OUT = "#5b4260";
-
-function Eye({ x, id, boy }: { x: number; id: string; boy: boolean }) {
-  const rx = boy ? 8.5 : 9.5, ry = boy ? 10 : 11.5;
-  return <g className="cb-eye" style={{ transformOrigin: `${x}px 70px` }}>
-    <ellipse cx={x} cy="70" rx={rx} ry={ry} fill="#fff" stroke={OUT} strokeWidth="1"/>
-    <ellipse cx={x} cy="71" rx={rx - 1.5} ry={ry - 1} fill={`url(#${id})`}/>
-    <ellipse cx={x} cy="72" rx="3.8" ry="6" fill="#1b1330"/>
-    <circle cx={x - 3} cy="65.500" r="3.200" fill="#fff"/><circle cx={x + 3.500} cy="76" r="1.500" fill="#fff"/>
-    <path d={`M${x - rx - 1} 71Q${x} ${70 - ry - 2} ${x + rx + 1} 71`} fill="none" stroke="#1b1330" strokeWidth="2.600" strokeLinecap="round"/>
-    <path d={`M${x + (x < 60 ? -rx - 1 : rx + 1)} 70l${x < 60 ? -3 : 3} -3`} stroke="#1b1330" strokeWidth="1.800" strokeLinecap="round"/>
-  </g>;
-}
-
+const INK = "#55475b";
 export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partial<Look> }) {
-  const L = { ...LOOKS[style], ...look }, boy = style === "boy";
-  const reactId = useId().replace(/:/g, "");
-  const id = `cbIris-${style}-${reactId}`;
-  const face = boy ? "M27 62Q27 30 60 30Q93 30 93 62Q93 90 60 99Q27 90 27 62Z" : "M28 62Q28 30 60 30Q92 30 92 62Q92 92 60 101Q28 92 28 62Z";
-  return <svg className="cb" viewBox="0 0 120 192" role="img" aria-label={boy ? "Male chibi student avatar" : "Female chibi student avatar"}>
-    <defs><linearGradient id={id} x2="0" y2="1"><stop offset="0" stopColor={L.eyes}/><stop offset=".6" stopColor={L.eyes} stopOpacity=".85"/><stop offset="1" stopColor="#c9b8ff"/></linearGradient></defs>
-    <ellipse cx="60" cy="187" rx="30" ry="5" fill="#3b2f55" opacity=".2"/>
+  const L = { ...LOOKS[style], ...look }, girl = style === "girl", uid = useId().replace(/:/g, "");
+  const iris = "iris-" + uid, hair = "hair-" + uid, shirt = "shirt-" + uid;
+  return <svg className={"cb cb-redrawn " + style} viewBox="0 0 120 190" role="img" aria-label={girl ? "Girl student avatar" : "Boy student avatar"}>
+    <defs>
+      <linearGradient id={iris} x2="0" y2="1"><stop stopColor="#493b61"/><stop offset="1" stopColor={L.eyes}/></linearGradient>
+      <linearGradient id={hair} x2="1" y2="1"><stop stopColor={L.hairHi}/><stop offset=".42" stopColor={L.hair}/><stop offset="1" stopColor="#100f16"/></linearGradient>
+      <linearGradient id={shirt} x2="1" y2="1"><stop stopColor="#fff" stopOpacity=".28"/><stop offset=".65" stopColor={L.top}/><stop offset="1" stopColor="#292b46" stopOpacity=".18"/></linearGradient>
+    </defs>
+    <ellipse cx="60" cy="181" rx="27" ry="5" fill="#42364d" opacity=".18"/>
     <g className="cb-bob">
-      {!boy && <g fill={L.hair} stroke={OUT} strokeWidth="1.2" strokeLinejoin="round"><path d="M27 55Q17 78 22 112Q24 132 34 143Q41 132 39 105L37 72Z"/><path d="M93 55Q103 78 98 112Q96 132 86 143Q79 132 81 105L83 72Z"/><path d="M29 110Q31 133 36 139M91 110Q89 133 84 139" fill="none" stroke={L.hairHi} strokeWidth="2" strokeLinecap="round"/></g>}
-      {/* legs */}
-      <g className="cb-legL" style={{ transformOrigin: "49px 160px" }}>
-        {boy ? <><rect x="41" y="156" width="15" height="26" rx="6" fill={L.bottom}/><path d="M36 182Q36 175 48 176L58 177Q62 186 56 188H38Q34 187 36 182Z" fill="#fff" stroke={OUT} strokeWidth="1.200"/><path d="M36 185H58" stroke={L.accent} strokeWidth="2.500"/></>
-          : <><rect x="43" y="158" width="11" height="26" rx="5" fill={L.skin} stroke={OUT} strokeWidth=".8"/><rect x="43" y="172" width="11" height="12" fill="#fff"/><path d="M38 186Q38 179 49 180L56 181Q58 189 54 190H40Q36 189 38 186Z" fill="#7a4e3a" stroke={OUT} strokeWidth="1.200"/></>}
+      {girl ? <path d="M25 62Q18 27 39 17Q59 5 81 17Q103 29 96 69L100 133Q96 151 84 147L79 105H40L35 147Q21 151 18 132Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/> :
+      <path d="M28 58Q19 22 43 14Q69 4 89 20Q103 33 93 65L88 91H33Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.8"/>}
+      <g className="cb-legL" style={{transformOrigin:"48px 151px"}}>
+        <path d="M43 143H56L56 168Q55 174 50 175H44Q40 172 41 166Z" fill={girl ? "#f1d8d2" : L.bottom} stroke={INK} strokeWidth="1.5"/>
+        <path d="M37 170Q46 166 56 172L59 179Q58 183 52 183H37Q32 180 37 170Z" fill="#fffaf3" stroke={INK} strokeWidth="1.6"/>
+        <path d="M39 176H55" stroke={L.accent} strokeWidth="2.4" strokeLinecap="round"/>
       </g>
-      <g className="cb-legR" style={{ transformOrigin: "71px 160px" }}>
-        {boy ? <><rect x="64" y="156" width="15" height="26" rx="6" fill={L.bottom}/><path d="M62 177L72 176Q84 175 84 182Q86 187 82 188H64Q58 186 62 177Z" fill="#fff" stroke={OUT} strokeWidth="1.200"/><path d="M62 185H84" stroke={L.accent} strokeWidth="2.500"/></>
-          : <><rect x="66" y="158" width="11" height="26" rx="5" fill={L.skin} stroke={OUT} strokeWidth=".8"/><rect x="66" y="172" width="11" height="12" fill="#fff"/><path d="M64 181L71 180Q82 179 82 186Q84 189 80 190H66Q62 189 64 181Z" fill="#7a4e3a" stroke={OUT} strokeWidth="1.200"/></>}
+      <g className="cb-legR" style={{transformOrigin:"72px 151px"}}>
+        <path d="M64 143H77L79 166Q80 173 74 175H68Q63 172 64 166Z" fill={girl ? "#f1d8d2" : L.bottom} stroke={INK} strokeWidth="1.5"/>
+        <path d="M63 172Q72 166 82 171L86 179Q85 183 79 183H64Q59 180 63 172Z" fill="#fffaf3" stroke={INK} strokeWidth="1.6"/>
+        <path d="M65 176H82" stroke={L.accent} strokeWidth="2.4" strokeLinecap="round"/>
       </g>
-      {/* torso + outfit */}
-      {boy ? <>
-        <path d="M33 114Q60 104 87 114L92 158H28Z" fill={L.top} stroke={OUT} strokeWidth="1.200"/>
-        <path d="M48 110L60 128L72 110" fill="#fff" stroke={OUT} strokeWidth="1"/><path d="M60 128V158" stroke="#fff" strokeWidth="2.500" opacity=".8"/>
-        <path d="M44 108Q60 100 76 108L72 116Q60 112 48 116Z" fill={L.top} stroke={OUT} strokeWidth="1"/><path d="M52 118V132M68 118V132" stroke="#fff" strokeWidth="1.600" strokeLinecap="round"/>
-        <rect x="28" y="152" width="64" height="8" rx="3" fill={L.bottom}/>
+      <path d="M37 105Q60 96 83 105L91 147Q60 157 29 147Z" fill={`url(#${shirt})`} stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
+      <path d="M51 105L60 119L69 105" fill="#fffaf3" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
+      {girl ? <path d="M31 141Q60 146 89 141L96 162Q60 171 24 162Z" fill={L.bottom} stroke={INK} strokeWidth="1.8"/> : <path d="M31 143H89L86 159H34Z" fill={L.bottom} stroke={INK} strokeWidth="1.8"/>}
+      <path d="M60 120V145" stroke="#fff" strokeWidth="1.6" opacity=".55"/>
+      <g className="cb-armL" style={{transformOrigin:"39px 112px"}}>
+        <path d="M39 112Q28 123 30 139" fill="none" stroke={L.top} strokeWidth="13" strokeLinecap="round"/>
+        <path d="M30 137Q24 141 27 147Q30 151 35 147L37 142Z" fill={L.skin} stroke={INK} strokeWidth="1.3"/>
+        <path d="M29 145L27 149M33 145L33 150" stroke="#d79e8c" strokeWidth="1" strokeLinecap="round"/>
+      </g>
+      <g className="cb-armR" style={{transformOrigin:"81px 112px"}}>
+        <path d="M81 112Q92 123 90 139" fill="none" stroke={L.top} strokeWidth="13" strokeLinecap="round"/>
+        <path d="M90 137Q96 141 93 147Q90 151 85 147L83 142Z" fill={L.skin} stroke={INK} strokeWidth="1.3"/>
+        <path d="M91 145L93 149M87 145L87 150" stroke="#d79e8c" strokeWidth="1" strokeLinecap="round"/>
+      </g>
+      <path d="M51 91H69V110Q60 117 51 110Z" fill={L.skin} stroke={INK} strokeWidth="1.2"/>
+      <ellipse cx="27" cy="65" rx="7" ry="10" fill={L.skin} stroke={INK} strokeWidth="1.2"/><ellipse cx="93" cy="65" rx="7" ry="10" fill={L.skin} stroke={INK} strokeWidth="1.2"/>
+      <path d="M29 57Q28 30 60 29Q92 29 91 59L88 80Q84 100 60 103Q36 100 32 80Z" fill={L.skin} stroke={INK} strokeWidth="1.8"/>
+      <g className="cb-eye" style={{transformOrigin:"45px 68px"}}><ellipse cx="45" cy="69" rx="7.2" ry="9.5" fill="#fff"/><ellipse cx="46" cy="70" rx="4.5" ry="7" fill={`url(#${iris})`}/><ellipse cx="46" cy="72" rx="2.2" ry="4" fill="#17131e"/><circle cx="43" cy="65" r="2.2" fill="#fff"/></g>
+      <g className="cb-eye" style={{transformOrigin:"75px 68px"}}><ellipse cx="75" cy="69" rx="7.2" ry="9.5" fill="#fff"/><ellipse cx="74" cy="70" rx="4.5" ry="7" fill={`url(#${iris})`}/><ellipse cx="74" cy="72" rx="2.2" ry="4" fill="#17131e"/><circle cx="72" cy="65" r="2.2" fill="#fff"/></g>
+      <path d="M37 56Q44 52 51 56M69 56Q76 52 83 56" fill="none" stroke={L.hair} strokeWidth="2.6" strokeLinecap="round"/>
+      <path d="M59 79Q60 81 61 79" fill="none" stroke="#c48a78" strokeWidth="1.4" strokeLinecap="round"/><path d="M54 87Q60 92 66 87" fill="none" stroke="#a9566b" strokeWidth="2.1" strokeLinecap="round"/>
+      <ellipse cx="37" cy="83" rx="6" ry="3" fill="#ef91a5" opacity=".45"/><ellipse cx="83" cy="83" rx="6" ry="3" fill="#ef91a5" opacity=".45"/>
+      {girl && <g className="cb-glasses" fill="#ffffff18" stroke="#292631" strokeWidth="2.2"><rect x="35" y="62" width="21" height="17" rx="6"/><rect x="64" y="62" width="21" height="17" rx="6"/><path d="M56 68H64M35 67L29 65M85 67L91 65" fill="none" strokeLinecap="round"/></g>}
+      {girl ? <>
+        <path d="M27 62Q24 27 49 20Q76 11 91 38Q96 48 93 65Q85 53 77 53Q69 53 64 61Q57 48 50 54Q39 49 27 62Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+        <path d="M31 68Q29 93 35 120M89 68Q92 95 85 120" fill="none" stroke={L.hairHi} strokeWidth="2" strokeLinecap="round"/>
+        <path d="M42 29Q54 18 69 23" fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="2.4" strokeLinecap="round"/>
+        <path d="M88 37Q102 30 101 43Q99 53 91 51Z" fill={L.accent} stroke={INK} strokeWidth="1.2"/>
       </> : <>
-        <path d="M37 114Q60 106 83 114L87 152H33Z" fill={L.top} stroke={OUT} strokeWidth="1.200"/>
-        <path d="M50 110L60 130L70 110Z" fill="#fff" stroke={OUT} strokeWidth="1"/>
-        <path d="M54 112L60 118L66 112L64 122L60 120L56 122Z" fill={L.accent} stroke={OUT} strokeWidth=".8"/>
-        <path d="M30 148H90L98 172H22Z" fill={L.bottom} stroke={OUT} strokeWidth="1.200"/>
-        <path d="M38 150L32 172M50 150L47 172M60 150V172M70 150L73 172M82 150L88 172" stroke="#fff" strokeWidth="1.200" opacity=".35"/>
-        <rect x="33" y="146" width="54" height="6" rx="3" fill="#fff" opacity=".85"/>
-      </>}
-      {/* arms */}
-      <g className="cb-armL" style={{ transformOrigin: "36px 118px" }}>
-        <path d={boy ? "M36 118Q26 134 28 150" : "M38 118Q30 134 30 148"} stroke={L.top} strokeWidth={boy ? 14 : 11} strokeLinecap="round" fill="none"/>
-        <circle cx={boy ? 28 : 30} cy={boy ? 153 : 151} r="6" fill={L.skin} stroke={OUT} strokeWidth="1"/></g>
-      <g className="cb-armR" style={{ transformOrigin: "84px 118px" }}>
-        <path d={boy ? "M84 118Q94 134 92 150" : "M82 118Q90 134 90 148"} stroke={L.top} strokeWidth={boy ? 14 : 11} strokeLinecap="round" fill="none"/>
-        <circle cx={boy ? 92 : 90} cy={boy ? 153 : 151} r="6" fill={L.skin} stroke={OUT} strokeWidth="1"/></g>
-      {/* neck + head */}
-      <rect x="53" y="96" width="14" height="16" rx="5" fill={L.skin} stroke={OUT} strokeWidth="1"/>
-      <ellipse cx={boy ? 27 : 28} cy="68" rx="5" ry="7" fill={L.skin} stroke={OUT} strokeWidth="1"/><ellipse cx={boy ? 93 : 92} cy="68" rx="5" ry="7" fill={L.skin} stroke={OUT} strokeWidth="1"/>
-      <path d={face} fill={L.skin} stroke={OUT} strokeWidth="1.400"/>
-      <Eye x={boy ? 45 : 44} id={id} boy={boy}/><Eye x={boy ? 75 : 76} id={id} boy={boy}/>
-      <path d={boy ? "M36 56Q45 51 53 55M67 55Q75 51 84 56" : "M37 56Q44 51 52 54M68 54Q76 51 83 56"} stroke={L.hair} strokeWidth={boy ? 3 : 1.800} strokeLinecap="round" fill="none"/>
-      <path d="M59 83Q60.500 85 62 83" stroke="#c98a76" strokeWidth="1.500" fill="none" strokeLinecap="round"/>
-      {!boy && <g className="cb-glasses" fill="#ffffff12" stroke="#292631" strokeWidth="2.8" strokeLinecap="round"><rect x="31" y="61" width="27" height="23" rx="8"/><rect x="62" y="61" width="27" height="23" rx="8"/><path d="M58 68Q60 66 62 68M29 67L24 64M89 67L94 64"/></g>}
-      <path d={boy ? "M53 90Q60 95 67 90" : "M54 89Q60 95 66 89" stroke="#b0546a" strokeWidth="2" fill={boy ? "none" : "#ff9db0"} strokeLinecap="round" strokeLinejoin="round"/>
-      <ellipse cx="36" cy="82" rx="6" ry="3.400" fill="#ff8fa8" opacity=".55"/><ellipse cx="84" cy="82" rx="6" ry="3.400" fill="#ff8fa8" opacity=".55"/>
-      {/* hair front */}
-      {boy ? <>
-        <path d="M24 62Q20 20 60 14Q100 20 96 62Q92 44 84 44L78 30L70 46L62 28L54 46L46 30L38 46Q28 46 24 62Z" fill={L.hair} stroke={OUT} strokeWidth="1.200" strokeLinejoin="round"/>
-        <path d="M46 30L50 44M62 28L62 44M78 30L72 44M36 40Q40 30 52 22" stroke={L.hairHi} strokeWidth="2" strokeLinecap="round" fill="none"/>
-        <path d="M23 62Q22 74 27 78L30 62Z M97 62Q98 74 93 78L90 62Z" fill={L.hair}/>
-        <path d="M29 35Q38 19 60 18Q83 18 91 37" fill="none" stroke={L.hairHi} strokeWidth="2.2" strokeLinecap="round"/><path d="M29 48Q35 39 43 36M77 35Q85 39 91 48" fill="none" stroke={L.hairHi} strokeWidth="1.5" strokeLinecap="round" opacity=".8"/>
-      </> : <>
-        <path d="M25 64Q26 20 60 18Q94 20 95 64Q88 42 74 44Q70 56 60 40Q50 56 46 44Q32 42 25 64Z" fill={L.hair} stroke={OUT} strokeWidth="1.200" strokeLinejoin="round"/>
-        <path d="M24 60Q16 92 26 126Q36 104 36 72Z M96 60Q104 92 94 126Q84 104 84 72Z" fill={L.hair} stroke={OUT} strokeWidth="1.200"/>
-        <path d="M46 44Q44 54 38 62M60 40Q60 52 54 60M74 44Q76 54 82 62M32 38Q40 26 60 24Q80 26 88 38" stroke={L.hairHi} strokeWidth="1.800" strokeLinecap="round" fill="none"/>
-        <path d="M22 78Q20 104 28 122M98 78Q100 104 92 122M30 130L28 146M90 130L92 146" stroke={L.hairHi} strokeWidth="1.400" strokeLinecap="round" fill="none" opacity=".8"/>
-        <g transform="translate(86 34)"><path d="M0 0L-12-8V8ZM0 0L12-8V8Z" fill={L.accent} stroke={OUT} strokeWidth="1"/><circle r="3.200" fill="#ffd35e" stroke={OUT} strokeWidth=".8"/></g>
-        <path d="M34 36l1.600 3.600 3.600 1.600-3.600 1.600L34 46l-1.600-3.600L28.800 40.800l3.600-1.600Z" fill="#ffd35e" stroke={OUT} strokeWidth=".6"/>
+        <path d="M27 62Q22 32 43 20Q66 8 85 25Q97 36 93 62Q86 49 77 48L71 37L62 49L54 34L46 49Q35 47 27 62Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
+        <path d="M39 32Q50 20 63 23" fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="2.4" strokeLinecap="round"/>
       </>}
     </g>
   </svg>;
