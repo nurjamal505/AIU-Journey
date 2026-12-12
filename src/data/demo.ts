@@ -69,5 +69,6 @@ export const campusPlaces = [
   { id: "gamelab", name: "GameLab", x: 73, y: 24, emoji: "🎮", note: "Make something playful." },
   { id: "student", name: "Student Center", x: 27, y: 72, emoji: "🧋", note: "Meet, relax and recharge." },
   { id: "garden", name: "Campus Garden", x: 76, y: 70, emoji: "🌷", note: "Take a tiny break." },
-  { id: "international", name: "International Office", x: 42, y: 83, emoji: "🌍", note: "Your window to international opportunities." },
+  { id: "international", name: "International Office", x: 23, y: 82, emoji: "🌍", note: "Your window to international opportunities." },
+  { id: "cafeteria", name: "Campus Cafeteria", x: 52, y: 62, emoji: "🍜", note: "A cozy place for lunch, warm tea and little breaks with friends." },
 ];

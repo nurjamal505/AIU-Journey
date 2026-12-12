@@ -37,3 +37,42 @@
 /* Kyrgyz campus cat friends and decorate mode */
 .world-cat-friend{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:transparent;padding:0;filter:drop-shadow(0 5px 4px #75618b30);transition:transform .2s}.world-cat-friend:hover{transform:translate(-50%,-55%) scale(1.08)}.ky-cat-svg{width:clamp(58px,6.8vw,86px);height:auto;overflow:visible;animation:cat-bob 2.4s ease-in-out infinite}.world-cat-friend:nth-of-type(2) .ky-cat-svg{animation-delay:-.7s}.world-cat-friend:nth-of-type(3) .ky-cat-svg{animation-delay:-1.3s}.world-cat-friend b{font-size:10px;padding:3px 9px;background:#fff;border-radius:10px;color:#65557d;white-space:nowrap}.world-cat-friend small{font-size:7px;letter-spacing:1px;color:#fff;background:#ad8dc9;border-radius:8px;padding:3px 6px;font-weight:900;white-space:nowrap}.world-toybox{position:absolute;z-index:12;left:18px;top:78px}.toybox-toggle{display:flex;align-items:center;gap:7px;border:2px solid #fff;border-radius:14px;padding:10px 13px;background:#fff0fa;color:#916db0;box-shadow:0 5px 18px #75618b20;font-size:10px;font-weight:900}.toybox-toggle span{font-size:17px}.toybox-toggle.active{background:#eadfff}.toybox-items{margin-top:8px;padding:12px;background:#ffffffed;border:2px solid white;border-radius:16px;box-shadow:0 12px 28px #62547c25;display:flex;flex-wrap:wrap;gap:6px;width:220px}.toybox-items>b{width:100%;font-size:9px;color:#8f7da8;margin-bottom:4px}.toybox-items>button{width:32px;height:32px;border:1px solid #eee2fa;border-radius:10px;background:#fff8ff;font-size:17px}.toybox-items>button.chosen{border:2px solid #a98bdf;background:#f0e8ff}.toybox-items>.toybox-done{width:auto;flex:1;font-size:9px;font-weight:900;color:#8b70b5}.world-scene.placing-decor{cursor:copy}.world-decoration{position:absolute;z-index:5;transform:translate(-50%,-50%);border:0;background:transparent;font-size:clamp(21px,3vw,34px);filter:drop-shadow(0 3px 3px #76618b33);animation:decor-pop .3s cubic-bezier(.2,1.5,.5,1)}.world-cat-pop{position:absolute;z-index:13;right:20px;top:85px;width:min(340px,calc(100vw - 35px));display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;padding:14px;background:#fffaf2f5;border:2px solid #fff;border-radius:20px;box-shadow:0 12px 35px #5c527a2b;animation:pop-in .25s ease-out}.world-cat-pop>button:first-child{position:absolute;right:8px;top:4px;border:0;background:transparent;color:#9c8eb4;font-size:20px}.cat-pop-art .ky-cat-svg{width:72px}.world-cat-pop b{font-size:12px;color:#66517f}.world-cat-pop p{font-size:10px;line-height:1.5;color:#897c9c;margin:5px 0}.world-cat-pop>small{grid-column:1/-1;font-size:7px;letter-spacing:1px;color:#a080d1;font-weight:900}.cat-treat{border:0;border-radius:10px;background:#ffe5ef;color:#a65f86;padding:7px 10px;font-size:9px;font-weight:900}@keyframes cat-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}@keyframes decor-pop{from{transform:translate(-50%,-50%) scale(.3);opacity:.2}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 @media(max-width:700px){.world-toybox{left:8px;top:62px}.toybox-toggle{padding:8px;font-size:9px}.toybox-items{width:190px}.world-cat-friend{transform:translate(-50%,-50%) scale(.82)}.world-cat-friend:hover{transform:translate(-50%,-53%) scale(.9)}.world-cat-pop{right:8px;top:60px}.world-place-pop{top:60px}.world-cat-pop{top:60px}}
+
+/* Anime-inspired campus art direction and personal chibi avatar */
+.world-scene{background:radial-gradient(ellipse at 50% 53%,#f8f1d9 0 13%,transparent 13.5%),radial-gradient(ellipse at 12% 82%,#d2edc5 0 16%,transparent 16.5%),radial-gradient(ellipse at 89% 65%,#d7f0cb 0 17%,transparent 17.5%),linear-gradient(180deg,#bfeaff 0%,#e9f6ff 43%,#d9efca 44%,#b8dfa9 100%);}
+.world-scene:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1.5px,transparent 1.5px);background-size:25px 25px;z-index:0}
+.world-hills{filter:drop-shadow(0 -5px 0 #ffffff66)}
+.world-path{background:#f8e8c9;border:5px solid #fff9ee;box-shadow:0 5px 0 #d5bd9e,0 10px 20px #729d7b22}
+.building-roof{border:4px solid #fff;border-radius:24px 24px 15px 15px;box-shadow:0 7px 0 #b9a5c7,0 13px 24px #596c8a30;position:relative}
+.world-building b{border:1px solid #eadcf4;box-shadow:0 4px 10px #5c527a1c}
+.world-building:nth-of-type(odd) .building-roof{background:linear-gradient(145deg,#ffe0ed,#e7d9ff)}
+.world-building:nth-of-type(even) .building-roof{background:linear-gradient(145deg,#d9f5e9,#d8eaff)}
+.world-player{z-index:8}
+.player-sprite{width:clamp(76px,8vw,108px);height:clamp(92px,10vw,132px);filter:drop-shadow(0 9px 5px #66558b45)}
+.chibi-avatar{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;isolation:isolate}
+.chibi-head{position:absolute;z-index:3;top:2%;left:21%;width:58%;height:54%;border:4px solid #694f5d;border-radius:48% 48% 45% 45%;overflow:hidden;background:#f7d5c4;box-shadow:inset 0 -5px 0 #e8b6a7}
+.chibi-head img{width:100%;height:100%;object-fit:cover;object-position:center 24%;border:0;border-radius:0;background:#f5d7c8}
+.chibi-face-fallback{display:grid;place-items:center;width:100%;height:100%;font-size:clamp(29px,4vw,42px);background:linear-gradient(145deg,#ffe6d9,#f7c8bf)}
+.chibi-hair-back{position:absolute;z-index:2;top:0;left:15%;width:70%;height:57%;border-radius:48% 48% 38% 38%;background:#59404b;border:4px solid #694f5d}
+.chibi-head{z-index:3}
+.chibi-bangs{position:absolute;top:-3px;left:4%;width:92%;height:25%;border-radius:45% 50% 55% 15%;background:#59404b;clip-path:polygon(0 0,100% 0,100% 75%,78% 54%,66% 100%,48% 55%,30% 95%,22% 55%,0 80%)}
+.chibi-blush{position:absolute;bottom:25%;width:18%;height:8%;border-radius:50%;background:#ef8ea0;opacity:.68}
+.blush-left{left:12%}.blush-right{right:12%}
+.chibi-neck{position:absolute;z-index:2;bottom:34%;width:17%;height:13%;background:#efc1ad}
+.chibi-body{position:absolute;z-index:3;bottom:7%;left:18%;width:64%;height:40%;border:4px solid #694f5d;border-radius:40% 40% 24% 24%;background:linear-gradient(135deg,#bca5f4,#8e79ce);box-shadow:inset 0 7px #ffffff66}
+.chibi-body:after{content:"";position:absolute;left:15%;right:15%;bottom:-8%;height:22%;border-radius:0 0 12px 12px;background:#f8d6e6;border:3px solid #694f5d}
+.chibi-collar{position:absolute;top:7%;left:40%;color:#fff3b7;font-size:15px}
+.chibi-shoe{position:absolute;z-index:4;bottom:0;width:24%;height:12%;border:3px solid #694f5d;border-radius:50%;background:#fff0f5}
+.shoe-left{left:24%}.shoe-right{right:24%}
+.chibi-spark{position:absolute;z-index:5;right:2%;top:14%;color:#fff4b5;font-size:22px;text-shadow:0 2px 5px #a78ad6}
+.chibi-avatar.boy .chibi-hair-back{height:50%;border-radius:48% 48% 25% 25%;background:#3d465c}
+.chibi-avatar.boy .chibi-bangs{background:#3d465c;clip-path:polygon(0 0,100% 0,100% 65%,75% 45%,61% 83%,43% 48%,25% 78%,15% 48%,0 70%)}
+.chibi-avatar.boy .chibi-body{background:linear-gradient(135deg,#78b7d8,#5e8ebd)}
+.chibi-avatar.boy .chibi-body:after{background:#e8f2ff}
+.avatar-style-switch{display:flex;gap:3px;padding:3px;border-radius:12px;background:#f0e8fb;border:1px solid #e6d8f5}
+.avatar-style-switch button{width:28px;height:27px;border:0;border-radius:9px;background:transparent;color:#8f7da8;font-weight:900}
+.avatar-style-switch button.selected{background:#fff;color:#8c68c5;box-shadow:0 2px 7px #67548a22}
+.world-cat-friend{filter:drop-shadow(0 7px 5px #75618b35)}
+.world-cat-friend b{border:1px solid #f0e3f5;box-shadow:0 3px 8px #69547b18}
+.world-toybox{z-index:12}
+@media(max-width:700px){.player-sprite{width:68px;height:84px}.avatar-style-switch button{width:23px;height:24px}.avatar-style-switch{gap:1px}.chibi-head{border-width:3px}.chibi-hair-back{border-width:3px}.chibi-body{border-width:3px}}
