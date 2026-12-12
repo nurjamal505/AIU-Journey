@@ -114,20 +114,20 @@ export const PROPS: { k: string; x: number; y: number; w: number }[] = [
 ];
 
 export function Roads() {
-  // A clean campus grid: continuous straight walkways with rounded joins.
-  const paths = [
-    "M50 10V90",
-    "M8 50H92",
-    "M25 28V75",
-    "M75 28V75",
-    "M8 28H92",
-    "M8 75H92",
+  const loop = "M18 14H82Q92 14 92 24V76Q92 86 82 86H18Q8 86 8 76V24Q8 14 18 14Z";
+  const links = [
+    "M50 14V39", "M50 61V86",
+    "M18 50H39", "M61 50H82",
+    "M28 14V20", "M72 14V20", "M8 38H12", "M8 62H12",
+    "M92 38H88", "M92 58H88", "M28 86V82", "M72 86V82"
   ];
   return <svg className="campus-roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <g fill="none" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
-      {paths.map((d, i) => <path key={i} d={d} stroke="#fff9ed" strokeWidth="25"/> )}
-      {paths.map((d, i) => <path key={i} d={d} stroke="#f1dfc3" strokeWidth="18"/> )}
-      {paths.map((d, i) => <path key={i} d={d} stroke="#dfc79f" strokeWidth="1.5" strokeDasharray="5 10"/> )}
+      <path d={loop} stroke="#fffaf0" strokeWidth="15"/>
+      <path d={loop} stroke="#e9d8b9" strokeWidth="10"/>
+      {links.map((d,i)=><path key={"edge"+i} d={d} stroke="#fffaf0" strokeWidth="12"/>)}
+      {links.map((d,i)=><path key={"road"+i} d={d} stroke="#e9d8b9" strokeWidth="8"/>)}
+      <path d={loop} stroke="#d0b991" strokeWidth="1.2" strokeDasharray="3 7"/>
     </g>
   </svg>;
 }
