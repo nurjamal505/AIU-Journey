@@ -50,3 +50,19 @@ The profile photo picker currently stores the selected image in the browser on t
 ## Important limitations
 
 This is an academic prototype, not a student information system. The Student ID check is a local demo lookup, not authentication. Academic information is only as accurate as the supplied demo data. The campus illustration is a stylized prototype map and is not a surveyed or official campus map. No real records are fetched or changed.
+
+
+## Full-screen 2D campus adventure
+
+The campus navigation experience is now a full-screen, pastel 2D story world. Students can:
+- Move with WASD or arrow keys, or use the on-screen directional controls.
+- Click campus buildings to travel to them and reveal location notes.
+- Explore a personalized avatar sprite, XP counter and discovery count.
+- Enable optional synthesized chime effects with the sound toggle. Sound is off by default and only plays after user interaction.
+- Use the responsive controls on touch devices.
+
+The former Three.js campus scene has been retired from the active experience. The 2D campus is an illustrative prototype, not an official campus survey or map.
+
+### Avatar photo
+
+The profile photo picker stores a selected image locally in the current browser. The photo is used as the character portrait in the campus world. It is not uploaded to GitHub or a server. For privacy, use an original portrait without visible student IDs or other documents in the image. A future multi-student version should use secure authenticated image storage and explicit student consent.
