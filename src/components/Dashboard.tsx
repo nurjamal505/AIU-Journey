@@ -3,6 +3,7 @@
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
 import { Award, BookOpen, Camera, ChevronRight, Compass, GraduationCap, Heart, Home, Map, MapPin, Menu, Music2, Settings, Sparkles, Star, Trophy, X } from "lucide-react";
 import { campusPlaces, memories, students } from "@/data/demo";
+import JourneyWorld from "@/components/JourneyWorld";
 
 type Section = "journey" | "campus" | "achievements" | "grades" | "memories" | "profile" | "settings";
 
