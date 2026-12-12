@@ -93,6 +93,8 @@ export default function Dashboard() {
     );
   }
 
+  if (section === "campus") return <JourneyWorld avatar={avatar} onExit={() => setSection("journey")} />;
+
   return (
     <main className="journey-app">
       <aside className={mobileNav ? "sidebar open" : "sidebar"}>
