@@ -41,12 +41,15 @@ function ChibiAvatar({ avatar, style }: { avatar: string; style: "girl" | "boy" 
   return <div className={"chibi-avatar " + style} aria-label={style === "girl" ? "Female chibi avatar" : "Male chibi avatar"}>
     <div className="chibi-hair-back" />
     <div className="chibi-head">
-      {avatar ? <img src={avatar} alt="" /> : <span className="chibi-face-fallback">{style === "girl" ? "😊" : "😄"}</span>}
+      {avatar ? <img src={avatar} alt="Your avatar portrait" /> : <span className="chibi-face-fallback"><i className="face-eye eye-left"/><i className="face-eye eye-right"/><i className="face-mouth"/><i className="face-nose"/></span>}
       <span className="chibi-bangs" />
       <span className="chibi-blush blush-left" /><span className="chibi-blush blush-right" />
     </div>
+    <span className="chibi-arm arm-left"/><span className="chibi-arm arm-right"/>
     <div className="chibi-neck" />
-    <div className="chibi-body"><span className="chibi-collar">✦</span></div>
+    <div className="chibi-body"><span className="chibi-collar">✦</span><span className="chibi-bow">♡</span></div>
+    <span className="chibi-leg leg-left"/><span className="chibi-leg leg-right"/>
+    <span className="chibi-sock sock-left"/><span className="chibi-sock sock-right"/>
     <span className="chibi-shoe shoe-left" /><span className="chibi-shoe shoe-right" />
     <span className="chibi-spark">✧</span>
   </div>;
@@ -193,8 +196,19 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       </header>
       <section className={selectedDecor ? "world-scene placing-decor" : "world-scene"} onClick={handleMapClick} aria-label="Interactive campus map. Click a place to walk there.">
         <div className="world-hills hill-back"/><div className="world-hills hill-front"/><div className="world-river"/>
-        <div className="world-path path-one"/><div className="world-path path-two"/>
-        <div className="world-garden garden-one">🌷　🌼　🌷</div><div className="world-garden garden-two">🌸　🌿　🌸</div>
+        <div className="campus-lawn lawn-north"/><div className="campus-lawn lawn-east"/><div className="campus-lawn lawn-south"/>
+        <div className="campus-plaza"><span>✿</span><b>AIU CENTRAL PLAZA</b><small>MEET · CREATE · GROW</small></div>
+        <div className="campus-fountain"><span>⛲</span></div>
+        <div className="campus-building-block block-west"><i>🏫</i><b>ARTS & DESIGN</b><small>STUDIO WING</small></div>
+        <div className="campus-building-block block-east"><i>🏢</i><b>STUDENT SERVICES</b><small>ADMINISTRATION</small></div>
+        <div className="campus-building-block block-south"><i>🏟️</i><b>SPORTS HALL</b><small>MOVE & PLAY</small></div>
+        <div className="campus-dorms"><span>🏘️</span><b>STUDENT RESIDENCE</b></div>
+        <div className="campus-quad"><span>🌳</span><span>🌳</span><span>🌳</span><b>QUIET QUAD</b></div>
+        <div className="world-path path-one"/><div className="world-path path-two"/><div className="world-path path-three"/>
+        <div className="world-garden garden-one">🌷　🌼　🌷　🌼　🌷</div><div className="world-garden garden-two">🌸　🌿　🌸　🌿　🌸</div>
+        <div className="campus-bench bench-one">🪑</div><div className="campus-bench bench-two">🪑</div>
+        <div className="campus-lamp lamp-one">💡</div><div className="campus-lamp lamp-two">💡</div>
+        <div className="campus-sign">WELCOME TO AIU <span>♡</span></div>
         <div className="world-trees tree-line-one">🌳　🌲　🌳　🌸　🌳　🌲</div><div className="world-trees tree-line-two">🌲　🌳　🌸　🌳　🌲</div>
         {decorations.map(item => <button key={item.id} className="world-decoration" style={{left:item.x+"%",top:item.y+"%"}} onClick={event => {event.stopPropagation();setDecorations(current=>current.filter(d=>d.id!==item.id));setToast("Decoration picked up!");}} title="Pick up decoration">{item.emoji}</button>)}
         {campusPlaces.map(place => <button key={place.id} className={activePlace?.id === place.id ? "world-building discovered" : "world-building"} style={{ left: place.x + "%", top: place.y + "%" }} onClick={event => { event.stopPropagation(); walkToPlace(place); }}><span className="building-roof">{place.emoji}</span><b>{place.name}</b><small>EXPLORE ♡</small></button>)}

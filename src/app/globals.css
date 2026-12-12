@@ -105,3 +105,64 @@
 .world-map-label{max-width:calc(100% - 36px);letter-spacing:1px;}
 @keyframes story-fade{from{opacity:0}to{opacity:1}}@keyframes story-rise{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){.world-story-card{grid-template-columns:1fr;grid-template-rows:125px auto;max-height:88vh;overflow:auto}.world-story-art>span{width:72px;height:72px;border-radius:24px;font-size:43px}.world-story-art{gap:7px}.world-story-art>b{font-size:7px}.world-story-copy{padding:20px 20px 22px}.world-story-copy h2{font-size:21px;margin:7px 0}.world-story-copy p{font-size:11px;line-height:1.65}.world-story-actions{margin-top:16px}.world-story-close{right:8px;top:8px}}
+
+
+/* Expanded anime campus world: landscaped districts, architecture and a full chibi body */
+.world-scene{background:linear-gradient(180deg,#9bdcf5 0%,#d8f2ff 27%,#d8efc7 28%,#b8dfa9 100%);background-size:100% 100%}
+.world-scene:before{opacity:.34;background-image:radial-gradient(#fff 1.8px,transparent 2px),radial-gradient(#f9ffff 1px,transparent 1.5px);background-size:34px 34px,71px 71px}
+.world-scene:after{background:radial-gradient(ellipse at 50% 53%,#fff3c9a8 0 17%,transparent 38%),linear-gradient(180deg,#ffffff18,transparent 55%)}
+.campus-lawn{position:absolute;z-index:0;border:4px solid #efffe8aa;border-radius:48%;pointer-events:none;box-shadow:inset 0 0 0 3px #83bd8b44}
+.lawn-north{left:19%;top:8%;width:29%;height:30%;background:linear-gradient(145deg,#b9e7ad,#d7f2bd);transform:rotate(-12deg)}
+.lawn-east{right:-4%;top:31%;width:35%;height:36%;background:linear-gradient(145deg,#c8edb5,#a7d99f);transform:rotate(12deg)}
+.lawn-south{left:21%;bottom:-12%;width:44%;height:31%;background:linear-gradient(145deg,#a8dba7,#c6edb9)}
+.world-path{border:7px solid #fff8e9;background:repeating-linear-gradient(90deg,#f7e7c9 0 42px,#f9edd8 42px 84px);box-shadow:inset 0 0 0 3px #fff9ed,0 8px 0 #c8b18c,0 13px 22px #648b7040}
+.path-one{left:-3%;top:55%;width:108%;height:15%;transform:rotate(-5deg)}
+.path-two{left:42%;top:14%;width:13%;height:100%;transform:rotate(8deg)}
+.path-three{left:13%;top:34%;width:77%;height:7%;border-radius:50%;transform:rotate(7deg);z-index:1}
+.campus-plaza{position:absolute;z-index:2;left:43%;top:45%;width:16%;height:22%;border:8px solid #fff8e8;border-radius:48%;background:radial-gradient(circle,#fff6d7 0 15%,#f5dcb8 16% 58%,#e8cda8 60%);box-shadow:0 7px 0 #c8ad8a,0 12px 20px #67886a30;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9274a7;transform:rotate(-8deg);pointer-events:none}
+.campus-plaza>span{font-size:clamp(24px,3vw,42px);color:#e68eae}.campus-plaza b{font-size:clamp(6px,.7vw,9px);letter-spacing:1px}.campus-plaza small{font-size:6px;letter-spacing:1px}
+.campus-fountain{position:absolute;z-index:3;left:49%;top:52%;width:58px;height:58px;border:5px solid white;border-radius:50%;background:radial-gradient(circle,#8ddce9 0 25%,#b4eced 27% 50%,#8dc8d7 53%);display:grid;place-items:center;box-shadow:0 5px 0 #b5a2c2;pointer-events:none}
+.campus-fountain span{font-size:28px;filter:drop-shadow(0 3px 2px #7196ad)}
+.campus-building-block{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:clamp(92px,11vw,146px);height:clamp(58px,8vw,95px);border:5px solid #fff;border-radius:18px 18px 10px 10px;background:linear-gradient(145deg,#fff4d8,#f1c9d9 55%,#b7d7f1);box-shadow:0 8px 0 #b8a5c2,0 15px 22px #546e8240,inset 0 0 0 3px #ffffffa8;transform:perspective(180px) rotateX(4deg);pointer-events:none}
+.campus-building-block:before{content:"";position:absolute;top:-13px;left:8px;right:8px;height:15px;border:3px solid white;border-radius:10px 10px 2px 2px;background:#b69acb}
+.campus-building-block i{font-size:clamp(20px,2.8vw,34px);font-style:normal}.campus-building-block b{font-size:7px;letter-spacing:.7px;color:#695b80}.campus-building-block small{font-size:6px;letter-spacing:1px;color:#a184b6}
+.block-west{left:4%;top:38%;background:linear-gradient(145deg,#ffe3ed,#e3d4ff)}.block-east{right:3%;top:36%;background:linear-gradient(145deg,#d9f6ee,#c6e8ff)}.block-south{right:17%;bottom:4%;background:linear-gradient(145deg,#ffe9c9,#f5cfe3)}
+.campus-dorms{position:absolute;z-index:2;left:7%;top:9%;display:flex;flex-direction:column;align-items:center;padding:9px 14px;border:4px solid white;border-radius:18px;background:linear-gradient(145deg,#e7dcff,#fbdce9);box-shadow:0 7px 0 #b9a5c8;pointer-events:none}
+.campus-dorms span{font-size:clamp(25px,3vw,40px)}.campus-dorms b{font-size:7px;letter-spacing:1px;color:#79618f}
+.campus-quad{position:absolute;z-index:1;left:76%;top:8%;display:flex;align-items:center;gap:4px;padding:7px 10px;border:3px solid #faffed;border-radius:20px;background:#b5dda9aa;pointer-events:none}
+.campus-quad span{font-size:24px}.campus-quad b{font-size:7px;color:#64866b;letter-spacing:1px}
+.campus-bench,.campus-lamp{position:absolute;z-index:2;font-size:clamp(18px,2vw,28px);filter:drop-shadow(0 3px 2px #58765a55);pointer-events:none}
+.bench-one{left:31%;top:76%}.bench-two{right:8%;top:74%}.lamp-one{left:23%;top:41%}.lamp-two{right:29%;top:27%}
+.campus-sign{position:absolute;z-index:2;left:50%;top:8%;transform:translateX(-50%);padding:7px 14px;border:3px solid white;border-radius:15px;background:#ffffffd9;color:#826ba6;font-size:8px;font-weight:900;letter-spacing:1.3px;box-shadow:0 5px 13px #617d6930;pointer-events:none}.campus-sign span{color:#ed8eb7}
+.world-building{z-index:5}
+.world-building .building-roof{position:relative;overflow:hidden;border-radius:26px 26px 15px 15px;background:linear-gradient(145deg,#fff4d9,#e8c6ed 54%,#a9d8ef);box-shadow:0 9px 0 #aa96bd,0 16px 26px #536f7845,inset 0 0 0 4px #ffffffa0}
+.world-building .building-roof:before{content:"";position:absolute;inset:9px 12px 12px;border:2px solid #ffffffa8;border-radius:15px 15px 7px 7px;background:repeating-linear-gradient(90deg,#ffffff88 0 8px,transparent 8px 18px);opacity:.65}
+.world-building .building-roof:after{content:"";position:absolute;left:15%;right:15%;bottom:7px;height:22%;border-radius:7px 7px 2px 2px;background:#7f739b55;border:2px solid #ffffffa8}
+.world-building b{position:relative;z-index:1;border:2px solid #fff;background:#fffdf5f2;padding:5px 10px;border-radius:12px;box-shadow:0 5px 12px #5c527a24}
+.world-building small{position:relative;z-index:1}
+.world-player{z-index:9}
+.player-sprite{width:clamp(86px,9vw,120px);height:clamp(122px,13vw,164px);filter:drop-shadow(0 10px 6px #5c4c704a)}
+.chibi-avatar{overflow:visible}
+.chibi-head{left:19%;width:62%;height:47%;border:4px solid #654956;background:#ffddc9;box-shadow:inset 0 -6px #edb7aa,0 3px 0 #fff8}
+.chibi-face-fallback{position:relative;background:radial-gradient(ellipse at 50% 65%,#ffe6d9,#f5c5b7)}
+.face-eye{position:absolute;top:43%;width:10%;height:17%;border-radius:50% 50% 45% 45%;background:#4b3851;box-shadow:inset 0 3px #fff}
+.eye-left{left:28%}.eye-right{right:28%}
+.face-mouth{position:absolute;left:46%;top:67%;width:9%;height:6%;border-bottom:2px solid #c76c83;border-radius:50%}
+.face-nose{position:absolute;left:49%;top:60%;width:3%;height:3%;border-radius:50%;background:#d98d92}
+.chibi-hair-back{left:12%;width:76%;height:53%;background:linear-gradient(120deg,#503747,#80516a);border:4px solid #654956;border-radius:48% 48% 35% 35%}
+.chibi-bangs{background:linear-gradient(120deg,#503747,#80516a)}
+.chibi-body{left:22%;width:56%;height:32%;bottom:13%;border:4px solid #654956;border-radius:35% 35% 19% 19%;background:linear-gradient(140deg,#c5a4f4,#8e73cf 72%);box-shadow:inset 0 8px #ffffff70}
+.chibi-body:after{left:12%;right:12%;bottom:-28%;height:30%;background:#f8dce8;border:3px solid #654956;border-radius:0 0 9px 9px}
+.chibi-arm{position:absolute;z-index:2;top:58%;width:17%;height:25%;border:3px solid #654956;border-radius:18px;background:linear-gradient(90deg,#f5c9b7,#ffe0d0);transform-origin:50% 10%}
+.arm-left{left:12%;transform:rotate(23deg)}.arm-right{right:12%;transform:rotate(-23deg)}
+.chibi-leg{position:absolute;z-index:2;bottom:6%;width:17%;height:19%;border:3px solid #654956;border-radius:10px 10px 14px 14px;background:#f6cfc0}
+.leg-left{left:31%}.leg-right{right:31%}
+.chibi-bow{position:absolute;top:5%;right:13%;font-size:15px;color:#fff1b8;text-shadow:0 2px 4px #9a6bb0}
+.chibi-shoe{bottom:0;width:28%;height:11%;border:3px solid #654956;border-radius:45% 45% 35% 35%;background:linear-gradient(#fff,#f7c8df)}
+.chibi-avatar.boy .chibi-hair-back,.chibi-avatar.boy .chibi-bangs{background:linear-gradient(120deg,#293b54,#56627d)}
+.chibi-avatar.boy .chibi-body{background:linear-gradient(140deg,#8cc9e8,#628dbd)}
+.world-cat-friend .ky-cat-svg{width:clamp(64px,7vw,94px)}
+.world-cat-pop{z-index:20}
+@media(max-width:700px){.campus-building-block{opacity:.78;transform:scale(.75)}.campus-plaza{width:24%;height:18%;left:39%}.campus-fountain{width:38px;height:38px;left:47%}.campus-quad{display:none}.campus-sign{font-size:6px;top:4%}.campus-dorms{left:2%;top:10%;padding:5px}.campus-building-block b,.campus-building-block small{font-size:5px}.player-sprite{width:76px;height:112px}.chibi-head{border-width:3px}.chibi-body{border-width:3px}.chibi-arm,.chibi-leg{border-width:2px}}
+@media(prefers-reduced-motion:no-preference){.campus-fountain{animation:fountain-glow 3s ease-in-out infinite}.campus-plaza>span{animation:float-spark 3s ease-in-out infinite}.campus-building-block{animation:building-breathe 5s ease-in-out infinite alternate}}
+@keyframes fountain-glow{0%,100%{filter:drop-shadow(0 0 0 #fff)}50%{filter:drop-shadow(0 0 12px #9ce9f1)}}@keyframes building-breathe{from{translate:0 0}to{translate:0 -3px}}
