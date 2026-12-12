@@ -56,10 +56,10 @@ function ChibiAvatar({ avatar, style }: { avatar: string; style: "girl" | "boy" 
 }
 
 export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExit: () => void }) {
-  const [position, setPosition] = useState<Point>({ x: 48, y: 73 });
+  const [position, setPosition] = useState<Point>({ x: 50, y: 89 });
   const [activePlace, setActivePlace] = useState<Place | null>(null);
   const [storyPlace, setStoryPlace] = useState<Place | null>(null);
-  const homePosition = { x: 48, y: 73 };
+  const homePosition = { x: 50, y: 89 };
   const [toast, setToast] = useState("Welcome to your little AIU world! Walk around and say hi to the cats ✨");
   const [soundOn, setSoundOn] = useState(false);
   const [walking, setWalking] = useState(false);
@@ -199,19 +199,16 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         <div className="campus-lawn lawn-north"/><div className="campus-lawn lawn-east"/><div className="campus-lawn lawn-south"/>
         <div className="campus-plaza"><span>✿</span><b>AIU CENTRAL PLAZA</b><small>MEET · CREATE · GROW</small></div>
         <div className="campus-fountain"><span>⛲</span></div>
-        <div className="campus-building-block block-west"><i>🏫</i><b>ARTS & DESIGN</b><small>STUDIO WING</small></div>
-        <div className="campus-building-block block-east"><i>🏢</i><b>STUDENT SERVICES</b><small>ADMINISTRATION</small></div>
-        <div className="campus-building-block block-south"><i>🏟️</i><b>SPORTS HALL</b><small>MOVE & PLAY</small></div>
-        <div className="campus-dorms"><span>🏘️</span><b>STUDENT RESIDENCE</b></div>
+        
         <div className="campus-quad"><span>🌳</span><span>🌳</span><span>🌳</span><b>QUIET QUAD</b></div>
-        <div className="world-path path-one"/><div className="world-path path-two"/><div className="world-path path-three"/>
+        <div className="world-path path-one"/><div className="world-path path-two"/>
         <div className="world-garden garden-one">🌷　🌼　🌷　🌼　🌷</div><div className="world-garden garden-two">🌸　🌿　🌸　🌿　🌸</div>
         <div className="campus-bench bench-one">🪑</div><div className="campus-bench bench-two">🪑</div>
         <div className="campus-lamp lamp-one">💡</div><div className="campus-lamp lamp-two">💡</div>
         <div className="campus-sign">WELCOME TO AIU <span>♡</span></div>
         <div className="world-trees tree-line-one">🌳　🌲　🌳　🌸　🌳　🌲</div><div className="world-trees tree-line-two">🌲　🌳　🌸　🌳　🌲</div>
         {decorations.map(item => <button key={item.id} className="world-decoration" style={{left:item.x+"%",top:item.y+"%"}} onClick={event => {event.stopPropagation();setDecorations(current=>current.filter(d=>d.id!==item.id));setToast("Decoration picked up!");}} title="Pick up decoration">{item.emoji}</button>)}
-        {campusPlaces.map(place => <button key={place.id} className={activePlace?.id === place.id ? "world-building discovered" : "world-building"} style={{ left: place.x + "%", top: place.y + "%" }} onClick={event => { event.stopPropagation(); walkToPlace(place); }}><span className="building-roof">{place.emoji}</span><b>{place.name}</b><small>EXPLORE ♡</small></button>)}
+        {campusPlaces.map(place => <button key={place.id} className={(activePlace?.id === place.id ? "world-building discovered " : "world-building ") + (place.id === "main" ? "main-campus-building" : "")} style={{ left: place.x + "%", top: place.y + "%" }} onClick={event => { event.stopPropagation(); walkToPlace(place); }}><span className="building-roof">{place.id === "main" ? <span className="aiu-facade"><i/><i/><i/><i/><i/><b>ALA-TOO</b><small>INTERNATIONAL UNIVERSITY</small></span> : place.emoji}</span><b>{place.name}</b><small>EXPLORE ♡</small></button>)}
         {friends.map(cat => <button key={cat.id} className="world-cat-friend" style={{left:cat.x+"%",top:cat.y+"%"}} onClick={event=>{event.stopPropagation();meetCat(cat);}}><KyrgyzCat outfit={cat.outfit}/><b>{cat.name}</b><small>MEOW · САЛАМ!</small></button>)}
         <div className={walking ? "world-player walking" : "world-player"} style={{ left: position.x + "%", top: position.y + "%" }} onClick={event => event.stopPropagation()}><span className="player-shadow"/><div className="player-sprite"><ChibiAvatar avatar={avatar} style={avatarStyle} /></div><b>{student.name.split(" ")[0]}</b><small>YOU ARE HERE</small></div>
         <div className="world-floating world-float-one">✧</div><div className="world-floating world-float-two">♡</div><div className="world-floating world-float-three">✦</div>

@@ -166,3 +166,38 @@
 @media(max-width:700px){.campus-building-block{opacity:.78;transform:scale(.75)}.campus-plaza{width:24%;height:18%;left:39%}.campus-fountain{width:38px;height:38px;left:47%}.campus-quad{display:none}.campus-sign{font-size:6px;top:4%}.campus-dorms{left:2%;top:10%;padding:5px}.campus-building-block b,.campus-building-block small{font-size:5px}.player-sprite{width:76px;height:112px}.chibi-head{border-width:3px}.chibi-body{border-width:3px}.chibi-arm,.chibi-leg{border-width:2px}}
 @media(prefers-reduced-motion:no-preference){.campus-fountain{animation:fountain-glow 3s ease-in-out infinite}.campus-plaza>span{animation:float-spark 3s ease-in-out infinite}.campus-building-block{animation:building-breathe 5s ease-in-out infinite alternate}}
 @keyframes fountain-glow{0%,100%{filter:drop-shadow(0 0 0 #fff)}50%{filter:drop-shadow(0 0 12px #9ce9f1)}}@keyframes building-breathe{from{translate:0 0}to{translate:0 -3px}}
+
+/* Clean campus layout and illustrated university facade */
+.world-scene{background:radial-gradient(#ffffffb8 1.5px,transparent 2px),linear-gradient(180deg,#a9e2f6 0%,#d9f2fa 26%,#dff0ca 27%,#b7dcae 100%);background-size:34px 34px,100% 100%}
+.world-path.path-one{left:-4%;top:45%;width:108%;height:13%;border-radius:50%;transform:rotate(-2deg);z-index:1}
+.world-path.path-two{left:46%;top:12%;width:9%;height:105%;border-radius:48%;transform:rotate(1deg);z-index:1}
+.world-building{z-index:8;width:clamp(94px,10vw,142px);min-width:0;gap:4px;filter:drop-shadow(0 4px 4px #537b6030)}
+.world-building .building-roof{width:clamp(72px,7.6vw,104px);height:clamp(62px,6.8vw,90px);font-size:clamp(27px,3.3vw,42px);border-radius:23px 23px 15px 15px;box-shadow:0 6px 0 #b9a5c9,0 10px 18px #536f7830,inset 0 0 0 3px #ffffffaa}
+.world-building b{max-width:100%;padding:5px 8px;text-align:center;white-space:normal;line-height:1.2;font-size:clamp(8px,.78vw,11px);background:#fffdf7f5;border:2px solid white;border-radius:12px}
+.world-building small{font-size:7px;letter-spacing:1px}
+.main-campus-building{width:clamp(150px,17vw,230px)}
+.main-campus-building .building-roof{width:100%;height:clamp(86px,10vw,132px);padding:9px;border:5px solid #fff;background:linear-gradient(180deg,#f9fbff 0%,#e9eff7 58%,#b85b52 59%,#9e4548 100%);border-radius:17px 17px 9px 9px}
+.aiu-facade{position:relative;display:flex;align-items:flex-end;justify-content:space-evenly;gap:4px;width:100%;height:100%;padding:8px 7px 22px;background:repeating-linear-gradient(90deg,transparent 0 17%,#c95f5b 17% 20%,transparent 20% 25%),linear-gradient(#f7fbff,#e9eff6);border:2px solid #d7e0eb}
+.aiu-facade i{display:block;width:13%;height:48%;border:2px solid white;background:linear-gradient(90deg,#9bc8e5,#d8f3ff 48%,#7faed0)}
+.aiu-facade i:nth-child(2),.aiu-facade i:nth-child(4){height:64%}
+.aiu-facade b{position:absolute;bottom:5px;left:0;right:0;color:#24558a;background:#fff;font-size:clamp(7px,.8vw,10px);letter-spacing:1px;text-align:center}
+.aiu-facade small{position:absolute;bottom:-1px;left:0;right:0;color:#fff;background:#a94d4b;font-size:5px;letter-spacing:.7px;text-align:center}
+.campus-building-block,.campus-dorms,.path-three{display:none}
+.campus-plaza{left:42%;top:65%;width:17%;height:19%;z-index:2;opacity:.88}
+.campus-fountain{left:48%;top:68%;z-index:3;width:46px;height:46px}
+.world-player{z-index:10}
+.player-sprite{width:clamp(76px,7.8vw,104px);height:clamp(112px,11vw,145px)}
+.chibi-head{top:0;left:17%;width:66%;height:49%;border-radius:48% 48% 43% 43%;background:linear-gradient(145deg,#ffe9df,#f3c2b4)}
+.chibi-hair-back{top:-3%;left:10%;width:80%;height:54%;border-radius:49% 49% 35% 35%;background:linear-gradient(110deg,#473443,#76516b 70%,#3c3048)}
+.chibi-bangs{background:linear-gradient(110deg,#473443,#76516b 70%,#3c3048)}
+.chibi-body{left:19%;width:62%;height:33%;bottom:12%;border-radius:38% 38% 22% 22%;background:linear-gradient(135deg,#d6b8ff,#9b7bd5 70%,#8064b8)}
+.chibi-neck{bottom:37%;height:10%}
+.chibi-arm{top:59%;width:18%;height:25%;border-radius:16px 16px 20px 20px}
+.arm-left{left:8%;transform:rotate(20deg)}.arm-right{right:8%;transform:rotate(-20deg)}
+.chibi-leg{bottom:5%;height:20%;width:18%}.leg-left{left:30%}.leg-right{right:30%}
+.chibi-sock{position:absolute;z-index:4;bottom:5%;width:18%;height:8%;background:#fff6fb;border-radius:4px}
+.sock-left{left:30%}.sock-right{right:30%}
+.chibi-shoe{bottom:0;width:26%;height:10%;background:linear-gradient(#fff,#f4b9d5)}
+.world-cat-pop{top:auto;right:16px;bottom:14px;width:min(300px,calc(100vw - 35px));z-index:25;grid-template-columns:66px 1fr}
+@media(max-width:900px){.world-building{width:clamp(82px,12vw,110px)}.main-campus-building{width:clamp(125px,18vw,165px)}.world-building .building-roof{width:76px;height:65px}.main-campus-building .building-roof{width:100%;height:88px}}
+@media(max-width:650px){.world-building{width:80px}.world-building .building-roof{width:60px;height:54px}.world-building b{font-size:7px;padding:4px 5px}.main-campus-building{width:115px}.main-campus-building .building-roof{height:72px}.campus-plaza{left:39%;width:22%;height:14%}.campus-fountain{width:34px;height:34px;left:47%}.world-cat-pop{width:min(260px,calc(100vw - 24px));right:8px;bottom:8px}.player-sprite{width:70px;height:104px}}
