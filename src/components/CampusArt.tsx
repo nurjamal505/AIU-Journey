@@ -114,12 +114,21 @@ export const PROPS: { k: string; x: number; y: number; w: number }[] = [
 ];
 
 export function Roads() {
-  const d = "M4 28H96M4 50H96M4 75H96M8 28V75M25 28V75M50 28V82M75 28V75M92 28V75M8 50H92";
-  const stubs = [8,25,50,75,92].flatMap(x => [28,50,75].map(y => `M${x} ${y}V${y + 5}`)).join("");
+  // A clean campus grid: continuous straight walkways with rounded joins.
+  const paths = [
+    "M50 10V90",
+    "M8 50H92",
+    "M25 28V75",
+    "M75 28V75",
+    "M8 28H92",
+    "M8 75H92",
+  ];
   return <svg className="campus-roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d={d + stubs} fill="none" stroke="#fff7e9" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
-    <path d={d + stubs} fill="none" stroke="#f3dfba" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
-    <path d={d} fill="none" stroke="#e5cb9a" strokeWidth="1.500" strokeDasharray="5 9" vectorEffect="non-scaling-stroke"/>
+    <g fill="none" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke">
+      {paths.map((d, i) => <path key={i} d={d} stroke="#fff9ed" strokeWidth="25"/> )}
+      {paths.map((d, i) => <path key={i} d={d} stroke="#f1dfc3" strokeWidth="18"/> )}
+      {paths.map((d, i) => <path key={i} d={d} stroke="#dfc79f" strokeWidth="1.5" strokeDasharray="5 10"/> )}
+    </g>
   </svg>;
 }
 
