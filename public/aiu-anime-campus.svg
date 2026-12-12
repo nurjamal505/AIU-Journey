@@ -68,4 +68,20 @@
 <g fill="#fff0f6" stroke="#d78ead" stroke-width="2"><circle cx="260" cy="710" r="12"/><circle cx="285" cy="710" r="12"/><circle cx="1280" cy="715" r="12"/><circle cx="1305" cy="715" r="12"/></g>
 <g fill="#8e745e"><rect x="235" y="680" width="70" height="8" rx="4"/><rect x="1255" y="685" width="70" height="8" rx="4"/></g>
 <g stroke="#6c625d" stroke-width="6" fill="none"><path d="M335 655V585 M335 585q0-18 18-18"/><path d="M1240 650V580 M1240 580q0-18 18-18"/></g><g fill="#ffe6a1"><circle cx="353" cy="567" r="9"/><circle cx="1258" cy="559" r="9"/></g>
+
+<!-- Additional campus map scenery: fountain plaza, curved walkways, garden beds and lamps -->
+<g opacity=".98">
+ <ellipse cx="800" cy="670" rx="155" ry="54" fill="#d8e9dc" stroke="#fff5df" stroke-width="9"/>
+ <ellipse cx="800" cy="670" rx="65" ry="25" fill="#8bc9dc" stroke="#fff" stroke-width="8"/>
+ <path d="M800 645Q780 610 800 590Q820 610 800 645" fill="#a8dff0" stroke="#fff" stroke-width="4"/>
+ <path d="M800 645Q765 615 770 596Q800 610 800 645" fill="#d1f3fa" stroke="#fff" stroke-width="3"/>
+ <path d="M0 825Q330 740 570 810T1110 805T1600 790" fill="none" stroke="#f7e7cc" stroke-width="58"/>
+ <path d="M0 825Q330 740 570 810T1110 805T1600 790" fill="none" stroke="#c8a98c" stroke-width="3"/>
+ <g fill="#8abf88" stroke="#fff2d8" stroke-width="4">
+  <ellipse cx="270" cy="650" rx="65" ry="28"/><ellipse cx="390" cy="715" rx="52" ry="22"/><ellipse cx="1210" cy="650" rx="65" ry="28"/><ellipse cx="1090" cy="715" rx="52" ry="22"/>
+ </g>
+ <g fill="#f6a9c7"><circle cx="245" cy="645" r="8"/><circle cx="270" cy="635" r="8"/><circle cx="295" cy="647" r="8"/><circle cx="1185" cy="645" r="8"/><circle cx="1210" cy="635" r="8"/><circle cx="1235" cy="647" r="8"/></g>
+ <g stroke="#806b62" stroke-width="8" stroke-linecap="round"><path d="M470 760V680M1130 760V680"/></g>
+ <g fill="#ffe8a5" stroke="#fff" stroke-width="3"><circle cx="470" cy="674" r="13"/><circle cx="1130" cy="674" r="13"/></g>
+</g>
 </svg>
