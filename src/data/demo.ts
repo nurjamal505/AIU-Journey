@@ -7,7 +7,7 @@ export type Milestone = {
   status: "completed" | "current" | "locked";
   detail: string;
   x: number;
-  z: number;
+  y: number;
 };
 
 export type Student = {
@@ -18,43 +18,54 @@ export type Student = {
   faculty: string;
   semester: number;
   gpa: number;
+  average: number;
   progress: number;
   credits: number;
   badges: string[];
   milestones: Milestone[];
-};
-
-const journey = (statuses: Milestone["status"][]): Milestone[] => {
-  const base = [
-    ["admission", "Admission", "Your journey begins", "Welcome to AIU. Your university journey starts here.", "Sep 2024", "Your admission milestone records the beginning of your academic story.", -4, -3],
-    ["first-semester", "First semester", "First steps on campus", "Your first semester and foundational courses.", "Jan 2025", "A milestone for completing the first semester and adapting to university life.", -2, 0],
-    ["midpoint", "Academic growth", "Building momentum", "Courses, projects and new skills.", "Jun 2025", "Track your academic progress, course results and completed credits.", 0, -3],
-    ["community", "Campus life", "Beyond the classroom", "Events, clubs and student activities.", "Oct 2025", "Your participation in university events and extracurricular activities appears here.", 2, 0],
-    ["graduation", "Graduation", "The next chapter", "Your future destination.", "2028", "This milestone will unlock when the required academic stages are completed.", 4, -3],
-  ] as const;
-  return base.map((m, i) => ({
-    id: m[0], title: m[1], short: m[2], description: m[3], date: m[4],
-    status: statuses[i], detail: m[5], x: m[6], z: m[7],
-  }));
+  avatarUrl?: string;
 };
 
 export const students: Student[] = [
   {
-    id: "student-001", name: "Amina Sadykova", initials: "AS", program: "Computer Science",
-    faculty: "Engineering & Informatics", semester: 5, gpa: 3.72, progress: 68, credits: 96,
-    badges: ["Early Explorer", "Consistent Learner", "Event Participant"],
-    milestones: journey(["completed", "completed", "current", "completed", "locked"]),
+    id: "230142008",
+    name: "Nurjamal Osmonalieva",
+    initials: "NO",
+    program: "Чыгармачыл өндүрүштүн негиздери · Bachelor",
+    faculty: "Faculty of Engineering and Informatics",
+    semester: 7,
+    gpa: 3.24,
+    average: 82.42,
+    progress: 78,
+    credits: 156,
+    badges: [
+      "International Academic Mobility · Hof University",
+      "GameLab Club Member",
+      "AIU Open Day Participant",
+      "Startup: From Idea to Launch · A+",
+      "Design Thinking · A+",
+      "History of Kyrgyzstan · A+",
+    ],
+    milestones: [
+      { id: "admission", title: "The beginning", short: "Your AIU story starts", description: "First day of a new chapter", date: "21 Jul 2023", status: "completed", detail: "Your registration and admission to AIU. Every big journey starts with one brave step.", x: 12, y: 56 },
+      { id: "first-year", title: "First year", short: "New people, new ideas", description: "Learning the rhythm of university", date: "2023–2024", status: "completed", detail: "Your first academic year: new subjects, first projects and the start of your creative path.", x: 30, y: 30 },
+      { id: "gamelab", title: "GameLab era", short: "Found your creative crew", description: "GameLab Club Member", date: "Mar–Jun 2025", status: "completed", detail: "You joined the GameLab community and explored creativity beyond the classroom.", x: 49, y: 57 },
+      { id: "hof", title: "A little world tour", short: "Hof University, Germany", description: "International Academic Mobility", date: "2025–2026", status: "completed", detail: "An international academic mobility experience at Hof University, Germany.", x: 68, y: 29 },
+      { id: "next", title: "The next chapter", short: "More dreams loading…", description: "Your story is still being written", date: "2026–2027", status: "current", detail: "Keep collecting experiences, ideas and people. Your next milestone is waiting.", x: 87, y: 56 },
+    ],
   },
-  {
-    id: "student-002", name: "Daniel Kim", initials: "DK", program: "Software Engineering",
-    faculty: "Engineering & Informatics", semester: 3, gpa: 3.18, progress: 42, credits: 54,
-    badges: ["First Steps", "Team Player"],
-    milestones: journey(["completed", "completed", "current", "locked", "locked"]),
-  },
-  {
-    id: "student-003", name: "Meerim Asanova", initials: "MA", program: "Information Systems",
-    faculty: "Engineering & Informatics", semester: 1, gpa: 3.91, progress: 16, credits: 18,
-    badges: ["Welcome to AIU"],
-    milestones: journey(["completed", "current", "locked", "locked", "locked"]),
-  },
+];
+
+export const memories = [
+  { date: "Apr 2025", title: "AIU Open Day", note: "A campus day worth remembering.", sticker: "🌸" },
+  { date: "Mar–Jun 2025", title: "GameLab Club", note: "Creative ideas, teamwork and new friends.", sticker: "🎮" },
+  { date: "2025–2026", title: "Hof University, Germany", note: "A new place, a new perspective.", sticker: "✈️" },
+];
+
+export const campusPlaces = [
+  { id: "main", name: "Main Building", x: 48, y: 36, emoji: "🏫", note: "Where your campus story unfolds." },
+  { id: "library", name: "Library", x: 20, y: 24, emoji: "📚", note: "Quiet corner, big ideas." },
+  { id: "gamelab", name: "GameLab", x: 73, y: 24, emoji: "🎮", note: "Make something playful." },
+  { id: "student", name: "Student Center", x: 27, y: 72, emoji: "🧋", note: "Meet, relax and recharge." },
+  { id: "garden", name: "Campus Garden", x: 76, y: 70, emoji: "🌷", note: "Take a tiny break." },
 ];
