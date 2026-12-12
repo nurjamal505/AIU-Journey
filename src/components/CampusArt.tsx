@@ -105,20 +105,17 @@ export function Prop({ kind }: { kind: string }): ReactNode {
 }
 
 export const PROPS: { k: string; x: number; y: number; w: number }[] = [
-  { k: "tree", x: 3, y: 24, w: 6 }, { k: "tree", x: 97, y: 24, w: 6 }, { k: "tree", x: 26, y: 27, w: 5 }, { k: "tree", x: 74, y: 27, w: 5 },
-  { k: "tree", x: 36, y: 90, w: 5 }, { k: "tree", x: 64, y: 90, w: 5 }, { k: "tree", x: 3, y: 98, w: 5 }, { k: "tree", x: 97, y: 98, w: 5 },
-  { k: "bush", x: 14, y: 50, w: 4 }, { k: "bush", x: 86, y: 50, w: 4 }, { k: "bush", x: 14, y: 76, w: 4 }, { k: "bush", x: 86, y: 76, w: 4 },
-  { k: "bush", x: 27, y: 55, w: 4 }, { k: "bush", x: 73, y: 55, w: 4 },
-  { k: "lamp", x: 33, y: 76, w: 2 }, { k: "lamp", x: 67, y: 76, w: 2 }, { k: "lamp", x: 33, y: 96, w: 2 }, { k: "lamp", x: 67, y: 96, w: 2 }, { k: "lamp", x: 27, y: 46, w: 2 }, { k: "lamp", x: 73, y: 46, w: 2 },
-  { k: "bench", x: 41, y: 75, w: 4 }, { k: "bench", x: 59, y: 75, w: 4 },
-  { k: "flowers", x: 42, y: 97, w: 7 }, { k: "flowers", x: 58, y: 97, w: 7 }, { k: "flowers", x: 50, y: 66, w: 6 },
-  { k: "bike", x: 13, y: 72, w: 4 }, { k: "bike", x: 15, y: 72, w: 4 }, { k: "bike", x: 85, y: 72, w: 4 },
-  { k: "sign", x: 33, y: 82, w: 6 }, { k: "sign", x: 67, y: 82, w: 6 },
+ {k:"tree",x:3,y:18,w:5},{k:"tree",x:97,y:18,w:5},{k:"tree",x:3,y:91,w:5},{k:"tree",x:97,y:91,w:5},
+ {k:"tree",x:17,y:14,w:4},{k:"tree",x:83,y:14,w:4},{k:"tree",x:17,y:88,w:4},{k:"tree",x:83,y:88,w:4},
+ {k:"bush",x:12,y:39,w:3},{k:"bush",x:88,y:39,w:3},{k:"bush",x:12,y:64,w:3},{k:"bush",x:88,y:64,w:3},
+ {k:"lamp",x:38,y:42,w:1.5},{k:"lamp",x:62,y:42,w:1.5},{k:"lamp",x:38,y:67,w:1.5},{k:"lamp",x:62,y:67,w:1.5},
+ {k:"bench",x:43,y:61,w:3},{k:"bench",x:57,y:61,w:3},{k:"flowers",x:34,y:91,w:5},{k:"flowers",x:66,y:91,w:5},
+ {k:"bike",x:15,y:57,w:3},{k:"bike",x:85,y:57,w:3},{k:"sign",x:35,y:78,w:4},{k:"sign",x:65,y:78,w:4}
 ];
 
 export function Roads() {
-  const d = "M4 41H27M73 41H96M4 67H27M73 67H96M4 93H96M27 41V93M73 41V93M50 70V76";
-  const stubs = [8, 20, 80, 92].flatMap(x => [36, 62, 88].map(y => `M${x} ${y}V${y + 5}`)).join("");
+  const d = "M4 28H96M4 50H96M4 75H96M8 28V75M25 28V75M50 28V82M75 28V75M92 28V75M8 50H92";
+  const stubs = [8,25,50,75,92].flatMap(x => [28,50,75].map(y => `M${x} ${y}V${y + 5}`)).join("");
   return <svg className="campus-roads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path d={d + stubs} fill="none" stroke="#fff7e9" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>
     <path d={d + stubs} fill="none" stroke="#f3dfba" strokeWidth="17" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke"/>

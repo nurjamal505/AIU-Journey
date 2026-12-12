@@ -13,10 +13,10 @@ type CatFriend = { id: string; name: string; x: number; y: number; outfit: strin
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const friends: CatFriend[] = [
-  { id: "ak-moor", name: "Ak-Moor", x: 72, y: 91, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
-  { id: "bai-barys", name: "Bai-Barys", x: 84, y: 91, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
-  { id: "kymyz", name: "Kymyz", x: 65, y: 91, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
-  { id: "tumar", name: "Tumar", x: 57, y: 92, outfit: "white kalpak", fur: "#f4f1eb", pattern: "tuxedo", line: "Мрр! Come sit with us for a little campus break. 🐾" },
+  { id: "ak-moor", name: "Ak-Moor", x: 40, y: 91, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
+  { id: "bai-barys", name: "Bai-Barys", x: 60, y: 91, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
+  { id: "kymyz", name: "Kymyz", x: 48, y: 94, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
+  { id: "tumar", name: "Tumar", x: 70, y: 94, outfit: "white kalpak", fur: "#f4f1eb", pattern: "tuxedo", line: "Мрр! Come sit with us for a little campus break. 🐾" },
 ];
 
 function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
@@ -251,7 +251,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       setToast("A new little decoration! You made this corner yours ♡"); playSound("place");
       return;
     }
-    const point = { x: clamp(((event.clientX - bounds.left) / bounds.width) * 100, 5, 95), y: clamp(((event.clientY - bounds.top) / bounds.height) * 100, 18, 93) };
+    const point = { x: clamp((mapX / bounds.width) * 100, 5, 95), y: clamp((mapY / bounds.height) * 100, 18, 93) };
     setPosition(point); setWalking(true);
     window.setTimeout(() => setWalking(false), 300);
     const cat = friends.find(item => Math.hypot(item.x - point.x, item.y - point.y) < 10);

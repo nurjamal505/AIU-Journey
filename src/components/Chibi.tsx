@@ -3,8 +3,8 @@ import { useId } from "react";
 export type Look = { skin: string; hair: string; hairHi: string; eyes: string; top: string; bottom: string; accent: string };
 // Base looks; a future avatar editor only needs to pass a modified Look (hair, eyes, skin, outfit colours).
 export const LOOKS: Record<"girl" | "boy", Look> = {
-  girl: { skin: "#ffe3d0", hair: "#3d2b4d", hairHi: "#8a6bb5", eyes: "#7a5ce0", top: "#2f4f8f", bottom: "#a8486e", accent: "#ff7fb0" },
-  boy: { skin: "#f8d5b8", hair: "#2b2a3f", hairHi: "#5b7bc4", eyes: "#2f8f9d", top: "#4f78b8", bottom: "#3d4468", accent: "#ff6b57" },
+  girl: { skin: "#ffe3d0", hair: "#17151b", hairHi: "#514b55", eyes: "#17131a", top: "#2f4f8f", bottom: "#a8486e", accent: "#ff7fb0" },
+  boy: { skin: "#f8d5b8", hair: "#17151b", hairHi: "#514b55", eyes: "#17131a", top: "#4f78b8", bottom: "#3d4468", accent: "#ff6b57" },
 };
 const OUT = "#5b4260";
 
@@ -67,7 +67,8 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
       <Eye x={boy ? 45 : 44} id={id} boy={boy}/><Eye x={boy ? 75 : 76} id={id} boy={boy}/>
       <path d={boy ? "M36 56Q45 51 53 55M67 55Q75 51 84 56" : "M37 56Q44 51 52 54M68 54Q76 51 83 56"} stroke={L.hair} strokeWidth={boy ? 3 : 1.800} strokeLinecap="round" fill="none"/>
       <path d="M59 83Q60.500 85 62 83" stroke="#c98a76" strokeWidth="1.500" fill="none" strokeLinecap="round"/>
-      <path d={boy ? "M53 90Q60 95 67 90" : "M54 89Q60 95 66 89"} stroke="#b0546a" strokeWidth="2" fill={boy ? "none" : "#ff9db0"} strokeLinecap="round" strokeLinejoin="round"/>
+      {!boy && <g className="cb-glasses" fill="#ffffff12" stroke="#292631" strokeWidth="2.8" strokeLinecap="round"><rect x="31" y="61" width="27" height="23" rx="8"/><rect x="62" y="61" width="27" height="23" rx="8"/><path d="M58 68Q60 66 62 68M29 67L24 64M89 67L94 64"/></g>}
+      <path d={boy ? "M53 90Q60 95 67 90" : "M54 89Q60 95 66 89" stroke="#b0546a" strokeWidth="2" fill={boy ? "none" : "#ff9db0"} strokeLinecap="round" strokeLinejoin="round"/>
       <ellipse cx="36" cy="82" rx="6" ry="3.400" fill="#ff8fa8" opacity=".55"/><ellipse cx="84" cy="82" rx="6" ry="3.400" fill="#ff8fa8" opacity=".55"/>
       {/* hair front */}
       {boy ? <>
