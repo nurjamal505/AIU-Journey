@@ -11,9 +11,9 @@ type CatFriend = { id: string; name: string; x: number; y: number; outfit: strin
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const friends: CatFriend[] = [
-  { id: "ak-moor", name: "Ak-Moor", x: 40, y: 79, outfit: "white kalpak", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
-  { id: "bai-barys", name: "Bai-Barys", x: 52, y: 80, outfit: "blue chapan", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
-  { id: "kymyz", name: "Kymyz", x: 64, y: 79, outfit: "red velvet vest", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
+  { id: "ak-moor", name: "Ak-Moor", x: 41, y: 72, outfit: "white kalpak", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
+  { id: "bai-barys", name: "Bai-Barys", x: 52, y: 73, outfit: "blue chapan", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
+  { id: "kymyz", name: "Kymyz", x: 63, y: 72, outfit: "red velvet vest", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
 ];
 
 function KyrgyzCat({ outfit }: { outfit: string }) {
