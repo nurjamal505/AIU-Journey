@@ -283,3 +283,41 @@
 .campus-hotspot{max-width:clamp(105px,14vw,190px);padding:6px 10px 6px 6px;box-shadow:0 5px 0 #b7a8c2,0 9px 15px #40566a24}
 .hotspot-dot{flex-basis:23px;width:23px;height:23px}
 @media(max-width:700px){.tech-props{padding:5px 7px;opacity:.9}.tech-left{left:2%;top:57%}.tech-right{right:2%;top:57%}.tech-props b{font-size:6px}.tech-props small{display:none}.campus-laptop{left:45%;bottom:18%;font-size:18px}.campus-hotspot{max-width:105px}.music-toggle{display:none}}
+
+
+/* Full illustrated campus, branded seal and explorable room interiors */
+.world-brand{gap:10px}.aiu-seal,.campus-seal{display:inline-grid;place-items:center;width:42px;height:42px;flex:none}.aiu-seal svg,.campus-seal svg{width:100%;height:100%;filter:drop-shadow(0 3px 3px #43516b33)}
+.anime-campus-title{display:flex;align-items:center;gap:8px;padding:8px 18px}.anime-campus-title small{display:none}.campus-seal{width:30px;height:30px}
+.world-story-card{width:min(1020px,96vw);min-height:min(650px,88vh);grid-template-columns:minmax(330px,1.12fr) minmax(310px,.88fr)}
+.world-story-art.room-scene{min-height:580px;display:block;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#9bd4ec 0 10%,#d8eff3 10% 13%,#f5e7d6 13% 74%,#bd8b69 74% 77%,#9e725d 77%);border-right:1px solid #f3d9c9}
+.room-scene:before{content:"";position:absolute;inset:13% 0 24%;background:linear-gradient(90deg,#fff1df,#f6e6d7 50%,#eed9c9);z-index:-1}
+.room-ceiling-light{position:absolute;top:4%;left:50%;width:100px;height:40px;transform:translateX(-50%);border-radius:0 0 50% 50%;background:#fff5cf;box-shadow:0 9px 30px #ffe7a177;text-align:center;color:#e4b65e;font-size:28px}
+.room-window{position:absolute;top:17%;left:8%;width:34%;height:27%;border:10px solid #fff8ed;border-radius:8px;background:linear-gradient(#9eddf2 0 58%,#b9d8a8 58%);box-shadow:0 4px 12px #8c756a44}
+.room-window:before{content:"";position:absolute;inset:0 48%;background:#fff8ed}.room-window:after{content:"";position:absolute;left:0;right:0;top:48%;height:7px;background:#fff8ed}
+.room-window span{position:absolute;right:10%;top:7%;color:#ffe28c;font-size:28px}.room-window i{position:absolute;left:8%;top:8%;font-style:normal;color:#fff;font-size:21px}.room-window b{position:absolute;bottom:-22px;left:0;right:0;text-align:center;color:#9c8c85;font-size:7px;letter-spacing:2px}
+.room-wall-clock{position:absolute;right:12%;top:15%;width:47px;height:47px;display:grid;place-items:center;border:5px solid #fff;border-radius:50%;background:#fff7e7;color:#9a7d69;font-size:30px;box-shadow:0 3px 9px #8d746044}
+.room-poster{position:absolute;right:8%;top:29%;width:33%;height:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#fff8e9;border:7px solid #b88e70;border-radius:5px;box-shadow:0 5px 0 #8c6a55;color:#5479a0;text-align:center;font-size:clamp(8px,1vw,13px);letter-spacing:1px}
+.room-poster span{color:#d59bb0;font-size:17px}
+.room-bookshelf{position:absolute;left:4%;bottom:23%;width:23%;height:23%;display:flex;align-items:flex-end;justify-content:space-evenly;padding:5px;background:#a87351;border:8px solid #8b5f48;border-bottom-width:12px;box-shadow:0 8px 0 #714c3c;font-size:clamp(15px,2vw,27px)}
+.room-bookshelf:before,.room-bookshelf:after{content:"";position:absolute;left:0;right:0;height:7px;background:#704b3c}.room-bookshelf:before{top:48%}.room-bookshelf:after{bottom:45%}
+.room-desk{position:absolute;left:30%;bottom:20%;width:50%;height:9%;border-radius:5px;background:#a66e4b;border:5px solid #85553f;box-shadow:0 12px 0 #704a3b}
+.room-desk:before,.room-desk:after{content:"";position:absolute;top:90%;width:9px;height:100px;background:#81553f}.room-desk:before{left:8%}.room-desk:after{right:8%}
+.room-monitor{position:absolute;left:28%;bottom:100%;width:38%;height:112px;border:9px solid #5b647b;border-bottom-width:15px;border-radius:12px;background:linear-gradient(145deg,#1c365c,#326c89);box-shadow:0 6px 0 #46506b;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#9ef5e4;font-weight:900;letter-spacing:2px;font-size:24px}
+.room-monitor i{font-size:9px;line-height:1.5;font-style:normal;color:#d2f4ff;text-align:center;letter-spacing:2px}
+.room-keyboard{position:absolute;left:24%;top:12%;color:#dce4ed;font-size:12px;letter-spacing:2px}.room-mug{position:absolute;right:7%;top:-34px;font-size:30px}
+.room-chair{position:absolute;right:8%;bottom:17%;font-size:65px;color:#678a9c;transform:rotate(90deg)}
+.room-plant{position:absolute;right:3%;bottom:22%;font-size:38px}
+.room-rug{position:absolute;left:28%;bottom:3%;width:58%;height:15%;border-radius:50%;background:#d7a5a6;opacity:.65;z-index:-1}
+.room-door{position:absolute;right:0;bottom:15%;width:12%;height:46%;border:8px solid #a77a5b;border-bottom:0;border-radius:45% 45% 0 0;background:linear-gradient(90deg,#b67d59,#d9a67d);box-shadow:inset 8px 0 #f0c69c}
+.room-door span{position:absolute;top:15%;left:0;right:0;text-align:center;color:#fff5e6;font-size:7px;letter-spacing:1px}
+.room-character{position:absolute;z-index:3;left:48%;bottom:22%;width:76px;height:130px;transform:translateX(-50%);filter:drop-shadow(0 5px 4px #59443a44)}
+.room-character-head{position:absolute;left:17%;top:0;width:66%;height:54%;border:5px solid #654b52;border-radius:48% 48% 43% 43%;background:radial-gradient(circle at 35% 43%,#fff 0 4%,transparent 5%),radial-gradient(circle at 67% 43%,#fff 0 4%,transparent 5%),#f4c9b8;color:#8b5964;text-align:center;padding-top:24px;font-size:22px}
+.room-character-head:before{content:"";position:absolute;left:-5px;right:-5px;top:-7px;height:38%;background:#533b4b;border-radius:50% 50% 25% 25%}
+.room-character-body{position:absolute;left:10%;bottom:0;width:80%;height:49%;border:4px solid #654b52;border-radius:35% 35% 15% 15%;background:linear-gradient(140deg,#bca5f4,#866fc5);color:#fff;text-align:center;padding-top:18px;font-size:20px}
+.room-entry-label{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;padding:7px 15px;border:2px solid white;border-radius:13px;background:#fffaf0e8;color:#665779;font-size:11px}
+.room-entry-label small{font-size:7px;letter-spacing:1.5px;color:#a88ab9}
+.world-story-copy{padding:clamp(20px,3vw,40px);background:linear-gradient(150deg,#fffaf2,#fff1e7)}
+.world-story-copy h2{font-size:clamp(24px,3vw,34px)}
+.world-story-copy p{font-size:clamp(13px,1.2vw,15px);line-height:1.85}
+.world-story-close{z-index:8}
+@media(max-width:760px){.world-story-card{display:flex;flex-direction:column;max-height:92vh;overflow:auto}.world-story-art.room-scene{min-height:360px;flex:none}.world-story-copy{padding:22px}.room-bookshelf{height:22%}.room-monitor{height:75px}.room-door{height:42%}.world-brand small{display:none}}
