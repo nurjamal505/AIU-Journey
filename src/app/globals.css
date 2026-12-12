@@ -321,3 +321,24 @@
 .world-story-copy p{font-size:clamp(13px,1.2vw,15px);line-height:1.85}
 .world-story-close{z-index:8}
 @media(max-width:760px){.world-story-card{display:flex;flex-direction:column;max-height:92vh;overflow:auto}.world-story-art.room-scene{min-height:360px;flex:none}.world-story-copy{padding:22px}.room-bookshelf{height:22%}.room-monitor{height:75px}.room-door{height:42%}.world-brand small{display:none}}
+
+/* Character polish: expressive anime eyes, layered fringe, accessories and silhouette */
+.chibi-face-fallback{position:relative;background:radial-gradient(ellipse at 50% 70%,#ffe2d8 0 35%,transparent 70%),linear-gradient(145deg,#ffebdf,#f4c4bd)}
+.chibi-face-fallback .face-eye{top:42%;width:13%;height:20%;border-radius:48% 48% 52% 52%;background:linear-gradient(90deg,#382b45,#69435d);box-shadow:inset 2px 3px 0 #fff,inset -2px -2px 0 #ad7890,0 1px 2px #553b50;transform:rotate(-3deg)}
+.chibi-face-fallback .eye-right{transform:rotate(3deg)}
+.chibi-face-fallback .face-eye:after{content:"";position:absolute;right:13%;top:10%;width:32%;height:30%;border-radius:50%;background:#fff}
+.chibi-face-fallback .face-mouth{top:70%;left:45%;width:11%;height:7%;border-bottom:3px solid #bb647a}
+.chibi-head{box-shadow:inset 0 -6px 0 #e8b6a7,0 4px 10px #5c465044}
+.chibi-bangs{height:31%;background:linear-gradient(120deg,#3c2938,#765064 60%,#4c3548);filter:drop-shadow(0 2px 1px #392b3c)}
+.chibi-hair-back{background:linear-gradient(110deg,#392838 0%,#79536a 48%,#493044 100%);box-shadow:inset 5px 0 0 #ffffff20}
+.chibi-avatar.girl .chibi-hair-back:before,.chibi-avatar.girl .chibi-hair-back:after{content:"";position:absolute;top:28%;width:27%;height:83%;background:linear-gradient(90deg,#3c2938,#765064);border:3px solid #654956;border-top:0;border-radius:0 0 48% 48%;z-index:1}
+.chibi-avatar.girl .chibi-hair-back:before{left:-6%;transform:rotate(5deg)}
+.chibi-avatar.girl .chibi-hair-back:after{right:-6%;transform:rotate(-5deg)}
+.chibi-avatar.girl .chibi-head:after{content:"";position:absolute;z-index:4;right:-3%;top:4%;width:21%;height:14%;background:linear-gradient(135deg,#f7d7e9,#d88bb9);clip-path:polygon(0 50%,42% 0,48% 42%,100% 12%,74% 78%,100% 100%,42% 64%);filter:drop-shadow(0 2px 2px #875e83)}
+.chibi-blush{height:10%;filter:blur(.3px)}
+.chibi-body{background:linear-gradient(135deg,#d8c5ff,#9c83df 72%,#8067bd);box-shadow:inset 0 7px 0 #ffffff8a,0 4px 8px #4d3b6944}
+.chibi-body:before{content:"";position:absolute;top:-4%;left:20%;width:60%;height:20%;background:#fff5fa;clip-path:polygon(0 0,50% 100%,100% 0)}
+.chibi-arm{box-shadow:inset 3px 0 4px #fff6}
+.chibi-shoe{box-shadow:inset 0 3px 0 #fff,0 3px 3px #58435a55}
+.chibi-spark{color:#fff1ad;text-shadow:0 2px 7px #ae83c7;font-size:17px}
+.world-story-art.room-scene{box-shadow:inset 0 -16px 25px #6e4c3c22}
