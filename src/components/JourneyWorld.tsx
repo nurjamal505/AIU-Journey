@@ -7,22 +7,22 @@ import { campusPlaces, students } from "@/data/demo";
 type Place = typeof campusPlaces[number];
 type Point = { x: number; y: number };
 type Decoration = { id: number; emoji: string; x: number; y: number };
-type CatFriend = { id: string; name: string; x: number; y: number; outfit: string; line: string };
+type CatFriend = { id: string; name: string; x: number; y: number; outfit: string; fur: string; line: string };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const friends: CatFriend[] = [
-  { id: "ak-moor", name: "Ak-Moor", x: 41, y: 72, outfit: "white kalpak", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
-  { id: "bai-barys", name: "Bai-Barys", x: 52, y: 73, outfit: "blue chapan", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
-  { id: "kymyz", name: "Kymyz", x: 63, y: 72, outfit: "red velvet vest", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
+  { id: "ak-moor", name: "Ak-Moor", x: 36, y: 74, outfit: "white kalpak", fur: "#fff4e9", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
+  { id: "bai-barys", name: "Bai-Barys", x: 47, y: 76, outfit: "blue chapan", fur: "#d5e9f7", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
+  { id: "kymyz", name: "Kymyz", x: 59, y: 74, outfit: "red velvet vest", fur: "#f2c5a5", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
 ];
 
-function KyrgyzCat({ outfit }: { outfit: string }) {
+function KyrgyzCat({ outfit, fur }: { outfit: string; fur: string }) {
   const blue = outfit === "blue chapan";
   const red = outfit === "red velvet vest";
   return <svg viewBox="0 0 100 116" role="img" aria-label={"Cute cat wearing " + outfit} className="ky-cat-svg">
     <ellipse cx="50" cy="108" rx="29" ry="5" fill="#66558b" opacity=".15"/>
-    <path d="M22 48 L18 13 Q17 5 26 13 L40 27 Q50 23 60 27 L75 12 Q84 5 82 17 L78 50" fill="#fff4e9" stroke="#8b718b" strokeWidth="3" strokeLinejoin="round"/>
-    <ellipse cx="50" cy="53" rx="34" ry="34" fill="#fff8ef" stroke="#8b718b" strokeWidth="3"/>
+    <path d="M22 48 L18 13 Q17 5 26 13 L40 27 Q50 23 60 27 L75 12 Q84 5 82 17 L78 50" fill={fur} stroke="#8b718b" strokeWidth="3" strokeLinejoin="round"/>
+    <ellipse cx="50" cy="53" rx="34" ry="34" fill={fur} stroke="#8b718b" strokeWidth="3"/>
     <path d="M31 54 Q35 49 40 54 M60 54 Q65 49 69 54" fill="none" stroke="#57465f" strokeWidth="3" strokeLinecap="round"/>
     <path d="M47 64 Q50 68 53 64" fill="none" stroke="#d98ca6" strokeWidth="2.5" strokeLinecap="round"/>
     <path d="M50 61 L47 59 L53 59 Z" fill="#dc8ca6"/>
@@ -62,6 +62,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   const homePosition = { x: 50, y: 79 };
   const [toast, setToast] = useState("Welcome to your little AIU world! Walk around and say hi to the cats ✨");
   const [soundOn, setSoundOn] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
   const [walking, setWalking] = useState(false);
   const [avatarStyle, setAvatarStyle] = useState<"girl" | "boy">("girl");
   const [sparkle, setSparkle] = useState(0);
@@ -72,12 +73,34 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   const [catTreats, setCatTreats] = useState<string[]>([]);
   const audioRef = useRef<AudioContext | null>(null);
   const moveTimer = useRef<number | null>(null);
+  const musicTimer = useRef<number | null>(null);
   const student = students[0];
 
   useEffect(() => {
     const savedStyle = window.localStorage.getItem("aiu-journey-avatar-style");
     if (savedStyle === "girl" || savedStyle === "boy") setAvatarStyle(savedStyle);
   }, []);
+
+  useEffect(() => {
+    if (!musicOn) { if (musicTimer.current) window.clearInterval(musicTimer.current); musicTimer.current = null; return; }
+    const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+    const ctx = audioRef.current ?? new AudioContextClass();
+    audioRef.current = ctx;
+    if (ctx.state === "suspended") void ctx.resume();
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+    let index = 0;
+    const playNote = () => {
+      const osc = ctx.createOscillator(); const gain = ctx.createGain();
+      osc.type = "sine"; osc.frequency.value = notes[index++ % notes.length];
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.018, ctx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.48);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.5);
+    };
+    playNote(); musicTimer.current = window.setInterval(playNote, 620);
+    return () => { if (musicTimer.current) window.clearInterval(musicTimer.current); musicTimer.current = null; };
+  }, [musicOn]);
 
   function changeAvatarStyle(style: "girl" | "boy") {
     setAvatarStyle(style);
@@ -192,7 +215,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       <header className="world-topbar">
         <button className="world-back" onClick={onExit}><X size={17}/> Back to story</button>
         <div className="world-brand"><span>🌸</span><div><b>AIU DREAMLAND</b><small>YOUR CAMPUS ADVENTURE</small></div></div>
-        <div className="world-actions"><div className="avatar-style-switch" role="group" aria-label="Choose chibi avatar"><button className={avatarStyle === "girl" ? "selected" : ""} onClick={() => changeAvatarStyle("girl")} aria-pressed={avatarStyle === "girl"}>♀</button><button className={avatarStyle === "boy" ? "selected" : ""} onClick={() => changeAvatarStyle("boy")} aria-pressed={avatarStyle === "boy"}>♂</button></div><span className="world-xp">✨ {780 + sparkle * 25} XP</span><button className="world-sound" onClick={() => { setSoundOn(value => !value); setToast(soundOn ? "Sound off ♡" : "Magical campus sounds on! ♫"); }} aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}>{soundOn ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button></div>
+        <div className="world-actions"><div className="avatar-style-switch" role="group" aria-label="Choose chibi avatar"><button className={avatarStyle === "girl" ? "selected" : ""} onClick={() => changeAvatarStyle("girl")} aria-pressed={avatarStyle === "girl"}>♀</button><button className={avatarStyle === "boy" ? "selected" : ""} onClick={() => changeAvatarStyle("boy")} aria-pressed={avatarStyle === "boy"}>♂</button></div><span className="world-xp">✨ {780 + sparkle * 25} XP</span><button className="world-sound" onClick={() => { setSoundOn(value => !value); setToast(soundOn ? "Sound effects off ♡" : "Meows and game sounds on! ♫"); }} aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}>{soundOn ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button><button className="world-sound music-toggle" onClick={() => { setMusicOn(value => !value); setToast(musicOn ? "Campus melody paused" : "Campus melody playing ♫"); }} aria-label={musicOn ? "Pause music" : "Play music"}>{musicOn ? "♫" : "♪"}</button></div>
       </header>
       <section className={selectedDecor ? "world-scene placing-decor" : "world-scene"} onClick={handleMapClick} aria-label="Interactive campus map. Click a place to walk there.">
         <div className="anime-campus-backdrop" aria-hidden="true">
@@ -200,11 +223,11 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
           <div className="anime-campus-sun">☀</div>
           <div className="anime-campus-path"/>
           <div className="anime-campus-garden garden-left">🌷　🌼　🌿　🌷</div>
-          <div className="anime-campus-garden garden-right">🌸　🌿　🌼　🌸</div>
+          <div className="anime-campus-garden garden-right">🌸　🌿　🌼　🌸</div><div className="tech-props tech-left"><span>💻</span><b>CODE LAB</b><small>0101 · CREATE</small></div><div className="tech-props tech-right"><span>🎧</span><b>IT STUDENT ZONE</b><small>BUILD · DEBUG · REPEAT</small></div><div className="campus-laptop">💻<small>AIU DEV CLUB</small></div>
         </div>
         {decorations.map(item => <button key={item.id} className="world-decoration" style={{left:item.x+"%",top:item.y+"%"}} onClick={event => {event.stopPropagation();setDecorations(current=>current.filter(d=>d.id!==item.id));setToast("Decoration picked up!");}} title="Pick up decoration">{item.emoji}</button>)}
         {campusPlaces.map((place, index) => <button key={place.id} type="button" className={"campus-hotspot " + (activePlace?.id === place.id ? "selected" : "")} style={{ left: place.x + "%", top: place.y + "%" }} onClick={event => { event.stopPropagation(); walkToPlace(place); }} aria-label={"Enter " + place.name}><span className="hotspot-dot">{index + 1}</span><b>{place.name}</b></button>)}
-        {friends.map(cat => <button key={cat.id} className="world-cat-friend" style={{left:cat.x+"%",top:cat.y+"%"}} onClick={event=>{event.stopPropagation();meetCat(cat);}}><KyrgyzCat outfit={cat.outfit}/><b>{cat.name}</b><small>MEOW · САЛАМ!</small></button>)}
+        {friends.map(cat => <button key={cat.id} className="world-cat-friend" style={{left:cat.x+"%",top:cat.y+"%"}} onClick={event=>{event.stopPropagation();meetCat(cat);}}><KyrgyzCat outfit={cat.outfit} fur={cat.fur}/><b>{cat.name}</b><small>MEOW · САЛАМ!</small></button>)}
         <div className={walking ? "world-player walking" : "world-player"} style={{ left: position.x + "%", top: position.y + "%" }} onClick={event => event.stopPropagation()}><span className="player-shadow"/><div className="player-sprite"><ChibiAvatar avatar={avatar} style={avatarStyle} /></div><b>{student.name.split(" ")[0]}</b><small>YOU ARE HERE</small></div>
         <div className="world-floating world-float-one">✧</div><div className="world-floating world-float-two">♡</div><div className="world-floating world-float-three">✦</div>
         <div className="world-map-label">ALA-TOO INTERNATIONAL UNIVERSITY · STORY MODE · DEMO MAP</div>
@@ -215,9 +238,9 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         <div className="world-discoveries"><span>YOUR DISCOVERIES</span><b>🌟 {sparkle} / {campusPlaces.length + friends.length}</b><small>{activeCat ? "Cat friend: "+activeCat.name : activePlace ? activePlace.name : "Find a place or a cat!"}</small></div>
       </footer>
       <div className="world-toybox"><button className={showDecor ? "toybox-toggle active" : "toybox-toggle"} onClick={()=>setShowDecor(value=>!value)}><Flower2 size={16}/> Decorate campus <span>＋</span></button>{showDecor && <div className="toybox-items"><b>Choose a decoration, then tap the map</b>{["🌸","🌷","🍓","🧋","🎀","⭐","🪴","🧸","💌","🐾"].map(item=><button key={item} className={selectedDecor===item?"chosen":""} onClick={()=>setSelectedDecor(value=>value===item?null:item)}>{item}</button>)}<button className="toybox-done" onClick={()=>setSelectedDecor(null)}>Done</button></div>}</div>
-      {storyPlace && <section className="world-story-overlay" role="dialog" aria-modal="true" aria-labelledby="world-story-title" onClick={event => event.stopPropagation()}><div className="world-story-card"><div className="world-story-art"><span className="room-window">☀️</span><span className="room-object">{storyPlace.emoji}</span><i>✦</i><b>YOU ENTERED THE ROOM</b></div><div className="world-story-copy"><small>AIU JOURNEY · ROOM {String(campusPlaces.findIndex(place => place.id === storyPlace.id) + 1).padStart(2,"0")}</small><h2 id="world-story-title">{storyPlace.name}</h2><p>{storyPlace.story || storyPlace.note}</p><div className="world-story-actions"><button onClick={returnToPath}>↩ Back outside to campus</button><span>Continue exploring after the story</span></div></div><button className="world-story-close" onClick={returnToPath} aria-label="Return to campus path">×</button></div></section>}
+      {storyPlace && <section className="world-story-overlay" role="dialog" aria-modal="true" aria-labelledby="world-story-title" onClick={event => event.stopPropagation()}><div className="world-story-card"><div className="world-story-art"><span className="room-window">☀️</span><span className="room-object">{storyPlace.emoji}</span><i>✦</i><b>YOU ENTERED THE ROOM</b></div><div className="world-story-copy"><small>AIU JOURNEY · {({main:"2023 · THE BEGINNING",faculty:"2024 · IT & CREATIVE STUDIES",library:"2023–2026 · STUDY YEARS",gamelab:"2025 · GAMELAB CLUB",student:"2025 · CAMPUS LIFE",garden:"2026 · LITTLE BREAKS",international:"2025–2026 · HOF, GERMANY",cafeteria:"2023–2026 · EVERYDAY MOMENTS",arts:"2024 · DESIGN & IDEAS",auditorium:"2025 · CAMPUS EVENTS","student-services":"2023–2026 · STUDENT SUPPORT",sports:"2024–2026 · BALANCE",residence:"2023 · NEW CHAPTER"} as Record<string,string>)[storyPlace.id] || "YOUR AIU STORY"} · ROOM {String(campusPlaces.findIndex(place => place.id === storyPlace.id) + 1).padStart(2,"0")}</small><h2 id="world-story-title">{storyPlace.name}</h2><p>{storyPlace.story || storyPlace.note}</p><div className="world-story-actions"><button onClick={returnToPath}>↩ Back outside to campus</button><span>Continue exploring after the story</span></div></div><button className="world-story-close" onClick={returnToPath} aria-label="Return to campus path">×</button></div></section>}
       {activePlace && !storyPlace && <aside className="world-place-pop"><button onClick={() => setActivePlace(null)} aria-label="Close place details">×</button><span>{activePlace.emoji}</span><div><b>{activePlace.name}</b><p>{activePlace.note}</p></div><small>LOCATION DISCOVERED ✨</small></aside>}
-      {activeCat && <aside className="world-cat-pop"><button onClick={()=>setActiveCat(null)} aria-label="Close cat greeting">×</button><div className="cat-pop-art"><KyrgyzCat outfit={activeCat.outfit}/></div><div><b>{activeCat.name} says meow!</b><p>{activeCat.line}</p><button className="cat-treat" onClick={()=>{setCatTreats(current=>current.includes(activeCat.id)?current:[...current,activeCat.id]);setToast(activeCat.name+" loved the little treat! Рахмат!");setSparkle(value=>value+15);playSound("cat");}}>🍓 Give a treat {catTreats.includes(activeCat.id)?"♥":"+"}</button></div><small>{activeCat.outfit.toUpperCase()} · KYRGYZ CAT FRIEND</small></aside>}
+      {activeCat && <aside className="world-cat-pop"><button onClick={()=>setActiveCat(null)} aria-label="Close cat greeting">×</button><div className="cat-pop-art"><KyrgyzCat outfit={activeCat.outfit} fur={activeCat.fur}/></div><div><b>{activeCat.name} says meow!</b><p>{activeCat.line}</p><button className="cat-treat" onClick={()=>{setCatTreats(current=>current.includes(activeCat.id)?current:[...current,activeCat.id]);setToast(activeCat.name+" loved the little treat! Рахмат!");setSparkle(value=>value+15);playSound("cat");}}>🍓 Give a treat {catTreats.includes(activeCat.id)?"♥":"+"}</button></div><small>{activeCat.outfit.toUpperCase()} · KYRGYZ CAT FRIEND</small></aside>}
     </main>
   );
 }
