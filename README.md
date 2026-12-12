@@ -45,7 +45,7 @@ The profile photo picker currently stores the selected image in the browser on t
 - `src/app`: Next.js App Router and global styles.
 - `src/components/Dashboard.tsx`: interactive journey interface.
 - `src/data/demo.ts`: demo student, milestone, memory and campus-place data.
-- `src/components/JourneyScene.tsx`: retained 3D MVP component; the current dashboard uses the new 2D map.
+- `src/components/JourneyWorld.tsx`: full-screen 2D campus adventure, player movement, campus cat friends and decoration tools.
 
 ## Important limitations
 
@@ -61,8 +61,16 @@ The campus navigation experience is now a full-screen, pastel 2D story world. St
 - Enable optional synthesized chime effects with the sound toggle. Sound is off by default and only plays after user interaction.
 - Use the responsive controls on touch devices.
 
-The former Three.js campus scene has been retired from the active experience. The 2D campus is an illustrative prototype, not an official campus survey or map.
+The former Three.js campus scene file has been removed from this feature branch and replaced by the 2D world. The 2D campus is an illustrative prototype, not an official campus survey or map.
 
 ### Avatar photo
 
 The profile photo picker stores a selected image locally in the current browser. The photo is used as the character portrait in the campus world. It is not uploaded to GitHub or a server. For privacy, use an original portrait without visible student IDs or other documents in the image. A future multi-student version should use secure authenticated image storage and explicit student consent.
+
+## Campus cat friends and playful customization
+
+- Three original illustrated cat characters are placed around the campus.
+- Their outfits are inspired by Kyrgyz traditional clothing details, including kalpak-style hats, chapan-inspired coats and embroidered trim. These are playful stylized designs, not museum-accurate costume reproductions.
+- Cats greet students in Kyrgyz and English. Visit them to collect bonus XP and give each cat a strawberry treat.
+- The toybox lets students place stickers and small decorations around the map. Tap a placed decoration to pick it up again.
+- Sound effects are synthesized locally with the Web Audio API, are optional, and only activate after the student enables sound. No external audio files are required.
