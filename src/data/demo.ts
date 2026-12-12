@@ -63,12 +63,12 @@ export const memories = [
 ];
 
 export const campusPlaces = [
-  { id: "main", name: "Main Building", x: 48, y: 36, emoji: "🏫", note: "Where your campus story unfolds." },
-  { id: "faculty", name: "Faculty of Engineering", x: 61, y: 48, emoji: "💻", note: "Ideas, technology and creative problem-solving." },
-  { id: "library", name: "Library", x: 20, y: 24, emoji: "📚", note: "Quiet corner, big ideas." },
-  { id: "gamelab", name: "GameLab", x: 73, y: 24, emoji: "🎮", note: "Make something playful." },
-  { id: "student", name: "Student Center", x: 27, y: 72, emoji: "🧋", note: "Meet, relax and recharge." },
-  { id: "garden", name: "Campus Garden", x: 76, y: 70, emoji: "🌷", note: "Take a tiny break." },
-  { id: "international", name: "International Office", x: 23, y: 82, emoji: "🌍", note: "Your window to international opportunities." },
-  { id: "cafeteria", name: "Campus Cafeteria", x: 52, y: 62, emoji: "🍜", note: "A cozy place for lunch, warm tea and little breaks with friends." },
+  { id: "main", name: "Ala-Too International University", x: 49, y: 34, emoji: "🏛️", note: "The beginning of your university chapter.", story: "Your AIU journey began with registration on 21 July 2023. You entered the Bachelor programme in Creative Industries Foundation at the Faculty of Engineering and Informatics. This is the starting point of the story: a new campus, new people and a field where creativity meets technology." },
+  { id: "faculty", name: "Faculty of Engineering and Informatics", x: 67, y: 44, emoji: "💻", note: "Ideas, technology and creative problem-solving.", story: "This is your academic home: the Faculty of Engineering and Informatics. Your programme is Creative Industries Foundation, a Bachelor track taught in English. Your recorded academic profile shows 156 credits and a grand average of 82.42. The numbers are only one part of the story; the other part is learning to turn ideas into things people can use." },
+  { id: "library", name: "Library", x: 19, y: 26, emoji: "📚", note: "Quiet corner, big ideas.", story: "The library represents the quieter side of your journey: reading, preparing, researching and connecting ideas. Your transcript highlights strong results in History of Kyrgyzstan (A+). Every project needs a little research before the creative chaos begins." },
+  { id: "gamelab", name: "GameLab", x: 79, y: 25, emoji: "🎮", note: "Make something playful.", story: "In March–June 2025, you were a GameLab Club member. This chapter is about exploring game ideas, creative teamwork and learning outside the usual classroom routine. It is one of the milestones saved in your student journey." },
+  { id: "student", name: "Student Center", x: 25, y: 66, emoji: "🧋", note: "Meet, relax and recharge.", story: "University life is not only lectures and grades. The student community, conversations and shared projects become part of the experience too. Your saved memories include taking part in AIU Open Day in April 2025." },
+  { id: "garden", name: "Campus Garden", x: 82, y: 68, emoji: "🌷", note: "Take a tiny break.", story: "A pause between chapters. Your journey has included academic work, creative activities and international experience. Rest is part of a sustainable student life, not a bug in the schedule." },
+  { id: "international", name: "International Office", x: 19, y: 83, emoji: "🌍", note: "Your window to international opportunities.", story: "One of your biggest milestones is International Academic Mobility at Hof University in Germany during 2025–2026. Studying in another country adds a new perspective: a different academic environment, new routines and the confidence that comes from navigating unfamiliar places." },
+  { id: "cafeteria", name: "Campus Cafeteria", x: 53, y: 65, emoji: "🍜", note: "A cozy place for lunch, warm tea and little breaks with friends.", story: "This is your little reset point. Take a break, meet the campus cats and get ready for the next chapter. Your student story is still in progress, so the cafeteria is a good place to pause before heading back out." },
 ];

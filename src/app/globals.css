@@ -76,3 +76,32 @@
 .world-cat-friend b{border:1px solid #f0e3f5;box-shadow:0 3px 8px #69547b18}
 .world-toybox{z-index:12}
 @media(max-width:700px){.player-sprite{width:68px;height:84px}.avatar-style-switch button{width:23px;height:24px}.avatar-style-switch{gap:1px}.chibi-head{border-width:3px}.chibi-hair-back{border-width:3px}.chibi-body{border-width:3px}}
+
+/* Interactive story stops and the Ala-Too university landmark */
+.world-scene{background:linear-gradient(180deg,#aee3f8 0%,#d9f1fa 34%,#e5f5dc 35%,#c5e8b9 100%);}
+.world-scene:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 50%,#fff7d466,transparent 34%),radial-gradient(circle at 15% 18%,#ffffff88 0 2px,transparent 3px),radial-gradient(circle at 78% 31%,#ffffff99 0 2px,transparent 3px);background-size:auto,90px 80px,110px 100px;}
+.world-path{z-index:1;border-width:7px;background:#f8e7c8;box-shadow:inset 0 0 0 3px #fff8e9,0 7px 0 #d3b991,0 13px 24px #648b7030;}
+.world-building{z-index:4;min-width:clamp(100px,12vw,150px);}
+.world-building .building-roof{width:clamp(76px,9vw,120px);height:clamp(68px,8vw,102px);font-size:clamp(34px,4.8vw,56px);border:5px solid #fff;box-shadow:0 9px 0 #c3b1d1,0 15px 25px #536f7840,inset 0 0 0 3px #ffffff80;}
+.world-building:first-of-type .building-roof{background:linear-gradient(150deg,#fff0bd,#f8c7dc 55%,#cdbcf5);}
+.world-building:first-of-type b{background:#fff7dc;color:#76578e;border:2px solid #fff;}
+.world-building b{font-size:clamp(9px,1.1vw,12px);box-shadow:0 4px 12px #665b7620;border:1px solid #fff;}
+.world-story-overlay{position:absolute;z-index:30;inset:0;display:grid;place-items:center;padding:20px;background:#3c355b75;backdrop-filter:blur(8px);animation:story-fade .25s ease-out;}
+.world-story-card{position:relative;display:grid;grid-template-columns:minmax(150px,.72fr) minmax(260px,1.3fr);width:min(720px,94vw);min-height:310px;overflow:hidden;border:5px solid #fff;border-radius:28px;background:#fffaf3;box-shadow:0 24px 70px #30294b55;animation:story-rise .35s cubic-bezier(.2,1.3,.4,1);}
+.world-story-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fff 0 4%,transparent 4.5%),linear-gradient(145deg,#c7eafa,#eadcff 55%,#ffe0e9);}
+.world-story-art:before,.world-story-art:after{content:"✿　✧　♡　✧　✿";position:absolute;color:#fff9;font-size:25px;letter-spacing:7px;white-space:nowrap;transform:rotate(-18deg);}
+.world-story-art:before{top:15%;left:-10%}.world-story-art:after{bottom:15%;right:-10%;}
+.world-story-art>span{position:relative;z-index:1;display:grid;place-items:center;width:116px;height:116px;border:5px solid #fff;border-radius:38px;background:#ffffffa8;font-size:70px;box-shadow:0 12px 25px #806ca533;}
+.world-story-art>i{position:absolute;right:17%;top:22%;color:#fff;font-size:32px;font-style:normal;text-shadow:0 2px 9px #a78ac6;}
+.world-story-art>b{z-index:1;padding:7px 12px;border-radius:20px;background:#ffffffd9;color:#9677b7;font-size:8px;letter-spacing:1.7px;}
+.world-story-copy{display:flex;flex-direction:column;justify-content:center;padding:34px 35px 28px;}
+.world-story-copy>small{color:#aa8cc5;font-size:9px;font-weight:900;letter-spacing:1.5px;}
+.world-story-copy h2{margin:10px 0 12px;color:#5b4c78;font-size:clamp(21px,3vw,29px);line-height:1.15;}
+.world-story-copy p{margin:0;color:#80758f;font-size:13px;line-height:1.8;}
+.world-story-actions{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:24px;}
+.world-story-actions button{border:0;border-radius:14px;padding:12px 17px;background:linear-gradient(110deg,#a88bd5,#e39cbd);color:white;font-size:11px;font-weight:900;box-shadow:0 6px 15px #b48bc944;cursor:pointer;}
+.world-story-actions span{color:#b0a4ba;font-size:9px;}
+.world-story-close{position:absolute;right:12px;top:10px;width:30px;height:30px;border:0;border-radius:50%;background:#fff;color:#a48db9;font-size:22px;cursor:pointer;}
+.world-map-label{max-width:calc(100% - 36px);letter-spacing:1px;}
+@keyframes story-fade{from{opacity:0}to{opacity:1}}@keyframes story-rise{from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){.world-story-card{grid-template-columns:1fr;grid-template-rows:125px auto;max-height:88vh;overflow:auto}.world-story-art>span{width:72px;height:72px;border-radius:24px;font-size:43px}.world-story-art{gap:7px}.world-story-art>b{font-size:7px}.world-story-copy{padding:20px 20px 22px}.world-story-copy h2{font-size:21px;margin:7px 0}.world-story-copy p{font-size:11px;line-height:1.65}.world-story-actions{margin-top:16px}.world-story-close{right:8px;top:8px}}

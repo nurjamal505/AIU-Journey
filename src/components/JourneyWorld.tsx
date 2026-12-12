@@ -55,6 +55,8 @@ function ChibiAvatar({ avatar, style }: { avatar: string; style: "girl" | "boy" 
 export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExit: () => void }) {
   const [position, setPosition] = useState<Point>({ x: 48, y: 73 });
   const [activePlace, setActivePlace] = useState<Place | null>(null);
+  const [storyPlace, setStoryPlace] = useState<Place | null>(null);
+  const homePosition = { x: 48, y: 73 };
   const [toast, setToast] = useState("Welcome to your little AIU world! Walk around and say hi to the cats ✨");
   const [soundOn, setSoundOn] = useState(false);
   const [walking, setWalking] = useState(false);
@@ -145,13 +147,20 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   }, [move]);
 
   function walkToPlace(place: Place) {
-    const next = { x: clamp(place.x - 5, 5, 95), y: clamp(place.y + 11, 14, 88) };
-    setPosition(next); setWalking(true);
+    const next = { x: clamp(place.x, 5, 95), y: clamp(place.y + 12, 14, 88) };
+    setStoryPlace(null); setPosition(next); setWalking(true);
     window.setTimeout(() => {
-      setWalking(false); setActivePlace(place);
-      setToast("Adventure unlocked: " + place.name + " ♡ " + place.note);
+      setWalking(false); setActivePlace(place); setStoryPlace(place);
+      setToast("You arrived at " + place.name + ". Your story is waiting here ✨");
       setSparkle(value => value + 1); playSound("discover");
-    }, 360);
+    }, 520);
+  }
+
+  function returnToPath() {
+    setStoryPlace(null); setPosition(homePosition); setWalking(true);
+    window.setTimeout(() => setWalking(false), 420);
+    setToast("Back at the central path. Choose your next chapter ♡");
+    setActivePlace(null);
   }
 
   function handleMapClick(event: React.MouseEvent<HTMLDivElement>) {
@@ -192,7 +201,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         {friends.map(cat => <button key={cat.id} className="world-cat-friend" style={{left:cat.x+"%",top:cat.y+"%"}} onClick={event=>{event.stopPropagation();meetCat(cat);}}><KyrgyzCat outfit={cat.outfit}/><b>{cat.name}</b><small>MEOW · САЛАМ!</small></button>)}
         <div className={walking ? "world-player walking" : "world-player"} style={{ left: position.x + "%", top: position.y + "%" }} onClick={event => event.stopPropagation()}><span className="player-shadow"/><div className="player-sprite"><ChibiAvatar avatar={avatar} style={avatarStyle} /></div><b>{student.name.split(" ")[0]}</b><small>YOU ARE HERE</small></div>
         <div className="world-floating world-float-one">✧</div><div className="world-floating world-float-two">♡</div><div className="world-floating world-float-three">✦</div>
-        <div className="world-map-label">AIU CAMPUS · STORY MODE</div>
+        <div className="world-map-label">ALA-TOO INTERNATIONAL UNIVERSITY · STORY MODE · DEMO MAP</div>
       </section>
       <footer className="world-bottom">
         <div className="world-toast"><span>🐾</span><p>{toast}</p></div>
@@ -200,7 +209,8 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         <div className="world-discoveries"><span>YOUR DISCOVERIES</span><b>🌟 {sparkle} / {campusPlaces.length + friends.length}</b><small>{activeCat ? "Cat friend: "+activeCat.name : activePlace ? activePlace.name : "Find a place or a cat!"}</small></div>
       </footer>
       <div className="world-toybox"><button className={showDecor ? "toybox-toggle active" : "toybox-toggle"} onClick={()=>setShowDecor(value=>!value)}><Flower2 size={16}/> Decorate campus <span>＋</span></button>{showDecor && <div className="toybox-items"><b>Choose a decoration, then tap the map</b>{["🌸","🌷","🍓","🧋","🎀","⭐","🪴","🧸","💌","🐾"].map(item=><button key={item} className={selectedDecor===item?"chosen":""} onClick={()=>setSelectedDecor(value=>value===item?null:item)}>{item}</button>)}<button className="toybox-done" onClick={()=>setSelectedDecor(null)}>Done</button></div>}</div>
-      {activePlace && <aside className="world-place-pop"><button onClick={() => setActivePlace(null)} aria-label="Close place details">×</button><span>{activePlace.emoji}</span><div><b>{activePlace.name}</b><p>{activePlace.note}</p></div><small>LOCATION DISCOVERED ✨</small></aside>}
+      {storyPlace && <section className="world-story-overlay" role="dialog" aria-modal="true" aria-labelledby="world-story-title" onClick={event => event.stopPropagation()}><div className="world-story-card"><div className="world-story-art"><span>{storyPlace.emoji}</span><i>✦</i><b>CHAPTER UNLOCKED</b></div><div className="world-story-copy"><small>YOUR AIU JOURNEY · {storyPlace.id.toUpperCase()}</small><h2 id="world-story-title">{storyPlace.name}</h2><p>{storyPlace.story || storyPlace.note}</p><div className="world-story-actions"><button onClick={returnToPath}>↩ Return to campus path</button><span>Continue exploring after the story</span></div></div><button className="world-story-close" onClick={returnToPath} aria-label="Return to campus path">×</button></div></section>}
+      {activePlace && !storyPlace && <aside className="world-place-pop"><button onClick={() => setActivePlace(null)} aria-label="Close place details">×</button><span>{activePlace.emoji}</span><div><b>{activePlace.name}</b><p>{activePlace.note}</p></div><small>LOCATION DISCOVERED ✨</small></aside>}
       {activeCat && <aside className="world-cat-pop"><button onClick={()=>setActiveCat(null)} aria-label="Close cat greeting">×</button><div className="cat-pop-art"><KyrgyzCat outfit={activeCat.outfit}/></div><div><b>{activeCat.name} says meow!</b><p>{activeCat.line}</p><button className="cat-treat" onClick={()=>{setCatTreats(current=>current.includes(activeCat.id)?current:[...current,activeCat.id]);setToast(activeCat.name+" loved the little treat! Рахмат!");setSparkle(value=>value+15);playSound("cat");}}>🍓 Give a treat {catTreats.includes(activeCat.id)?"♥":"+"}</button></div><small>{activeCat.outfit.toUpperCase()} · KYRGYZ CAT FRIEND</small></aside>}
     </main>
   );
