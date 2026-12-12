@@ -484,3 +484,53 @@
 
 /* Spacious map and polished heroine glasses */
 .world-camera .campus-building{width:clamp(88px,10.2cqw,150px);height:auto;z-index:8}.world-camera .campus-building .bld-svg{width:100%;height:auto;overflow:visible}.world-camera .campus-building .bld-label{top:100%;max-width:clamp(105px,12cqw,170px);white-space:normal;text-align:center;line-height:1.18;padding:5px 9px;z-index:10}.world-camera .campus-roads{opacity:.78;z-index:1}.world-camera .campus-plaza{transform:translate(-50%,-50%) scale(.78);z-index:3}.world-camera .campus-prop{z-index:4;pointer-events:none}.world-camera .world-player{z-index:25}.world-camera .world-cat-friend{z-index:23}.world-camera .campus-building:hover{z-index:16;filter:drop-shadow(0 9px 8px #51466b35)}.cb-glasses{filter:drop-shadow(0 1px 1px #fff8)}@media(min-width:1100px){.world-camera .campus-building{width:clamp(105px,9.5cqw,158px)}}@media(max-width:700px){.world-camera .campus-building{width:clamp(70px,17cqw,112px)}.world-camera .campus-building .bld-label{font-size:9px;max-width:100px}}
+
+
+/* ===== Final visual pass: aligned paths, calmer map hierarchy, richer rooms ===== */
+.world-camera .campus-roads{z-index:1;opacity:1}
+.world-camera .campus-plaza{z-index:3}
+.world-camera .campus-building{z-index:8}
+.world-camera .campus-main-hotspot{z-index:9}
+.world-camera .world-cat-friend{z-index:22}
+.world-camera .world-player{z-index:25}
+.world-camera .campus-prop{z-index:4}
+.world-story-card{border:1px solid #fff;box-shadow:0 28px 90px #30294b66}
+.world-story-art.room-scene{position:relative;isolation:isolate;overflow:hidden;border-right:1px solid #eadccf}
+.world-story-art.room-scene:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#ffffff45,transparent 38%,#76563a18 100%),repeating-linear-gradient(90deg,transparent 0 24%,#ffffff12 24.2% 24.5%)}
+.world-story-art.room-scene>*{z-index:1}
+.room-scene .room-window{left:9%;top:13%;width:28%;height:29%;border:8px solid #fffaf0;border-radius:14px 14px 5px 5px;background:linear-gradient(180deg,#a9def4 0 58%,#a9d99b 59%);box-shadow:0 8px 18px #526f7833}
+.room-scene .room-window:after{content:"";position:absolute;left:48%;top:0;bottom:0;width:5px;background:#fffaf0}
+.room-scene .room-wall-clock{right:9%;top:13%;width:42px;height:42px;display:grid;place-items:center;border:5px solid #fffaf0;border-radius:50%;background:#f9e8bd;color:#8d7197;font-size:25px;box-shadow:0 4px 10px #65516a30}
+.room-scene .room-poster{left:43%;top:15%;width:42%;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;background:#fff9ec;color:#645477;text-align:center;box-shadow:0 7px 16px #5a4a6730}
+.room-scene .room-bookshelf{left:5%;top:48%;width:24%;height:27%;border:7px solid #8a624f;border-radius:5px;background:linear-gradient(180deg,#c99569,#a56d52);box-shadow:0 8px 12px #55403335}
+.room-scene .room-bookshelf i{display:inline-block;margin:5px 1px;padding:3px 2px;border-radius:2px;background:#f2d7a7;color:#71516b;font-style:normal}
+.room-scene .room-desk{left:37%;bottom:20%;width:48%;height:17%;border:4px solid #fff4e6;border-radius:10px;background:linear-gradient(180deg,#d9a477,#a97050);box-shadow:0 9px 0 #865b45}
+.room-scene .room-monitor{position:absolute;left:23%;top:-80%;width:48%;height:82%;border:5px solid #665b78;border-radius:8px;background:linear-gradient(145deg,#26334d,#526b88);box-shadow:0 0 0 3px #fff8e8}
+.room-scene .room-keyboard{position:absolute;left:19%;bottom:8%;color:#fff8e8;font-size:13px}
+.room-scene .room-mug{position:absolute;right:8%;bottom:18%;font-size:23px}
+.room-scene .room-chair{right:9%;bottom:16%;font-size:42px;filter:drop-shadow(0 5px 3px #51404b30)}
+.room-scene .room-plant{left:30%;bottom:17%;font-size:30px}
+.room-scene .room-rug{left:22%;bottom:6%;width:58%;height:13%;border:5px solid #fff2df;border-radius:50%;background:repeating-linear-gradient(90deg,#d9b6d9 0 16px,#e8c5d0 16px 32px);box-shadow:0 5px 0 #b99a9c}
+.room-scene .room-door{right:4%;bottom:8%;width:13%;height:42%;border:6px solid #fff1df;border-bottom:0;border-radius:55% 55% 0 0;background:linear-gradient(90deg,#a66e58,#d49a72);box-shadow:inset 5px 0 #ffffff30}
+.room-scene .room-entry-label{left:50%;bottom:3%;transform:translateX(-50%);z-index:7}
+.room-player-avatar{z-index:6}
+.room-player-avatar .cb{filter:drop-shadow(0 7px 5px #51404b35)}
+.room-faculty .room-poster,.room-gamelab .room-poster{background:linear-gradient(145deg,#242947,#4c4779);color:#a9f2ff;border-color:#9d8bf0}
+.room-library .room-poster{background:#f5e7c9;color:#805b45}
+.room-cafeteria .room-poster{background:#fff0d8;color:#a85f52}
+.room-garden .room-window{width:42%;height:36%;background:linear-gradient(180deg,#a9def4 0 58%,#88c68b 59%)}
+.room-garden .room-bookshelf,.room-garden .room-monitor{display:none}
+.room-garden .room-desk{background:linear-gradient(180deg,#7fbf83,#4e9366);border-color:#e8ffe5}
+.room-gamelab .room-monitor{background:linear-gradient(145deg,#151b37,#343c73);border-color:#7cf1ff;box-shadow:0 0 22px #7cf1ff66}
+.room-gamelab .room-keyboard{color:#7cf1ff}
+.room-auditorium .room-rug{height:23%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#a74e70,#653653)}
+.room-auditorium .room-bookshelf,.room-auditorium .room-monitor{display:none}
+.room-international .room-poster{background:#e9f7fb;color:#376b91}
+.room-arts .room-poster{background:#fff1d7;color:#9a654e;transform:rotate(-2deg)}
+@media(max-width:760px){
+ .world-story-art.room-scene{min-height:390px}
+ .room-scene .room-poster{min-height:55px;font-size:9px}
+ .room-scene .room-wall-clock{width:30px;height:30px;font-size:18px;border-width:3px}
+ .room-scene .room-window{border-width:5px}
+ .room-scene .room-desk{height:15%}
+}
