@@ -201,3 +201,65 @@
 .world-cat-pop{top:auto;right:16px;bottom:14px;width:min(300px,calc(100vw - 35px));z-index:25;grid-template-columns:66px 1fr}
 @media(max-width:900px){.world-building{width:clamp(82px,12vw,110px)}.main-campus-building{width:clamp(125px,18vw,165px)}.world-building .building-roof{width:76px;height:65px}.main-campus-building .building-roof{width:100%;height:88px}}
 @media(max-width:650px){.world-building{width:80px}.world-building .building-roof{width:60px;height:54px}.world-building b{font-size:7px;padding:4px 5px}.main-campus-building{width:115px}.main-campus-building .building-roof{height:72px}.campus-plaza{left:39%;width:22%;height:14%}.campus-fountain{width:34px;height:34px;left:47%}.world-cat-pop{width:min(260px,calc(100vw - 24px));right:8px;bottom:8px}.player-sprite{width:70px;height:104px}}
+
+/* New anime campus scene: one coherent background, walkable paths and room-style chapters */
+.world-scene{position:relative;overflow:hidden;background:#b9e6ef;isolation:isolate}
+.anime-campus-backdrop{position:absolute;inset:0;z-index:0;background-image:linear-gradient(180deg,#8ed8f422,#c4edda22),url('/aiu-anime-campus.svg');background-size:cover;background-position:center 48%;background-repeat:no-repeat}
+.anime-campus-title{position:absolute;top:3%;left:50%;transform:translateX(-50%);padding:9px 20px;border:2px solid #fff;border-radius:18px;background:#fffaf0e8;color:#45618a;font-size:clamp(9px,1vw,14px);font-weight:900;letter-spacing:1.4px;white-space:nowrap;box-shadow:0 5px 15px #6d789322}
+.anime-campus-title span{color:#ed8bab;margin-right:8px}.anime-campus-title small{display:block;text-align:center;font-size:8px;letter-spacing:2px;color:#9b7ea9;margin-top:3px}
+.anime-campus-sun{position:absolute;right:9%;top:12%;font-size:48px;color:#fff1ae;filter:drop-shadow(0 4px 9px #f2c56c77);animation:campus-sun-float 5s ease-in-out infinite}
+@keyframes campus-sun-float{50%{transform:translateY(-8px)}}
+.anime-campus-path{position:absolute;left:-5%;right:-5%;bottom:7%;height:17%;border-radius:50%;border:20px solid #fff1dd;background:#e7cbaa55;box-shadow:inset 0 0 0 3px #d4b38e;transform:rotate(-2deg);opacity:.9}
+.anime-campus-garden{position:absolute;bottom:7%;font-size:clamp(15px,2vw,27px);filter:drop-shadow(0 3px 3px #54745c44);animation:garden-sway 4s ease-in-out infinite}
+.garden-left{left:4%}.garden-right{right:4%;animation-delay:-2s}
+@keyframes garden-sway{50%{transform:translateY(-5px) rotate(2deg)}}
+.campus-hotspot{position:absolute;z-index:5;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;max-width:180px;padding:5px 9px 5px 5px;border:2px solid #fff;border-radius:999px;background:#fffaf0ee;color:#526080;box-shadow:0 5px 12px #40566a30;font-size:clamp(8px,.78vw,11px);font-weight:800;line-height:1.1;white-space:normal;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.campus-hotspot:hover,.campus-hotspot.selected{transform:translate(-50%,-58%) scale(1.07);box-shadow:0 7px 18px #8269a555;background:#fff}
+.hotspot-dot{display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:linear-gradient(145deg,#a78be0,#e99ebc);color:white;font-size:10px;box-shadow:inset 0 0 0 2px #ffffff99}
+.world-building{display:none!important}
+.world-player{z-index:12;transform:translate(-50%,-72%);pointer-events:auto}
+.world-player .player-sprite{width:clamp(72px,7vw,98px);height:clamp(116px,12vw,154px)}
+.world-player>b{margin-top:2px}
+.chibi-avatar{position:relative;width:100%;height:100%;filter:drop-shadow(0 4px 4px #634a6b45)}
+.chibi-hair-back{position:absolute;z-index:1;left:12%;top:0;width:76%;height:53%;border:3px solid #503849;border-radius:48% 48% 42% 42%;background:linear-gradient(110deg,#33283c,#78506d 55%,#433047)}
+.chibi-head{position:absolute;z-index:2;left:18%;top:5%;width:64%;height:43%;overflow:hidden;border:3px solid #503849;border-radius:48% 48% 45% 45%;background:linear-gradient(145deg,#ffe6d9,#f4bfae);box-shadow:inset 0 -5px #e8aa9f}
+.chibi-face-fallback{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 65%,#ffe9dd 0 60%,#f5c9bb 100%)}
+.face-eye{position:absolute;top:43%;width:13%;height:21%;border-radius:50% 50% 45% 45%;background:linear-gradient(90deg,#33283f,#77516f);box-shadow:inset 2px 2px #fff;animation:chibi-blink 5s infinite}
+.eye-left{left:24%}.eye-right{right:24%}
+@keyframes chibi-blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.face-mouth{position:absolute;left:44%;top:72%;width:12%;height:7%;border-bottom:2.5px solid #c66c83;border-radius:0 0 50% 50%}
+.face-nose{position:absolute;left:48%;top:64%;width:4%;height:3%;border-radius:50%;background:#d99391}
+.chibi-bangs{position:absolute;z-index:3;top:-3%;left:0;width:100%;height:31%;border-radius:45% 50% 35% 20%;background:linear-gradient(100deg,#3c2c43,#79506b);clip-path:polygon(0 0,100% 0,100% 50%,82% 38%,68% 75%,52% 44%,35% 82%,18% 42%,0 65%)}
+.chibi-blush{position:absolute;z-index:4;top:62%;width:13%;height:6%;border-radius:50%;background:#ef8da4;opacity:.65}
+.blush-left{left:12%}.blush-right{right:12%}
+.chibi-neck{position:absolute;z-index:2;left:42%;bottom:43%;width:16%;height:11%;background:#f1bba9;border-radius:0 0 6px 6px}
+.chibi-body{position:absolute;z-index:3;left:21%;bottom:12%;width:58%;height:34%;border:3px solid #503849;border-radius:38% 38% 24% 24%;background:linear-gradient(135deg,#d9b9ff,#9c78d5 65%,#765ba8);box-shadow:inset 0 7px #ffffff77}
+.chibi-collar{position:absolute;top:4%;left:42%;color:#fff4c4;font-size:13px}
+.chibi-bow{position:absolute;top:5%;right:13%;color:#ffe4f3;font-size:14px}
+.chibi-arm{position:absolute;z-index:2;top:57%;width:19%;height:24%;border:3px solid #503849;border-radius:15px 15px 20px 20px;background:linear-gradient(90deg,#eeb2a5,#ffe0d4)}
+.arm-left{left:8%;transform:rotate(20deg)}.arm-right{right:8%;transform:rotate(-20deg)}
+.chibi-leg{position:absolute;z-index:2;bottom:5%;width:18%;height:19%;border:3px solid #503849;border-radius:9px;background:#f1c0b1}
+.leg-left{left:29%}.leg-right{right:29%}
+.chibi-sock{position:absolute;z-index:4;bottom:5%;width:18%;height:7%;background:#fff5fa;border-radius:4px}
+.sock-left{left:29%}.sock-right{right:29%}
+.chibi-shoe{position:absolute;z-index:5;bottom:0;width:25%;height:10%;border:3px solid #503849;border-radius:12px 12px 8px 8px;background:linear-gradient(#fff,#f5aeca)}
+.shoe-left{left:24%}.shoe-right{right:24%}
+.chibi-spark{position:absolute;z-index:5;right:3%;top:31%;color:#fff4b2;font-size:19px;text-shadow:0 2px 6px #9874ba}
+.world-cat-friend{z-index:7}
+.world-story-overlay{z-index:50;background:linear-gradient(#26365366,#26365388),url('/aiu-anime-campus.svg') center/cover}
+.world-story-card{width:min(760px,92vw);min-height:380px;overflow:hidden;border:5px solid #fff;border-radius:26px;background:#fff7ed;box-shadow:0 24px 80px #25344c66;display:grid;grid-template-columns:42% 58%;position:relative}
+.world-story-art{position:relative;min-height:360px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;background:linear-gradient(145deg,#f6d9e7,#c9e8ee 55%,#c3dfb7)}
+.world-story-art:before{content:"";position:absolute;inset:18px;border:2px solid #ffffffb0;border-radius:18px}
+.room-window{position:absolute;top:14%;width:48%;height:34%;display:grid;place-items:center;border:8px solid #fffaf0;border-radius:12px;background:linear-gradient(#8dd8f0 0 60%,#b3df9e 60%);font-size:38px;box-shadow:0 7px 0 #d5b8a8}
+.room-object{position:relative;margin-top:75px;display:grid;place-items:center;width:120px;height:110px;border-radius:22px;background:#fff8;box-shadow:0 8px 0 #c2a8b8;font-size:64px}
+.world-story-art>i{position:absolute;right:18%;top:12%;color:#fff;font-size:26px}
+.world-story-art>b{position:absolute;bottom:9%;padding:7px 13px;border-radius:30px;background:#fff9;color:#8b6ba6;font-size:10px;letter-spacing:1.5px}
+.world-story-copy{padding:36px 34px;display:flex;flex-direction:column;justify-content:center;color:#665875}
+.world-story-copy>small{color:#a17db7;font-size:10px;letter-spacing:1.4px;font-weight:900}
+.world-story-copy h2{font-size:clamp(22px,3vw,32px);line-height:1.15;color:#514260;margin:12px 0}
+.world-story-copy p{font-size:15px;line-height:1.75;color:#766c80}
+.world-story-actions{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.world-story-actions button{border:0;border-radius:14px;padding:12px 18px;background:#9d7bc7;color:#fff;font-weight:800;cursor:pointer}
+.world-story-actions span{font-size:11px;color:#9b8da2}
+.world-story-close{z-index:2}
+@media(max-width:700px){.anime-campus-backdrop{background-position:center;background-size:auto 100%}.anime-campus-title{top:2%;max-width:90%;white-space:normal;text-align:center}.campus-hotspot{max-width:112px;font-size:7px;padding:3px 5px 3px 3px}.hotspot-dot{width:18px;height:18px;flex-basis:18px}.world-story-card{grid-template-columns:1fr;max-height:88vh;overflow:auto}.world-story-art{min-height:180px}.world-story-copy{padding:22px}.room-window{height:44%;top:8%}.room-object{margin-top:48px;width:80px;height:70px;font-size:42px}.world-player .player-sprite{width:66px;height:104px}}

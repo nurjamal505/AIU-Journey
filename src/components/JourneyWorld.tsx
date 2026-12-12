@@ -56,10 +56,10 @@ function ChibiAvatar({ avatar, style }: { avatar: string; style: "girl" | "boy" 
 }
 
 export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExit: () => void }) {
-  const [position, setPosition] = useState<Point>({ x: 50, y: 89 });
+  const [position, setPosition] = useState<Point>({ x: 50, y: 79 });
   const [activePlace, setActivePlace] = useState<Place | null>(null);
   const [storyPlace, setStoryPlace] = useState<Place | null>(null);
-  const homePosition = { x: 50, y: 89 };
+  const homePosition = { x: 50, y: 79 };
   const [toast, setToast] = useState("Welcome to your little AIU world! Walk around and say hi to the cats ✨");
   const [soundOn, setSoundOn] = useState(false);
   const [walking, setWalking] = useState(false);
@@ -195,20 +195,15 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         <div className="world-actions"><div className="avatar-style-switch" role="group" aria-label="Choose chibi avatar"><button className={avatarStyle === "girl" ? "selected" : ""} onClick={() => changeAvatarStyle("girl")} aria-pressed={avatarStyle === "girl"}>♀</button><button className={avatarStyle === "boy" ? "selected" : ""} onClick={() => changeAvatarStyle("boy")} aria-pressed={avatarStyle === "boy"}>♂</button></div><span className="world-xp">✨ {780 + sparkle * 25} XP</span><button className="world-sound" onClick={() => { setSoundOn(value => !value); setToast(soundOn ? "Sound off ♡" : "Magical campus sounds on! ♫"); }} aria-label={soundOn ? "Mute sound effects" : "Enable sound effects"}>{soundOn ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button></div>
       </header>
       <section className={selectedDecor ? "world-scene placing-decor" : "world-scene"} onClick={handleMapClick} aria-label="Interactive campus map. Click a place to walk there.">
-        <div className="world-hills hill-back"/><div className="world-hills hill-front"/><div className="world-river"/>
-        <div className="campus-lawn lawn-north"/><div className="campus-lawn lawn-east"/><div className="campus-lawn lawn-south"/>
-        <div className="campus-plaza"><span>✿</span><b>AIU CENTRAL PLAZA</b><small>MEET · CREATE · GROW</small></div>
-        <div className="campus-fountain"><span>⛲</span></div>
-        
-        <div className="campus-quad"><span>🌳</span><span>🌳</span><span>🌳</span><b>QUIET QUAD</b></div>
-        <div className="world-path path-one"/><div className="world-path path-two"/>
-        <div className="world-garden garden-one">🌷　🌼　🌷　🌼　🌷</div><div className="world-garden garden-two">🌸　🌿　🌸　🌿　🌸</div>
-        <div className="campus-bench bench-one">🪑</div><div className="campus-bench bench-two">🪑</div>
-        <div className="campus-lamp lamp-one">💡</div><div className="campus-lamp lamp-two">💡</div>
-        <div className="campus-sign">WELCOME TO AIU <span>♡</span></div>
-        <div className="world-trees tree-line-one">🌳　🌲　🌳　🌸　🌳　🌲</div><div className="world-trees tree-line-two">🌲　🌳　🌸　🌳　🌲</div>
+        <div className="anime-campus-backdrop" aria-hidden="true">
+          <div className="anime-campus-title"><span>✿</span> ALA-TOO INTERNATIONAL UNIVERSITY <small>BISHKEK · KYRGYZSTAN</small></div>
+          <div className="anime-campus-sun">☀</div>
+          <div className="anime-campus-path"/>
+          <div className="anime-campus-garden garden-left">🌷　🌼　🌿　🌷</div>
+          <div className="anime-campus-garden garden-right">🌸　🌿　🌼　🌸</div>
+        </div>
         {decorations.map(item => <button key={item.id} className="world-decoration" style={{left:item.x+"%",top:item.y+"%"}} onClick={event => {event.stopPropagation();setDecorations(current=>current.filter(d=>d.id!==item.id));setToast("Decoration picked up!");}} title="Pick up decoration">{item.emoji}</button>)}
-        {campusPlaces.map(place => <button key={place.id} className={(activePlace?.id === place.id ? "world-building discovered " : "world-building ") + (place.id === "main" ? "main-campus-building" : "")} style={{ left: place.x + "%", top: place.y + "%" }} onClick={event => { event.stopPropagation(); walkToPlace(place); }}><span className="building-roof">{place.id === "main" ? <span className="aiu-facade"><i/><i/><i/><i/><i/><b>ALA-TOO</b><small>INTERNATIONAL UNIVERSITY</small></span> : place.emoji}</span><b>{place.name}</b><small>EXPLORE ♡</small></button>)}
+        {campusPlaces.map((place, index) => <button key={place.id} type="button" className={"campus-hotspot " + (activePlace?.id === place.id ? "selected" : "")} style={{ left: place.x + "%", top: place.y + "%" }} onClick={event => { event.stopPropagation(); walkToPlace(place); }} aria-label={"Enter " + place.name}><span className="hotspot-dot">{index + 1}</span><b>{place.name}</b></button>)}
         {friends.map(cat => <button key={cat.id} className="world-cat-friend" style={{left:cat.x+"%",top:cat.y+"%"}} onClick={event=>{event.stopPropagation();meetCat(cat);}}><KyrgyzCat outfit={cat.outfit}/><b>{cat.name}</b><small>MEOW · САЛАМ!</small></button>)}
         <div className={walking ? "world-player walking" : "world-player"} style={{ left: position.x + "%", top: position.y + "%" }} onClick={event => event.stopPropagation()}><span className="player-shadow"/><div className="player-sprite"><ChibiAvatar avatar={avatar} style={avatarStyle} /></div><b>{student.name.split(" ")[0]}</b><small>YOU ARE HERE</small></div>
         <div className="world-floating world-float-one">✧</div><div className="world-floating world-float-two">♡</div><div className="world-floating world-float-three">✦</div>
@@ -220,7 +215,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         <div className="world-discoveries"><span>YOUR DISCOVERIES</span><b>🌟 {sparkle} / {campusPlaces.length + friends.length}</b><small>{activeCat ? "Cat friend: "+activeCat.name : activePlace ? activePlace.name : "Find a place or a cat!"}</small></div>
       </footer>
       <div className="world-toybox"><button className={showDecor ? "toybox-toggle active" : "toybox-toggle"} onClick={()=>setShowDecor(value=>!value)}><Flower2 size={16}/> Decorate campus <span>＋</span></button>{showDecor && <div className="toybox-items"><b>Choose a decoration, then tap the map</b>{["🌸","🌷","🍓","🧋","🎀","⭐","🪴","🧸","💌","🐾"].map(item=><button key={item} className={selectedDecor===item?"chosen":""} onClick={()=>setSelectedDecor(value=>value===item?null:item)}>{item}</button>)}<button className="toybox-done" onClick={()=>setSelectedDecor(null)}>Done</button></div>}</div>
-      {storyPlace && <section className="world-story-overlay" role="dialog" aria-modal="true" aria-labelledby="world-story-title" onClick={event => event.stopPropagation()}><div className="world-story-card"><div className="world-story-art"><span>{storyPlace.emoji}</span><i>✦</i><b>CHAPTER UNLOCKED</b></div><div className="world-story-copy"><small>YOUR AIU JOURNEY · {storyPlace.id.toUpperCase()}</small><h2 id="world-story-title">{storyPlace.name}</h2><p>{storyPlace.story || storyPlace.note}</p><div className="world-story-actions"><button onClick={returnToPath}>↩ Return to campus path</button><span>Continue exploring after the story</span></div></div><button className="world-story-close" onClick={returnToPath} aria-label="Return to campus path">×</button></div></section>}
+      {storyPlace && <section className="world-story-overlay" role="dialog" aria-modal="true" aria-labelledby="world-story-title" onClick={event => event.stopPropagation()}><div className="world-story-card"><div className="world-story-art"><span className="room-window">☀️</span><span className="room-object">{storyPlace.emoji}</span><i>✦</i><b>YOU ENTERED THE ROOM</b></div><div className="world-story-copy"><small>AIU JOURNEY · ROOM {String(campusPlaces.findIndex(place => place.id === storyPlace.id) + 1).padStart(2,"0")}</small><h2 id="world-story-title">{storyPlace.name}</h2><p>{storyPlace.story || storyPlace.note}</p><div className="world-story-actions"><button onClick={returnToPath}>↩ Back outside to campus</button><span>Continue exploring after the story</span></div></div><button className="world-story-close" onClick={returnToPath} aria-label="Return to campus path">×</button></div></section>}
       {activePlace && !storyPlace && <aside className="world-place-pop"><button onClick={() => setActivePlace(null)} aria-label="Close place details">×</button><span>{activePlace.emoji}</span><div><b>{activePlace.name}</b><p>{activePlace.note}</p></div><small>LOCATION DISCOVERED ✨</small></aside>}
       {activeCat && <aside className="world-cat-pop"><button onClick={()=>setActiveCat(null)} aria-label="Close cat greeting">×</button><div className="cat-pop-art"><KyrgyzCat outfit={activeCat.outfit}/></div><div><b>{activeCat.name} says meow!</b><p>{activeCat.line}</p><button className="cat-treat" onClick={()=>{setCatTreats(current=>current.includes(activeCat.id)?current:[...current,activeCat.id]);setToast(activeCat.name+" loved the little treat! Рахмат!");setSparkle(value=>value+15);playSound("cat");}}>🍓 Give a treat {catTreats.includes(activeCat.id)?"♥":"+"}</button></div><small>{activeCat.outfit.toUpperCase()} · KYRGYZ CAT FRIEND</small></aside>}
     </main>
