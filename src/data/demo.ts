@@ -64,8 +64,10 @@ export const memories = [
 
 export const campusPlaces = [
   { id: "main", name: "Main Building", x: 48, y: 36, emoji: "🏫", note: "Where your campus story unfolds." },
+  { id: "faculty", name: "Faculty of Engineering", x: 61, y: 48, emoji: "💻", note: "Ideas, technology and creative problem-solving." },
   { id: "library", name: "Library", x: 20, y: 24, emoji: "📚", note: "Quiet corner, big ideas." },
   { id: "gamelab", name: "GameLab", x: 73, y: 24, emoji: "🎮", note: "Make something playful." },
   { id: "student", name: "Student Center", x: 27, y: 72, emoji: "🧋", note: "Meet, relax and recharge." },
   { id: "garden", name: "Campus Garden", x: 76, y: 70, emoji: "🌷", note: "Take a tiny break." },
+  { id: "international", name: "International Office", x: 42, y: 83, emoji: "🌍", note: "Your window to international opportunities." },
 ];
