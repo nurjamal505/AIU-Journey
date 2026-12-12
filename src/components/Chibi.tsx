@@ -75,7 +75,7 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
         <path d="M24 62Q20 20 60 14Q100 20 96 62Q92 44 84 44L78 30L70 46L62 28L54 46L46 30L38 46Q28 46 24 62Z" fill={L.hair} stroke={OUT} strokeWidth="1.200" strokeLinejoin="round"/>
         <path d="M46 30L50 44M62 28L62 44M78 30L72 44M36 40Q40 30 52 22" stroke={L.hairHi} strokeWidth="2" strokeLinecap="round" fill="none"/>
         <path d="M23 62Q22 74 27 78L30 62Z M97 62Q98 74 93 78L90 62Z" fill={L.hair}/>
-        <path d="M24 58Q60 -6 96 58" fill="none" stroke="#3a3a52" strokeWidth="4.500" strokeLinecap="round"/><rect x="17" y="54" width="10" height="20" rx="5" fill="#3a3a52"/><rect x="93" y="54" width="10" height="20" rx="5" fill="#3a3a52"/><rect x="19" y="58" width="5" height="12" rx="2.500" fill={L.accent}/><rect x="96" y="58" width="5" height="12" rx="2.500" fill={L.accent}/>
+        <path d="M29 35Q38 19 60 18Q83 18 91 37" fill="none" stroke={L.hairHi} strokeWidth="2.2" strokeLinecap="round"/><path d="M29 48Q35 39 43 36M77 35Q85 39 91 48" fill="none" stroke={L.hairHi} strokeWidth="1.5" strokeLinecap="round" opacity=".8"/>
       </> : <>
         <path d="M25 64Q26 20 60 18Q94 20 95 64Q88 42 74 44Q70 56 60 40Q50 56 46 44Q32 42 25 64Z" fill={L.hair} stroke={OUT} strokeWidth="1.200" strokeLinejoin="round"/>
         <path d="M24 60Q16 92 26 126Q36 104 36 72Z M96 60Q104 92 94 126Q84 104 84 72Z" fill={L.hair} stroke={OUT} strokeWidth="1.200"/>
