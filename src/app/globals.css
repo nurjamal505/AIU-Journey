@@ -205,6 +205,35 @@
 /* New anime campus scene: one coherent background, walkable paths and room-style chapters */
 .world-scene{position:relative;overflow:hidden;background:#b9e6ef;isolation:isolate}
 .anime-campus-backdrop{position:absolute;inset:0;z-index:0;background-image:linear-gradient(180deg,#8ed8f422,#c4edda22),url('/aiu-anime-campus.svg');background-size:cover;background-position:center 48%;background-repeat:no-repeat}
+/* A richer campus ground plane: landscaped quadrangles, pale stone paths and Kyrgyz textile-inspired edge geometry. */
+.anime-campus-backdrop{overflow:hidden}
+.anime-campus-backdrop::before{
+ content:"";position:absolute;inset:8% 5% 7%;pointer-events:none;opacity:.62;
+ background:
+  radial-gradient(ellipse at 50% 52%,#fff8e6 0 10%,#d9c69f 10.3% 11%,transparent 11.3%),
+  linear-gradient(90deg,transparent 0 48.8%,#fff5df 49% 51%,transparent 51.2%),
+  linear-gradient(0deg,transparent 0 48.8%,#fff5df 49% 51%,transparent 51.2%),
+  radial-gradient(ellipse at 18% 24%,#f7e7c6 0 7%,transparent 7.4%),
+  radial-gradient(ellipse at 82% 24%,#f7e7c6 0 7%,transparent 7.4%),
+  radial-gradient(ellipse at 18% 78%,#f7e7c6 0 7%,transparent 7.4%),
+  radial-gradient(ellipse at 82% 78%,#f7e7c6 0 7%,transparent 7.4%);
+ mix-blend-mode:soft-light;
+}
+.anime-campus-backdrop::after{
+ content:"";position:absolute;inset:2.2%;pointer-events:none;border:1px solid #fff9e4a8;border-radius:24px;
+ box-shadow:inset 0 0 0 5px #315f4b0c,inset 0 0 0 7px #fff7e18c;
+ background:
+  repeating-linear-gradient(45deg,transparent 0 13px,#fff7e13b 13px 15px,transparent 15px 27px) top left/100% 10px no-repeat,
+  repeating-linear-gradient(-45deg,transparent 0 13px,#fff7e13b 13px 15px,transparent 15px 27px) bottom left/100% 10px no-repeat;
+ opacity:.78;
+}
+.world-scene{background-color:#b9d6aa}
+.world-camera .campus-prop{filter:drop-shadow(0 3px 2px #425b3d28)}
+.world-camera .prop-flowers{filter:drop-shadow(0 3px 3px #8a65702c)}
+.world-camera .prop-bench{filter:drop-shadow(0 4px 3px #624b3a30)}
+.world-camera .campus-building{transition:filter .2s ease,transform .2s ease}
+.world-camera .campus-building:focus-visible{outline:3px solid #d8ae62;outline-offset:4px;border-radius:10px}
+
 .anime-campus-title{position:absolute;top:3%;left:50%;transform:translateX(-50%);padding:9px 20px;border:2px solid #fff;border-radius:18px;background:#fffaf0e8;color:#45618a;font-size:clamp(9px,1vw,14px);font-weight:900;letter-spacing:1.4px;white-space:nowrap;box-shadow:0 5px 15px #6d789322}
 .anime-campus-title span{color:#ed8bab;margin-right:8px}.anime-campus-title small{display:block;text-align:center;font-size:8px;letter-spacing:2px;color:#9b7ea9;margin-top:3px}
 .anime-campus-sun{position:absolute;right:9%;top:12%;font-size:48px;color:#fff1ae;filter:drop-shadow(0 4px 9px #f2c56c77);animation:campus-sun-float 5s ease-in-out infinite}
