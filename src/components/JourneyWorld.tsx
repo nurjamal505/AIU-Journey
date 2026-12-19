@@ -406,6 +406,9 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         <div className="room-bookshelf"><i>📚</i><i>📗</i><i>📘</i><i>📙</i><i>📕</i></div>
         <div className="room-desk"><div className="room-monitor"><span>AIU</span><i>01<br/>CODE<br/>LAB</i></div><div className="room-keyboard">▤ ▤ ▤ ▤ ▤</div><div className="room-mug">☕</div></div>
         <div className="room-chair">♧</div><div className="room-plant">🪴</div><div className="room-rug"/>
+        <div className={"room-theme-props room-theme-" + storyPlace.id}>
+          <span>{({main:"🏛️　📜　🌸",faculty:"💻　🧪　📐",library:"📚　📖　🕯️",gamelab:"🎮　🖥️　🎧",student:"🧋　🪴　💌",garden:"🌷　🦋　🌿",international:"🌍　✈️　📮",cafeteria:"🍲　🥟　🍵", "canteen-winter":"🥟　🍵　🍞","canteen-summer":"🍓　🧋　🍰",arts:"🎨　🖌️　🧵",auditorium:"🎤　🎭　🎟️","student-services":"📋　🖊️　💬",sports:"🏀　🏸　🏆",residence:"🛏️　🧸　🪟"} as Record<string,string>)[storyPlace.id] || "✧　♡　✧"}</span>
+        </div>
         <div className="room-door"><span>ROOM {String(campusPlaces.findIndex(place => place.id === storyPlace.id)+1).padStart(2,"0")}</span></div>
         <div key={storyPlace.id} className="room-character room-player-avatar"><ChibiAvatar avatar={avatar} style={avatarStyle}/><b>{student.name.split(" ")[0]}</b></div>
         <div className="room-entry-label"><b>{storyPlace.emoji} {storyPlace.name}</b><small>YOU ENTERED THE ROOM</small></div>
