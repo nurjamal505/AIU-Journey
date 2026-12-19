@@ -1502,3 +1502,52 @@
  .world-camera .campus-building-club{width:max(43px,min(8.4cqw,13cqh))}
  .world-camera .campus-building-club .bld-label{max-width:82px;font-size:6px;padding:2px 4px}
 }
+
+
+/* AIU campus world art pass: Kyrgyz landscape, readable campus grounds and richer wayfinding. */
+.world-scene{background:linear-gradient(180deg,#bfe5f4 0%,#e9f3ec 42%,#c7dfb5 100%);isolation:isolate}
+.world-camera{background:linear-gradient(180deg,#c5e8f5 0 19%,#e7f0df 19% 100%);overflow:hidden}
+.anime-campus-backdrop{position:absolute;inset:0;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 84%,#f5e8d2 0 15%,transparent 15.4%),
+ radial-gradient(ellipse at 13% 47%,#a9c991 0 10%,transparent 10.4%),
+ radial-gradient(ellipse at 88% 48%,#9ec38c 0 11%,transparent 11.4%),
+ linear-gradient(180deg,#c5e7f3 0 24%,#e4efdc 24% 44%,#c8dfb4 44% 100%)}
+.anime-campus-backdrop:before{content:"";position:absolute;inset:0 0 67%;background:
+ linear-gradient(150deg,transparent 0 36%,#91b4a1 36.2% 48%,transparent 48.2%),
+ linear-gradient(30deg,transparent 0 35%,#9abca5 35.2% 49%,transparent 49.2%),
+ linear-gradient(180deg,transparent 0 66%,#f4f0df 66.2% 68%,transparent 68.2%);opacity:.62;
+ clip-path:polygon(0 100%,0 58%,8% 42%,16% 65%,26% 18%,38% 60%,49% 12%,61% 57%,72% 25%,84% 62%,93% 38%,100% 54%,100% 100%)}
+.anime-campus-backdrop:after{content:"";position:absolute;inset:24% 0 0;pointer-events:none;background:
+ radial-gradient(ellipse at 50% 49%,#f8edda 0 11%,transparent 11.5%),
+ repeating-linear-gradient(90deg,transparent 0 11.5%,#fff8 11.7% 12%,transparent 12.2% 24%),
+ repeating-linear-gradient(0deg,transparent 0 18%,#fff5 18.2% 18.6%,transparent 18.8% 36%);
+ opacity:.35}
+.anime-campus-path{position:absolute;left:7%;right:7%;top:43%;height:32%;border:clamp(16px,2.2vw,34px) solid #f2e3cf;border-bottom:0;border-radius:48% 48% 0 0;box-shadow:0 -3px 0 #fff9, inset 0 3px 0 #fff7;opacity:.9;transform:none}
+.anime-campus-title{position:absolute;z-index:1;top:2.2%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:8px 16px;border:1px solid #fff9;border-radius:18px;background:#fffaf0dc;box-shadow:0 5px 20px #496a5930;color:#264b58;font-size:clamp(8px,.8vw,12px);font-weight:1000;letter-spacing:1.2px;white-space:nowrap}
+.anime-campus-title small{display:block;color:#a15c4c;font-size:7px;letter-spacing:2px}
+.campus-building{filter:drop-shadow(0 7px 5px #405b4930);transition:filter .18s ease,transform .18s ease}
+.campus-building:not(.campus-main-building){transform:translate(-50%,-50%)}
+.campus-building:not(.campus-main-building):hover{transform:translate(-50%,-53%)}
+.campus-main-building{filter:drop-shadow(0 12px 9px #334b4b45)}
+.campus-prop{filter:drop-shadow(0 4px 3px #38553b30)}
+.world-cat-friend{filter:drop-shadow(0 7px 6px #57485a30)}
+.world-player{filter:drop-shadow(0 6px 5px #4b3d5235)}
+.world-map-label{background:#fffaf0df;color:#536a61;border:1px solid #fff;border-radius:12px;padding:7px 11px;box-shadow:0 3px 12px #496a5920;letter-spacing:1.2px}
+.world-topbar{background:linear-gradient(90deg,#fffaf2,#f5eee2);border-bottom:1px solid #e5d3b8}
+.world-brand b{color:#294b60}
+.world-bottom{background:linear-gradient(90deg,#fffaf2,#f1f5e9);border-top:1px solid #e5d8c5}
+.world-story-art{background:linear-gradient(145deg,#f8e9d7,#e6f1e7 58%,#d7e9f1)}
+.world-story-card{border:1px solid #e9d8c2;box-shadow:0 22px 70px #2c45533b}
+.world-story-copy h2{color:#294d5a}
+.world-story-copy p{color:#716a61;line-height:1.75}
+.world-filter-toggle{background:#f6e9d6;color:#87543d}
+.world-sound{background:#e6f0e5;color:#456b57}
+.world-toybox{background:#fff9ef;border:1px solid #eadbc5;box-shadow:0 8px 28px #4d58401c}
+.world-controls button{background:#fffaf1;border:1px solid #e4d5c1;color:#4d6c62}
+.world-toast{background:#fffaf1;border:1px solid #e8d8c3;color:#5e5a50}
+.world-place-pop,.world-cat-pop{border:1px solid #e8d6bd;background:#fffaf1}
+@media(max-width:700px){
+ .anime-campus-title{top:1%;max-width:92%;white-space:normal;text-align:center;justify-content:center;font-size:8px;padding:6px 9px}
+ .anime-campus-path{left:-8%;right:-8%;top:45%;height:28%;border-width:15px}
+ .world-map-label{font-size:7px}
+}
