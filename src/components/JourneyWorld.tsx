@@ -97,6 +97,9 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   const draggedRef = useRef(false);
   const audioRef = useRef<AudioContext | null>(null);
   const moveTimer = useRef<number | null>(null);
+  const heldKeys = useRef<Set<string>>(new Set());
+  const positionRef = useRef<Point>({ x: 50, y: 79 });
+  const frameRef = useRef<number | null>(null);
   const arrivalTimer = useRef<number | null>(null);
   const musicTimer = useRef<number | null>(null);
   const student = students[0];
@@ -201,6 +204,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       setToast("There's a building here. Follow the campus paths ♡");
       return;
     }
+    positionRef.current = next;
     setPosition(next);
     setWalking(true);
     playSound("step");
@@ -220,23 +224,43 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   }
 
   useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const directions: Record<string, Point> = {
-        arrowup: { x: 0, y: -4.2 }, w: { x: 0, y: -4.2 },
-        arrowdown: { x: 0, y: 4.2 }, s: { x: 0, y: 4.2 },
-        arrowleft: { x: -4.2, y: 0 }, a: { x: -4.2, y: 0 },
-        arrowright: { x: 4.2, y: 0 }, d: { x: 4.2, y: 0 },
-      };
-      const direction = directions[event.key.toLowerCase()];
-      if (direction) { event.preventDefault(); move(direction.x, direction.y); }
+    const valid = new Set(["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"]);
+    const stop = () => {
+      heldKeys.current.clear();
+      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      frameRef.current = null; setWalking(false);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => { window.removeEventListener("keydown", onKeyDown); if (moveTimer.current) window.clearTimeout(moveTimer.current); };
-  }, [move]);
+    const onKeyDown = (event: KeyboardEvent) => {
+      const key = event.key.toLowerCase();
+      if (!valid.has(key) || storyPlace) return;
+      event.preventDefault(); heldKeys.current.add(key);
+      if (frameRef.current !== null) return;
+      let previous = 0;
+      const tick = (time: number) => {
+        const dt = previous ? Math.min((time - previous) / 16.67, 2) : 1; previous = time;
+        const keys = heldKeys.current;
+        let dx = Number(keys.has("d") || keys.has("arrowright")) - Number(keys.has("a") || keys.has("arrowleft"));
+        let dy = Number(keys.has("s") || keys.has("arrowdown")) - Number(keys.has("w") || keys.has("arrowup"));
+        if (dx || dy) {
+          const length = Math.hypot(dx,dy); dx /= length; dy /= length;
+          const current = positionRef.current;
+          const step = 0.78 * dt;
+          const next = { x: clamp(current.x + dx * step,4,96), y: clamp(current.y + dy * step,15,95) };
+          if (!isBlocked(next)) { positionRef.current = next; setPosition(next); setWalking(true); }
+        }
+        if (keys.size) frameRef.current = requestAnimationFrame(tick);
+        else { frameRef.current = null; setWalking(false); }
+      };
+      frameRef.current = requestAnimationFrame(tick);
+    };
+    const onKeyUp = (event: KeyboardEvent) => { heldKeys.current.delete(event.key.toLowerCase()); };
+    window.addEventListener("keydown",onKeyDown); window.addEventListener("keyup",onKeyUp); window.addEventListener("blur",stop);
+    return () => { window.removeEventListener("keydown",onKeyDown); window.removeEventListener("keyup",onKeyUp); window.removeEventListener("blur",stop); stop(); };
+  }, [storyPlace]);
 
   function walkToPlace(place: Place) {
-    const destination = { x: clamp(place.x, 7, 93), y: clamp(place.y + 7, 13, 90) };
-    const route = Array.from({ length: 9 }, (_, index) => {
+    const destination = { x: clamp(place.x, 7, 93), y: clamp(place.y + 10, 13, 90) };
+    const route = Array.from({ length: 28 }, (_, index) => {
       const t = (index + 1) / 9;
       return { x: position.x + (destination.x - position.x) * t, y: position.y + (destination.y - position.y) * t };
     });
@@ -248,7 +272,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       setPosition(point);
       if (step < route.length - 1) {
         step += 1;
-        arrivalTimer.current = window.setTimeout(advance, 72);
+        arrivalTimer.current = window.setTimeout(advance, 22);
       } else {
         arrivalTimer.current = window.setTimeout(() => {
           setWalking(false); setActivePlace(place); setStoryPlace(place); setJoy(true);
@@ -263,7 +287,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
 
   function returnToPath() {
     if (arrivalTimer.current) window.clearTimeout(arrivalTimer.current);
-    setStoryPlace(null); setPosition(homePosition); setWalking(true);
+    setStoryPlace(null); positionRef.current = homePosition; setPosition(homePosition); setWalking(true);
     window.setTimeout(() => setWalking(false), 760);
     setToast("Back at the central path. Choose your next chapter ♡");
     setActivePlace(null);
@@ -302,8 +326,8 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       } else setToast("That spot is occupied. Choose an open path ♡");
       return;
     }
-    setPosition(point); setWalking(true);
-    window.setTimeout(() => setWalking(false), 300);
+    positionRef.current = point; setPosition(point); setWalking(true);
+    window.setTimeout(() => setWalking(false), 240);
     const cat = friends.find(item => Math.hypot(item.x - point.x, item.y - point.y) < 10);
     if (cat) meetCat(cat);
     else {
