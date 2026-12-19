@@ -36,31 +36,18 @@ function Win({ x, y, dark }: { x: number; y: number; dark?: boolean }) {
 }
 
 function Roof({ t, c }: { t: Spec["type"]; c: string }) {
-  if (t === "gable") return <g>
-    <path d="M10 62L80 12L150 62Z" fill={c}/><path d="M10 62L80 12L80 62Z" fill="url(#aiuShine)"/>
-    {[0, 1, 2, 3].map(i => { const y = 54 - i * 10, hw = 70 * (y - 12) / 50; return <path key={i} d={`M${80 - hw + 3} ${y}H${80 + hw - 3}`} stroke="#0002" strokeWidth="1.5"/>; })}
-    <path d="M10 62L80 12L150 62" fill="none" stroke="#0003" strokeWidth="2.5" strokeLinejoin="round"/>
-    <rect x="6" y="60" width="148" height="7" rx="3.5" fill={c}/><rect x="6" y="65" width="148" height="3" fill="#0003"/></g>;
-  if (t === "dome") return <g>
-    <path d="M14 64Q14 6 80 6Q146 6 146 64Z" fill={c}/><path d="M14 64Q14 6 80 6L80 64Z" fill="url(#aiuShine)"/>
-    {[32, 56, 104, 128].map(x => <path key={x} d={`M${x} 62Q${x + (x < 80 ? 6 : -6)} 24 80 8`} fill="none" stroke="#0002" strokeWidth="1.5"/>)}
-    <rect x="76" y="-2" width="8" height="12" rx="3" fill="#ffe9a0"/><rect x="8" y="62" width="144" height="6" rx="3" fill={c}/><rect x="8" y="66" width="144" height="3" fill="#0003"/></g>;
-  if (t === "flat") return <g>
-    <rect x="8" y="40" width="144" height="22" rx="5" fill={c}/><rect x="8" y="40" width="144" height="8" rx="4" fill="url(#aiuShine)"/>
-    {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${20 + i * 15} 49V62`} stroke="#0002" strokeWidth="1.5"/>)}
-    <rect x="8" y="60" width="144" height="6" rx="2" fill="#0003"/><rect x="12" y="34" width="136" height="7" rx="3" fill="#fff" opacity=".8"/></g>;
-  if (t === "saw") return <g>{[0, 1, 2].map(i => { const x = 14 + i * 44; return <g key={i}>
-    <path d={`M${x} 64V26L${x + 44} 54V64Z`} fill={c}/><path d={`M${x} 64V26L${x + 44} 54V64Z`} fill="url(#aiuShine)"/>
-    <path d={`M${x} 26L${x + 5} 29V64H${x}Z`} fill="url(#aiuGlass)"/><path d={`M${x} 26L${x + 44} 54`} stroke="#0003" strokeWidth="2"/></g>; })}
-    <rect x="10" y="62" width="140" height="6" rx="3" fill={c}/><rect x="10" y="66" width="140" height="3" fill="#0003"/></g>;
-  if (t === "arch") return <g>
-    <path d="M10 66Q80 -14 150 66Z" fill={c}/><path d="M10 66Q80 -14 80 66Z" fill="url(#aiuShine)"/>
-    {[30, 50, 70, 90, 110, 130].map(x => <path key={x} d={`M${x} 64Q${x} 34 80 12`} fill="none" stroke="#0002" strokeWidth="1.4"/>)}
-    <circle cx="80" cy="34" r="9" fill="#fff" stroke="#fff"/><path d="M71 34H89M80 25V43M73.500 27.500Q80 34 73.500 40.500M86.500 27.500Q80 34 86.500 40.500" stroke="#e78b3f" strokeWidth="1.3" fill="none"/>
-    <rect x="8" y="64" width="144" height="5" rx="2.500" fill="#0003"/></g>;
+  // AIU reference buildings are predominantly rectilinear academic blocks,
+  // not fantasy cottages. Keep a flat parapet silhouette and vary the facade.
   return <g>
-    <path d="M14 70L38 24H122L146 70Z" fill="#c4f2de" stroke={c} strokeWidth="3" strokeLinejoin="round"/><path d="M38 24H122L146 70H80Z" fill="url(#aiuShine)"/>
-    <path d="M80 24V70M59 24L47 70M101 24L113 70M26 47H134" stroke={c} strokeWidth="2"/></g>;
+    <rect x="8" y="39" width="144" height="25" fill={c}/>
+    <rect x="8" y="38" width="144" height="5" fill="#fffaf2" stroke="#c9b49b" strokeWidth="1"/>
+    <rect x="12" y="43" width="136" height="4" fill="#b95749" opacity=".92"/>
+    <path d="M12 49H148" stroke="#fff" strokeWidth="1.5" opacity=".75"/>
+    <path d="M12 59H148" stroke="#6f4d42" strokeWidth="1" opacity=".2"/>
+    <rect x="8" y="63" width="144" height="6" fill="#fff8eb" stroke="#c8b29b" strokeWidth="1"/>
+    <rect x="13" y="34" width="134" height="4" rx="1" fill="#e7ddd0"/>
+    <g fill="#fff" opacity=".9"><rect x="18" y="31" width="16" height="3"/><rect x="126" y="31" width="16" height="3"/></g>
+  </g>;
 }
 
 function Extras({ k }: { k: string }) {
@@ -83,38 +70,40 @@ function Extras({ k }: { k: string }) {
 export function Building({ kind }: { kind: string }) {
   if (kind === "main") return <svg viewBox="0 0 300 190" className="bld-svg bld-main" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="mainWall" x2="0" y2="1"><stop stopColor="#fffdf7"/><stop offset="1" stopColor="#e9e2d7"/></linearGradient>
-      <linearGradient id="mainTerracotta" x2="0" y2="1"><stop stopColor="#bd6a59"/><stop offset="1" stopColor="#934b43"/></linearGradient>
-      <linearGradient id="mainWindow" x2="0" y2="1"><stop stopColor="#bfeafa"/><stop offset="1" stopColor="#527e9f"/></linearGradient>
+      <linearGradient id="aiuMainWall" x2="0" y2="1"><stop stopColor="#fffdf8"/><stop offset="1" stopColor="#e8ded0"/></linearGradient>
+      <linearGradient id="aiuMainBrick" x2="0" y2="1"><stop stopColor="#b96555"/><stop offset="1" stopColor="#85463f"/></linearGradient>
+      <linearGradient id="aiuMainGlass" x2="1" y2="1"><stop stopColor="#dff5f5"/><stop offset=".55" stopColor="#7eafc3"/><stop offset="1" stopColor="#456d89"/></linearGradient>
     </defs>
-    <ellipse cx="150" cy="180" rx="142" ry="7" fill="#34465b" opacity=".18"/>
-    <path d="M18 37L30 24H270L282 37V158H18Z" fill="url(#mainWall)" stroke="#b8a99b" strokeWidth="1.6"/>
-    <path d="M18 37H282V49H18Z" fill="url(#mainTerracotta)"/>
-    <path d="M18 151H282V161H18Z" fill="url(#mainTerracotta)"/>
-    <path d="M28 24H272L260 15H40Z" fill="#f8f4ed" stroke="#b8a99b" strokeWidth="1.5"/>
-    <path d="M35 15H265" stroke="#a85b4d" strokeWidth="4" strokeLinecap="round"/>
-    <path d="M38 49V151M262 49V151" stroke="#b96353" strokeWidth="7"/>
-    <path d="M94 49V151M206 49V151" stroke="#d8c8b8" strokeWidth="2"/>
-    {[62,91,120].map((y)=><g key={y}>
-      {[55,83,111,189,217,245].map(x=><g key={x}>
-        <rect x={x-8} y={y} width="16" height="20" rx="1.5" fill="url(#mainWindow)" stroke="#fff" strokeWidth="2"/>
-        <path d={`M${x} ${y+1}V${y+19}M${x-7} ${y+10}H${x+7}`} stroke="#f8fbf7" strokeWidth="1.1"/>
-        <path d={`M${x-10} ${y+21}H${x+10}`} stroke="#bd9d83" strokeWidth="1.8"/>
+    <ellipse cx="150" cy="178" rx="135" ry="9" fill="#344c5c" opacity=".19"/>
+    <path d="M13 49H287V163H13Z" fill="url(#aiuMainWall)" stroke="#bba996" strokeWidth="1.6"/>
+    <path d="M13 49H287V61H13Z" fill="#b84f45"/>
+    <path d="M22 37H278V49H22Z" fill="#f7f1e8" stroke="#bca58e" strokeWidth="1.4"/>
+    <path d="M27 32H273V37H27Z" fill="#b64f45"/>
+    <path d="M23 61H277V69H23Z" fill="#d8c6b1"/>
+    <path d="M18 69H282V157H18Z" fill="url(#aiuMainWall)"/>
+    <path d="M18 145H282V163H18Z" fill="url(#aiuMainBrick)"/>
+    <path d="M18 143H282V148H18Z" fill="#fff6e9"/>
+    <path d="M29 69V145M271 69V145" stroke="#b84f45" strokeWidth="8"/>
+    <path d="M46 70V144M254 70V144" stroke="#d5c3ae" strokeWidth="2"/>
+    {[78,104,130].map((y)=><g key={y}>
+      {[54,82,110,190,218,246].map(x=><g key={x}>
+        <rect x={x-9} y={y} width="18" height="22" fill="url(#aiuMainGlass)" stroke="#fffaf2" strokeWidth="2"/>
+        <path d={`M${x} ${y+1}V${y+21}M${x-8} ${y+11}H${x+8}`} stroke="#f9ffff" strokeWidth="1.3"/>
+        <path d={`M${x-11} ${y+23}H${x+11}`} stroke="#bd9c7d" strokeWidth="2"/>
       </g>)}
     </g>)}
-    <rect x="116" y="52" width="68" height="18" rx="3" fill="#fffaf0" stroke="#c17a67" strokeWidth="1.5"/>
-    <circle cx="150" cy="61" r="7" fill="#234c78" stroke="#d9b76a" strokeWidth="1.5"/>
-    <path d="M143 64L149 56L153 61L157 58L160 65Z" fill="#fff8e8"/>
-    <text x="150" y="82" textAnchor="middle" fontSize="7" fontWeight="900" letterSpacing="1.1" fill="#315d83">ALA-TOO INTERNATIONAL UNIVERSITY</text>
-    <path d="M121 151V124Q121 105 150 105Q179 105 179 124V151Z" fill="#8f4b42" stroke="#fff5e8" strokeWidth="3"/>
-    <path d="M113 125L150 98L187 125Z" fill="url(#mainTerracotta)" stroke="#8d4942" strokeWidth="2"/>
-    <path d="M132 131V151M168 131V151" stroke="#e9b39c" strokeWidth="1.5"/>
-    <circle cx="169" cy="139" r="2" fill="#f5d78c"/>
-    <path d="M108 152H192V158H108Z" fill="#d8c5af" stroke="#a98b73"/>
-    <path d="M91 161H209L219 173H81Z" fill="#d6c3ad" stroke="#ad927a" strokeWidth="1.4"/>
-    <path d="M101 165H199M95 170H205" stroke="#f8eee1" strokeWidth="2"/>
-    <g fill="#6e956e"><circle cx="24" cy="153" r="7"/><circle cx="35" cy="155" r="6"/><circle cx="265" cy="155" r="7"/><circle cx="276" cy="153" r="6"/></g>
-    <g fill="#e5a3a1"><circle cx="24" cy="149" r="2"/><circle cx="276" cy="149" r="2"/></g>
+    <path d="M125 69H175V87H125Z" fill="#fffaf0" stroke="#c8aa8c" strokeWidth="1.3"/>
+    <circle cx="150" cy="78" r="7" fill="#234b70" stroke="#d8b56d" strokeWidth="1.4"/>
+    <path d="M144 81L149 73L153 78L157 75L160 82Z" fill="#fff8e8"/>
+    <text x="150" y="97" textAnchor="middle" fontSize="7.5" fontWeight="900" letterSpacing=".7" fill="#28547b">ALA-TOO INTERNATIONAL UNIVERSITY</text>
+    <path d="M128 145V119Q128 105 150 105Q172 105 172 119V145Z" fill="#75463d" stroke="#fff8ed" strokeWidth="2"/>
+    <path d="M119 119L150 99L181 119Z" fill="#b75a4e" stroke="#87483f" strokeWidth="1.6"/>
+    <path d="M136 121V145M164 121V145" stroke="#e9c1a5" strokeWidth="1.4"/>
+    <path d="M111 146H189V153H111Z" fill="#e6d6c3" stroke="#bca48b"/>
+    <path d="M99 154H201L210 166H90Z" fill="#d4c0a8" stroke="#a98e75" strokeWidth="1.4"/>
+    <path d="M105 159H195M98 164H202" stroke="#fff7e9" strokeWidth="2"/>
+    <g fill="#6d9875"><circle cx="18" cy="158" r="8"/><circle cx="31" cy="160" r="7"/><circle cx="269" cy="160" r="7"/><circle cx="282" cy="158" r="8"/></g>
+    <g fill="#e6a1a0"><circle cx="19" cy="153" r="2.2"/><circle cx="281" cy="153" r="2.2"/></g>
   </svg>;
   const s = SPEC[kind] ?? SPEC.library, glass = s.type === "glass", dark = kind === "gamelab";
   return <svg viewBox="0 0 160 140" className="bld-svg" aria-hidden="true" focusable="false">
