@@ -1206,3 +1206,119 @@
  .world-story-art.room-scene .room-bookshelf{height:22%;bottom:20%}
  .world-story-art.room-scene .room-door{width:15%}
 }
+
+
+/* Final art-direction pass: illustrated architecture, crafted room sets and a softer avatar finish. */
+.world-camera .campus-building .bld-svg:not(.bld-main){
+  filter:drop-shadow(0 2px 1px #5b4a3c22) drop-shadow(0 11px 9px #39495b20)!important;
+}
+.world-camera .campus-building:not(.campus-main-building) .bld-svg{
+  overflow:visible;
+}
+.world-camera .campus-building:not(.campus-main-building) .bld-label{
+  font-family:Georgia,serif!important;
+  font-size:clamp(9px,.72vw,12px)!important;
+  letter-spacing:.025em;
+  border-radius:4px 4px 10px 10px!important;
+  border:1px solid #dfcbb7!important;
+  box-shadow:0 2px 0 #d7c1aa,0 7px 15px #6d594322!important;
+}
+.world-camera .campus-building:hover .bld-svg{
+  filter:drop-shadow(0 7px 4px #66504430) drop-shadow(0 15px 12px #39495b26)!important;
+}
+.world-camera .campus-main-building .bld-label{
+  letter-spacing:.045em!important;
+  font-family:Georgia,serif!important;
+  background:linear-gradient(180deg,#fffdf7,#f1e2d0)!important;
+  border-color:#c8a78d!important;
+}
+
+/* A more composed anime illustration: soft daylight, restrained bloom and paper-like warmth. */
+.world-scene{
+  background:
+    radial-gradient(ellipse at 50% 18%,#fff9e8a8 0,transparent 35%),
+    linear-gradient(180deg,#b9ddec 0%,#e5eee4 43%,#dce8cb 100%)!important;
+}
+.world-camera .campus-plaza{
+  filter:drop-shadow(0 9px 14px #6b735126) saturate(.9)!important;
+}
+.world-camera .campus-roads path{
+  stroke-linecap:round;
+}
+.world-camera .world-player .player-sprite .cb{
+  filter:drop-shadow(0 4px 3px #55425b24) saturate(.96);
+}
+.world-camera .world-player .player-sprite .cb-bob{
+  transform-origin:60px 180px;
+}
+.world-camera .world-cat-friend .ky-cat-svg{
+  filter:drop-shadow(0 4px 4px #493c4524) saturate(.92);
+}
+.world-camera .world-cat-friend{
+  border-radius:46% 46% 18px 18px!important;
+  background:linear-gradient(155deg,#fffdf8f2,#f5e8dfed)!important;
+  border:1px solid #ead9ca!important;
+  box-shadow:0 3px 0 #dfcbb9,0 10px 20px #4b3c3920!important;
+}
+
+/* Rooms become curated illustrated sets, with layered trim, floorboards and warm practical lighting. */
+.world-story-art.room-scene{
+  isolation:isolate;
+  border:1px solid #fff8ed!important;
+  box-shadow:inset 0 0 0 5px #fff8ed55,inset 0 -35px 45px #44352a24,0 16px 35px #46394a24!important;
+}
+.world-story-art.room-scene:before{
+  z-index:1!important;
+  background:
+    linear-gradient(180deg,#fff8ed00 0 62%,#fff8ed9c 62.2% 63%,transparent 63.2%),
+    repeating-linear-gradient(90deg,transparent 0 7.9%,#795d4812 8% 8.15%)!important;
+}
+.world-story-art.room-scene:after{
+  height:13%!important;
+  background:linear-gradient(180deg,#fffdf7 0 19%,#d7c3ac 20% 26%,transparent 27%)!important;
+}
+.world-story-art.room-scene .room-window{
+  border:7px solid #fffaf1!important;
+  box-shadow:0 0 0 2px #cdb69e,0 10px 18px #455a6b25,inset 0 0 0 2px #fff!important;
+}
+.world-story-art.room-scene .room-window:before,
+.world-story-art.room-scene .room-window:after{
+  background:#fffaf1!important;
+  box-shadow:0 0 5px #fff8;
+}
+.world-story-art.room-scene .room-poster{
+  border:5px solid #fffaf0!important;
+  outline:1px solid #d8c2a9;
+  box-shadow:0 4px 0 #b89d82,0 10px 18px #4a392b22!important;
+  letter-spacing:.08em!important;
+}
+.world-story-art.room-scene .room-bookshelf{
+  border:5px solid #704c3b!important;
+  background:repeating-linear-gradient(180deg,#9a684b 0 8px,#d2a477 8px 11px)!important;
+  box-shadow:inset 0 0 0 2px #e3bd91,0 8px 0 #684636,0 13px 18px #49382d30!important;
+}
+.world-story-art.room-scene .room-desk{
+  border:2px solid #8d6147!important;
+  background:linear-gradient(180deg,#e0bc91,#a87553)!important;
+  box-shadow:0 7px 0 #76503d,0 14px 20px #49382d30!important;
+}
+.world-story-art.room-scene .room-chair{
+  filter:drop-shadow(0 6px 4px #45342c2c);
+}
+.world-story-art.room-scene .room-rug{
+  opacity:.92!important;
+  box-shadow:0 8px 16px #57433c26;
+}
+.world-story-art.room-scene .room-character .cb{
+  filter:drop-shadow(0 6px 5px #40334730);
+}
+.world-story-art.room-library .room-bookshelf{width:31%;height:46%;bottom:18%!important}
+.world-story-art.room-library .room-window{width:30%!important}
+.world-story-art.room-gamelab .room-monitor{box-shadow:0 0 22px #8cecff55!important}
+.world-story-art.room-garden .room-window{width:50%!important;height:42%!important}
+.world-story-art.room-arts .room-poster{transform:rotate(-3deg)}
+.world-story-art.room-auditorium .room-poster{background:linear-gradient(145deg,#fff5ed,#e9c9d5)!important}
+.world-story-art.room-residence .room-rug{background:radial-gradient(ellipse,#f4d9d7 0 48%,#d7a8aa 49% 72%,#ad7e88 73%)!important}
+@media(max-width:700px){
+ .world-story-art.room-scene .room-poster{font-size:7px!important;letter-spacing:0!important}
+}
