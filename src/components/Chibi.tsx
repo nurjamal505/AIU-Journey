@@ -50,7 +50,6 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
       <path d="M37 56Q44 52 51 56M69 56Q76 52 83 56" fill="none" stroke={L.hair} strokeWidth="2.6" strokeLinecap="round"/>
       <path d="M59 79Q60 81 61 79" fill="none" stroke="#c48a78" strokeWidth="1.4" strokeLinecap="round"/><path d="M54 87Q60 92 66 87" fill="none" stroke="#a9566b" strokeWidth="2.1" strokeLinecap="round"/>
       <ellipse cx="37" cy="83" rx="6" ry="3" fill="#ef91a5" opacity=".45"/><ellipse cx="83" cy="83" rx="6" ry="3" fill="#ef91a5" opacity=".45"/>
-      {girl && <g className="cb-glasses" fill="#ffffff24" stroke="#55465a" strokeWidth="1.8"><rect x="35" y="62" width="21" height="17" rx="6"/><rect x="64" y="62" width="21" height="17" rx="6"/><path d="M56 68H64M35 67L29 65M85 67L91 65" fill="none" strokeLinecap="round"/><path d="M38 65H43M67 65H72" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".9"/></g>}
       {girl ? <>
         <path d="M27 62Q22 24 48 17Q78 8 94 38Q101 54 91 75Q88 55 77 53Q68 52 63 64Q56 48 48 54Q37 51 27 68Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
         <path d="M31 66Q25 91 34 125Q37 133 42 126L44 95M88 65Q97 91 86 126Q83 133 78 125L77 94" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.7" strokeLinejoin="round"/>
