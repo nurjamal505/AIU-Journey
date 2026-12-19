@@ -118,8 +118,18 @@ export function Building({ kind }: { kind: string }) {
     <path d="M111 146H189V153H111Z" fill="#e6d6c3" stroke="#bca48b"/>
     <path d="M99 154H201L210 166H90Z" fill="#d4c0a8" stroke="#a98e75" strokeWidth="1.4"/>
     <path d="M105 159H195M98 164H202" stroke="#fff7e9" strokeWidth="2"/>
+    {/* Clock detail, rooftop flag and glass entrance glazing. */}
+    <path d="M150 32V15" stroke="#7b6656" strokeWidth="2.2"/>
+    <path d="M151 16L169 20L151 25Z" fill="#d9574f" stroke="#fff7e9" strokeWidth="1"/>
+    <circle cx="150" cy="78" r="9.5" fill="#fff8e8" stroke="#d2ad6b" strokeWidth="2"/>
+    <path d="M150 72V78L155 81" fill="none" stroke="#315879" strokeWidth="1.5" strokeLinecap="round"/>
+    <path d="M130 118Q130 107 150 107Q170 107 170 118V145H130Z" fill="#d9edf0" opacity=".9"/>
+    <path d="M150 108V145M134 120H166" stroke="#fff" strokeWidth="2" opacity=".9"/>
+    <path d="M118 146H182" stroke="#fff8ed" strokeWidth="2.5"/>
     <g fill="#6d9875"><circle cx="18" cy="158" r="8"/><circle cx="31" cy="160" r="7"/><circle cx="269" cy="160" r="7"/><circle cx="282" cy="158" r="8"/></g>
     <g fill="#e6a1a0"><circle cx="19" cy="153" r="2.2"/><circle cx="281" cy="153" r="2.2"/></g>
+    <g fill="#f5c5d1"><circle cx="43" cy="163" r="2.8"/><circle cx="49" cy="158" r="2.5"/><circle cx="56" cy="164" r="2.8"/><circle cx="244" cy="163" r="2.8"/><circle cx="251" cy="158" r="2.5"/><circle cx="258" cy="164" r="2.8"/></g>
+    <g fill="#fff2c9"><circle cx="43" cy="163" r="1"/><circle cx="56" cy="164" r="1"/><circle cx="244" cy="163" r="1"/><circle cx="258" cy="164" r="1"/></g>
   </svg>;
   const s = SPEC[kind] ?? SPEC.library, glass = s.type === "glass", dark = kind === "gamelab";
   return <svg viewBox="0 0 160 140" className="bld-svg" aria-hidden="true" focusable="false">
@@ -160,6 +170,9 @@ export function Building({ kind }: { kind: string }) {
       <path d="M25 91H45V94H25Z"/><path d="M115 91H135V94H115Z"/>
     </g>
     <path d="M65 126Q80 117 95 126" fill="none" stroke="#f4d9b8" strokeWidth="2"/>
+    {/* Warm entrance sconces and planted beds add small-scale detail. */}
+    <g><path d="M52 91V99M108 91V99" stroke="#8b725c" strokeWidth="1.5"/><circle cx="52" cy="90" r="3" fill="#ffe6a1" stroke="#c6a36e"/><circle cx="108" cy="90" r="3" fill="#ffe6a1" stroke="#c6a36e"/></g>
+    <g><path d="M28 128H49L46 134H31Z" fill="#a96f57" stroke="#fff3e3"/><path d="M111 128H132L129 134H114Z" fill="#a96f57" stroke="#fff3e3"/><path d="M32 128Q34 118 38 124Q42 115 45 128M115 128Q118 117 121 124Q125 116 128 128" fill="#78a879"/></g>
     {/* Distinct, rectilinear academic-block identities instead of repeated house silhouettes. */}
     {kind === "faculty" && <g><path d="M20 76H140V81H20Z" fill="#b94e43"/><path d="M24 54V126M136 54V126" stroke="#b94e43" strokeWidth="5"/><rect x="54" y="48" width="52" height="9" fill="#fff8ec" stroke="#c8b39b"/><text x="80" y="55" textAnchor="middle" fontSize="5.5" fill="#315879" fontWeight="900">ENGINEERING</text></g>}
     {kind === "library" && <g><path d="M18 70H142V75H18Z" fill="#b84f45"/><rect x="26" y="62" width="108" height="8" fill="#fffaf1" stroke="#c8b49c"/><path d="M27 76V124M133 76V124" stroke="#b84f45" strokeWidth="4"/><rect x="60" y="52" width="40" height="12" fill="#f8f1e7" stroke="#bfa68c"/><text x="80" y="60" textAnchor="middle" fontSize="6" fontWeight="900" fill="#315879">LIBRARY</text></g>}
