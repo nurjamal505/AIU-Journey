@@ -81,19 +81,25 @@ function Extras({ k }: { k: string }) {
 }
 
 export function Building({ kind }: { kind: string }) {
-  if (kind === "main") return <svg viewBox="0 0 240 170" className="bld-svg bld-main" aria-hidden="true" focusable="false">
-    <ellipse cx="120" cy="158" rx="108" ry="8" fill="#42556a" opacity=".2"/>
-    <rect x="15" y="61" width="210" height="91" rx="3" fill="#f4e9d7" stroke="#9f8068" strokeWidth="2"/>
-    <rect x="15" y="119" width="210" height="33" fill="#a94f43"/>
-    {Array.from({length:18},(_,i)=><path key={i} d={`M${18+i*12} 123v26`} stroke="#e3a08a" strokeWidth="1" opacity=".55"/>)}
-    <rect x="28" y="72" width="184" height="8" fill="#b85a4d"/>
-    {[35,62,89,151,178,205].map(x=><g key={x}><rect x={x} y="87" width="17" height="29" rx="2" fill="#4d7894" stroke="#fff" strokeWidth="3"/><path d={`M${x+8.5} 88v27`} stroke="#d9edf0" strokeWidth="1.5"/></g>)}
-    <rect x="105" y="91" width="30" height="61" fill="#8a4a3d" stroke="#f7e7d2" strokeWidth="3"/>
-    <path d="M98 93h44l-22-21Z" fill="#b95749" stroke="#8f453c" strokeWidth="2"/>
-    <rect x="80" y="47" width="80" height="15" rx="2" fill="#f7eee0" stroke="#a94f43" strokeWidth="2"/>
-    <text x="120" y="58" textAnchor="middle" fontSize="9" fontWeight="900" fill="#244f73">ALA-TOO</text>
-    <path d="M24 61V38h8v23M208 61V38h8v23" fill="#a94f43"/>
-    <rect x="18" y="151" width="204" height="5" fill="#e7d6bd"/>
+  if (kind === "main") return <svg viewBox="0 0 280 190" className="bld-svg bld-main" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="mainCream" x2="0" y2="1"><stop stopColor="#fff8e9"/><stop offset="1" stopColor="#e9d8c3"/></linearGradient><linearGradient id="mainBrick" x2="0" y2="1"><stop stopColor="#c76e5c"/><stop offset="1" stopColor="#91483f"/></linearGradient></defs>
+    <ellipse cx="140" cy="177" rx="128" ry="9" fill="#35475b" opacity=".22"/>
+    <path d="M10 72L34 48H246L270 72V160H10Z" fill="url(#mainCream)" stroke="#947a68" strokeWidth="2"/>
+    <rect x="10" y="125" width="260" height="35" fill="url(#mainBrick)"/>
+    {Array.from({length:26},(_,i)=><path key={i} d={`M${14+i*10} 128v29`} stroke="#e9a28e" strokeWidth="1" opacity=".45"/>)}
+    <path d="M20 69H260M20 78H260" stroke="#b65b4d" strokeWidth="5"/>
+    <path d="M26 48V32H254V48" fill="#f6ead8" stroke="#b45c4e" strokeWidth="2"/>
+    <rect x="34" y="85" width="212" height="34" fill="#ead8c3" opacity=".55"/>
+    {[30,58,86,114,166,194,222,250].map(x=><g key={x}><rect x={x-8} y="87" width="16" height="30" rx="2" fill="#5c8da8" stroke="#fff7e9" strokeWidth="2.5"/><path d={`M${x} 88v28M${x-7} 101h14`} stroke="#d9edf0" strokeWidth="1.2"/><path d={`M${x-8} 120h16`} stroke="#b18c71" strokeWidth="2"/></g>)}
+    <path d="M111 160V103Q111 91 123 91H157Q169 91 169 103V160Z" fill="#914b40" stroke="#f6e8d5" strokeWidth="3"/>
+    <path d="M106 94H174L140 61Z" fill="#b85c4f" stroke="#8d443d" strokeWidth="2"/>
+    <rect x="112" y="44" width="56" height="22" rx="3" fill="#fff6e6" stroke="#a95147" strokeWidth="2"/>
+    <text x="140" y="58" textAnchor="middle" fontSize="10" fontWeight="900" letterSpacing="1" fill="#315b78">ALA-TOO</text>
+    <path d="M18 70V27H28V70M252 70V27H262V70" fill="#a94f43" stroke="#873f39" strokeWidth="1.5"/>
+    <path d="M17 26H29M251 26H263" stroke="#f4d6c1" strokeWidth="4" strokeLinecap="round"/>
+    <rect x="8" y="160" width="264" height="5" fill="#f0dfc9"/><path d="M85 165H195L207 176H73Z" fill="#d9c4a9"/>
+    <path d="M18 80V119M262 80V119" stroke="#a95147" strokeWidth="3" opacity=".7"/>
+    <g fill="#8eae78"><circle cx="20" cy="156" r="6"/><circle cx="32" cy="155" r="5"/><circle cx="248" cy="155" r="6"/><circle cx="260" cy="156" r="5"/></g>
   </svg>;
   const s = SPEC[kind] ?? SPEC.library, glass = s.type === "glass", dark = kind === "gamelab";
   return <svg viewBox="0 0 160 140" className="bld-svg" aria-hidden="true" focusable="false">
