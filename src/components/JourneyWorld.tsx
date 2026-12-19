@@ -196,7 +196,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   });
 
   const move = useCallback((dx: number, dy: number) => {
-    const next = { x: clamp(position.x + dx * 1.65, 5, 95), y: clamp(position.y + dy * 1.65, 18, 93) };
+    const next = { x: clamp(position.x + dx * 2.35, 5, 95), y: clamp(position.y + dy * 2.35, 18, 93) };
     if (isBlocked(next)) {
       setToast("There's a building here. Follow the campus paths ♡");
       return;
@@ -222,10 +222,10 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       const directions: Record<string, Point> = {
-        arrowup: { x: 0, y: -3.2 }, w: { x: 0, y: -3.2 },
-        arrowdown: { x: 0, y: 3.2 }, s: { x: 0, y: 3.2 },
-        arrowleft: { x: -3.2, y: 0 }, a: { x: -3.2, y: 0 },
-        arrowright: { x: 3.2, y: 0 }, d: { x: 3.2, y: 0 },
+        arrowup: { x: 0, y: -4.2 }, w: { x: 0, y: -4.2 },
+        arrowdown: { x: 0, y: 4.2 }, s: { x: 0, y: 4.2 },
+        arrowleft: { x: -4.2, y: 0 }, a: { x: -4.2, y: 0 },
+        arrowright: { x: 4.2, y: 0 }, d: { x: 4.2, y: 0 },
       };
       const direction = directions[event.key.toLowerCase()];
       if (direction) { event.preventDefault(); move(direction.x, direction.y); }
@@ -248,7 +248,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       setPosition(point);
       if (step < route.length - 1) {
         step += 1;
-        arrivalTimer.current = window.setTimeout(advance, 165);
+        arrivalTimer.current = window.setTimeout(advance, 72);
       } else {
         arrivalTimer.current = window.setTimeout(() => {
           setWalking(false); setActivePlace(place); setStoryPlace(place); setJoy(true);
@@ -258,7 +258,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         }, 260);
       }
     };
-    arrivalTimer.current = window.setTimeout(advance, 35);
+    arrivalTimer.current = window.setTimeout(advance, 20);
   }
 
   function returnToPath() {
