@@ -7,7 +7,7 @@ export type Milestone = {
   status: "completed" | "current" | "locked";
   detail: string;
   x: number;
-  z: number;
+  y: number;
 };
 
 export type Student = {
@@ -18,43 +18,64 @@ export type Student = {
   faculty: string;
   semester: number;
   gpa: number;
+  average: number;
   progress: number;
   credits: number;
   badges: string[];
   milestones: Milestone[];
-};
-
-const journey = (statuses: Milestone["status"][]): Milestone[] => {
-  const base = [
-    ["admission", "Admission", "Your journey begins", "Welcome to AIU. Your university journey starts here.", "Sep 2024", "Your admission milestone records the beginning of your academic story.", -4, -3],
-    ["first-semester", "First semester", "First steps on campus", "Your first semester and foundational courses.", "Jan 2025", "A milestone for completing the first semester and adapting to university life.", -2, 0],
-    ["midpoint", "Academic growth", "Building momentum", "Courses, projects and new skills.", "Jun 2025", "Track your academic progress, course results and completed credits.", 0, -3],
-    ["community", "Campus life", "Beyond the classroom", "Events, clubs and student activities.", "Oct 2025", "Your participation in university events and extracurricular activities appears here.", 2, 0],
-    ["graduation", "Graduation", "The next chapter", "Your future destination.", "2028", "This milestone will unlock when the required academic stages are completed.", 4, -3],
-  ] as const;
-  return base.map((m, i) => ({
-    id: m[0], title: m[1], short: m[2], description: m[3], date: m[4],
-    status: statuses[i], detail: m[5], x: m[6], z: m[7],
-  }));
+  avatarUrl?: string;
 };
 
 export const students: Student[] = [
   {
-    id: "student-001", name: "Amina Sadykova", initials: "AS", program: "Computer Science",
-    faculty: "Engineering & Informatics", semester: 5, gpa: 3.72, progress: 68, credits: 96,
-    badges: ["Early Explorer", "Consistent Learner", "Event Participant"],
-    milestones: journey(["completed", "completed", "current", "completed", "locked"]),
+    id: "230142008",
+    name: "Nurjamal Osmonalieva",
+    initials: "NO",
+    program: "Чыгармачыл өндүрүштүн негиздери · Bachelor",
+    faculty: "Faculty of Engineering and Informatics",
+    semester: 7,
+    gpa: 3.24,
+    average: 82.42,
+    progress: 78,
+    credits: 156,
+    badges: [
+      "International Academic Mobility · Hof University",
+      "GameLab Club Member",
+      "AIU Open Day Participant",
+      "Startup: From Idea to Launch · A+",
+      "Design Thinking · A+",
+      "History of Kyrgyzstan · A+",
+    ],
+    milestones: [
+      { id: "admission", title: "The beginning", short: "Your AIU story starts", description: "First day of a new chapter", date: "21 Jul 2023", status: "completed", detail: "Your registration and admission to AIU. Every big journey starts with one brave step.", x: 12, y: 56 },
+      { id: "first-year", title: "First year", short: "New people, new ideas", description: "Learning the rhythm of university", date: "2023–2024", status: "completed", detail: "Your first academic year: new subjects, first projects and the start of your creative path.", x: 30, y: 30 },
+      { id: "gamelab", title: "GameLab era", short: "Found your creative crew", description: "GameLab Club Member", date: "Mar–Jun 2025", status: "completed", detail: "You joined the GameLab community and explored creativity beyond the classroom.", x: 75, y: 50 },
+      { id: "hof", title: "A little world tour", short: "Hof University, Germany", description: "International Academic Mobility", date: "2025–2026", status: "completed", detail: "An international academic mobility experience at Hof University, Germany.", x: 68, y: 29 },
+      { id: "next", title: "The next chapter", short: "More dreams loading…", description: "Your story is still being written", date: "2026–2027", status: "current", detail: "Keep collecting experiences, ideas and people. Your next milestone is waiting.", x: 87, y: 56 },
+    ],
   },
-  {
-    id: "student-002", name: "Daniel Kim", initials: "DK", program: "Software Engineering",
-    faculty: "Engineering & Informatics", semester: 3, gpa: 3.18, progress: 42, credits: 54,
-    badges: ["First Steps", "Team Player"],
-    milestones: journey(["completed", "completed", "current", "locked", "locked"]),
-  },
-  {
-    id: "student-003", name: "Meerim Asanova", initials: "MA", program: "Information Systems",
-    faculty: "Engineering & Informatics", semester: 1, gpa: 3.91, progress: 16, credits: 18,
-    badges: ["Welcome to AIU"],
-    milestones: journey(["completed", "current", "locked", "locked", "locked"]),
-  },
+];
+
+export const memories = [
+  { date: "Apr 2025", title: "AIU Open Day", note: "A campus day worth remembering.", sticker: "🌸" },
+  { date: "Mar–Jun 2025", title: "GameLab Club", note: "Creative ideas, teamwork and new friends.", sticker: "🎮" },
+  { date: "2025–2026", title: "Hof University, Germany", note: "A new place, a new perspective.", sticker: "✈️" },
+];
+
+export const campusPlaces = [
+  { id: "main", name: "Ala-Too International University · Main Block", x: 50, y: 49, emoji: "🏛️", note: "The central landmark and the beginning of your university chapter.", story: "Your AIU journey began with registration on 21 July 2023. This central campus landmark anchors the story. The map is a stylized game layout, not a surveyed architectural plan." },
+  { id: "faculty", name: "Academic Blocks · Engineering & Informatics", x: 88, y: 20, emoji: "💻", note: "Academic buildings, computer labs and creative problem-solving.", story: "AIU's academic infrastructure includes teaching blocks, classrooms and computer laboratories. Your academic home is the Faculty of Engineering and Informatics, where creativity meets technology." },
+  { id: "library", name: "University Library", x: 12, y: 20, emoji: "📚", note: "Reading rooms, research and a quiet place to focus.", story: "AIU materials describe a library with reading rooms and a large collection of printed and electronic resources. This chapter is for research, quiet study and connecting ideas." },
+  { id: "gamelab", name: "GameLab & Computer Labs", x: 50, y: 20, emoji: "🎮", note: "Make something playful: design, code, prototype and test.", story: "In 2025, you were a GameLab Club member. This chapter celebrates game design, coding, prototyping and playtesting." },
+  { id: "student", name: "Student Community Hub", x: 69, y: 49, emoji: "🧋", note: "Meet friends, find clubs and recharge between classes.", story: "AIU describes academic, cultural and sports clubs. This room celebrates meeting people, joining activities and finding your community." },
+  { id: "garden", name: "Campus Garden", x: 69, y: 78, emoji: "🌷", note: "Green space and a tiny break between classes.", story: "A pause between chapters. Rest is part of a sustainable student life, not a bug in the schedule." },
+  { id: "international", name: "International Office", x: 88, y: 49, emoji: "🌍", note: "Your window to international opportunities.", story: "One of your milestones is International Academic Mobility at Hof University in Germany during 2025–2026." },
+  { id: "cafeteria", name: "Main Dining Hall", x: 50, y: 78, emoji: "🍜", note: "The main dining hall: lunch, warm tea and a break with friends.", story: "AIU campus information describes a main dining hall serving students at lunchtime. This illustrated interior is a game interpretation, not a live menu or exact floor plan." },
+  { id: "canteen-winter", name: "Winter Canteen", x: 12, y: 78, emoji: "🥟", note: "One of the campus canteens described in university materials.", story: "AIU campus descriptions mention two canteens serving students in different seasons. This is an illustrative winter canteen location; its exact position has not been verified." },
+  { id: "canteen-summer", name: "Summer Canteen", x: 88, y: 78, emoji: "🧋", note: "A casual snack stop for a sunny campus break.", story: "AIU campus descriptions mention two canteens. This is an illustrative summer canteen location; its exact position has not been verified." },
+  { id: "arts", name: "Arts & Design Studio", x: 31, y: 20, emoji: "🎨", note: "Sketches, prototypes and creative experiments.", story: "A creative studio for sketching and prototyping. This is a story-world learning space, not a claim about a specific official room." },
+  { id: "auditorium", name: "Conference & Event Hall", x: 69, y: 20, emoji: "🎭", note: "Talks, showcases, presentations and campus events.", story: "AIU campus materials describe conference and event facilities. This chapter is for presentations and sharing work with an audience." },
+  { id: "student-services", name: "Student Services", x: 12, y: 49, emoji: "🏢", note: "A help desk for the practical side of student life.", story: "Student services represent the people and processes that help university life run smoothly. This is a demo location, not a live AIU service portal." },
+  { id: "sports", name: "Sports Complex & Courts", x: 31, y: 78, emoji: "🏀", note: "Indoor sports hall and outdoor courts for games and movement.", story: "AIU materials describe indoor sports facilities and outdoor football, basketball, volleyball and tennis courts." },
+  { id: "residence", name: "Student Residence · Story Area", x: 31, y: 49, emoji: "🏘️", note: "A story-world home base for campus life.", story: "A student residence is included as a fictional story location, not a verified representation of official AIU housing." },
 ];
