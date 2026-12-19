@@ -221,7 +221,8 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   });
 
   const move = useCallback((dx: number, dy: number) => {
-    const next = { x: clamp(position.x + dx * 2.35, 5, 95), y: clamp(position.y + dy * 2.35, 18, 93) };
+    const current = positionRef.current;
+    const next = { x: clamp(current.x + dx * 1.2, 4, 96), y: clamp(current.y + dy * 1.2, 15, 95) };
     if (isBlocked(next)) {
       setToast("There's a building here. Follow the campus paths ♡");
       return;
@@ -293,7 +294,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   function walkToPlace(place: Place) {
     const destination = { x: clamp(place.x, 7, 93), y: clamp(place.y + 10, 13, 90) };
     const route = Array.from({ length: 28 }, (_, index) => {
-      const t = (index + 1) / 9;
+      const t = (index + 1) / 28;
       return { x: position.x + (destination.x - position.x) * t, y: position.y + (destination.y - position.y) * t };
     });
     if (arrivalTimer.current) window.clearTimeout(arrivalTimer.current);
