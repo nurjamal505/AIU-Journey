@@ -44,17 +44,17 @@ function Win({ x, y, dark }: { x: number; y: number; dark?: boolean }) {
 }
 
 function Roof({ t, c }: { t: Spec["type"]; c: string }) {
-  // AIU reference buildings are predominantly rectilinear academic blocks,
-  // not fantasy cottages. Keep a flat parapet silhouette and vary the facade.
+  // A clean flat parapet, matching the rectilinear academic-block references.
+  // Keep the roof cap above the window rows so it never masks the facade.
   return <g>
-    <rect x="8" y="39" width="144" height="25" fill={c}/>
-    <rect x="8" y="38" width="144" height="5" fill="#fffaf2" stroke="#c9b49b" strokeWidth="1"/>
-    <rect x="12" y="43" width="136" height="4" fill="#b95749" opacity=".92"/>
-    <path d="M12 49H148" stroke="#fff" strokeWidth="1.5" opacity=".75"/>
-    <path d="M12 59H148" stroke="#6f4d42" strokeWidth="1" opacity=".2"/>
-    <rect x="8" y="63" width="144" height="6" fill="#fff8eb" stroke="#c8b29b" strokeWidth="1"/>
-    <rect x="13" y="34" width="134" height="4" rx="1" fill="#e7ddd0"/>
-    <g fill="#fff" opacity=".9"><rect x="18" y="31" width="16" height="3"/><rect x="126" y="31" width="16" height="3"/></g>
+    <path d="M8 42L14 34H146L152 42V53H8Z" fill={c} stroke="#8e6656" strokeWidth="1.2" strokeLinejoin="round"/>
+    <path d="M8 42H152V47H8Z" fill="#fffaf2" stroke="#c9b49b" strokeWidth="1"/>
+    <path d="M12 48H148" stroke="#b95749" strokeWidth="3" opacity=".95"/>
+    <path d="M12 53H148" stroke="#fff" strokeWidth="1.4" opacity=".75"/>
+    <path d="M17 35H143" stroke="#fff" strokeWidth="2" opacity=".9"/>
+    <path d="M20 31H140L145 35H15Z" fill="#e7ddd0" stroke="#c9b49b" strokeWidth=".8"/>
+    <g fill="#fff" opacity=".95"><rect x="22" y="27" width="13" height="4"/><rect x="125" y="27" width="13" height="4"/></g>
+    <path d="M18 54H142" stroke="#76584b" strokeWidth="1" opacity=".2"/>
   </g>;
 }
 
