@@ -32,6 +32,13 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
       <path d="M51 105L60 119L69 105" fill="#fffaf3" stroke={INK} strokeWidth="1.3" strokeLinejoin="round"/>
       {girl ? <path d="M31 141Q60 146 89 141L96 162Q60 171 24 162Z" fill={L.bottom} stroke={INK} strokeWidth="1.8"/> : <path d="M31 143H89L86 159H34Z" fill={L.bottom} stroke={INK} strokeWidth="1.8"/>}
       <path d="M60 120V145" stroke="#fff" strokeWidth="1.6" opacity=".55"/>
+      <g className="cb-kyrgyz-trim" fill="none" stroke="#d8b15e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M43 119L49 124L55 119L60 124L65 119L71 124L77 119"/>
+        <path d="M46 128L51 133L56 128M64 128L69 133L74 128"/>
+        <path d="M31 124L36 128L41 124M79 124L84 128L89 124"/>
+        <path d="M43 151L48 155L53 151M67 151L72 155L77 151"/>
+      </g>
+
       <g className="cb-armL" style={{transformOrigin:"39px 112px"}}>
         <path d="M39 112Q28 123 30 139" fill="none" stroke={L.top} strokeWidth="13" strokeLinecap="round"/>
         <path d="M30 137Q24 141 27 147Q30 151 35 147L37 142Z" fill={L.skin} stroke={INK} strokeWidth="1.3"/>
