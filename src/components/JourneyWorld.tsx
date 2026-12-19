@@ -269,6 +269,8 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       event.preventDefault(); heldKeys.current.add(key);
       if (frameRef.current !== null) return;
       let previous = 0;
+      let lastUiPaint = 0;
+      setWalking(true);
       const tick = (time: number) => {
         const dt = previous ? Math.min((time - previous) / 16.67, 2) : 1; previous = time;
         const keys = heldKeys.current;
@@ -279,10 +281,14 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
           const current = positionRef.current;
           const step = 0.78 * dt;
           const next = { x: clamp(current.x + dx * step,4,96), y: clamp(current.y + dy * step,15,95) };
-          if (!isBlocked(next)) { positionRef.current = next; setPosition(next); setWalking(true); }
+          if (!isBlocked(next)) {
+            positionRef.current = next;
+            // Keep simulation frame-accurate but cap React paints to ~30 FPS.
+            if (time - lastUiPaint >= 33) { setPosition(next); lastUiPaint = time; }
+          }
         }
         if (keys.size) frameRef.current = requestAnimationFrame(tick);
-        else { frameRef.current = null; setWalking(false); }
+        else { frameRef.current = null; setWalking(false); setPosition(positionRef.current); }
       };
       frameRef.current = requestAnimationFrame(tick);
     };
