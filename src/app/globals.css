@@ -539,8 +539,8 @@
 /* ===== Unified campus layout and avatar finishing pass ===== */
 .world-scene{background:#b8d9b0}
 .world-camera .anime-campus-backdrop{background:linear-gradient(180deg,#c8e8f3 0 18%,#dcebd2 18% 100%)!important}
-.world-camera .anime-campus-backdrop:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 44%,#f5f1dc 0 32%,transparent 32.5%),linear-gradient(90deg,#a9d09b22,#fff0 18% 82%,#a9d09b22);pointer-events:none}
-.world-camera .anime-campus-title{top:2.5%;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:8px 20px;border:1px solid #fff;border-radius:18px;background:#fffaf0ed;box-shadow:0 5px 18px #5a705533;color:#465c70;letter-spacing:1.2px}
+.world-camera .anime-campus-backdrop:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#a9d09b18 0%,transparent 18% 82%,#a9d09b18 100%);pointer-events:none}
+.world-camera .anime-campus-title{display:none!important}
 .world-camera .campus-roads{opacity:1;z-index:1}
 .world-camera .campus-plaza{left:50%;top:49%;width:23%;z-index:3}
 .world-camera .campus-building{width:clamp(76px,8.2cqw,126px);z-index:7}
@@ -722,3 +722,10 @@
 @media(prefers-reduced-motion:reduce){
  .world-camera .world-player .player-sprite,.world-camera .world-cat-friend .ky-cat-svg,.world-camera .world-cat-friend .cat-tail,.world-camera .world-floating,.room-theme-props{animation:none!important}
 }
+
+
+/* Commission-ready map cleanup: remove central wash and duplicate backdrop heading. */
+.world-camera .anime-campus-backdrop:before{background:linear-gradient(90deg,#a9d09b12 0%,transparent 18% 82%,#a9d09b12 100%)}
+.world-camera .anime-campus-title{display:none!important}
+.world-camera .world-player,.world-camera .world-player .player-sprite,.world-camera .world-player .cb-wrap{opacity:1!important;visibility:visible}
+.world-camera .world-player{z-index:40}
