@@ -81,25 +81,42 @@ function Extras({ k }: { k: string }) {
 }
 
 export function Building({ kind }: { kind: string }) {
-  if (kind === "main") return <svg viewBox="0 0 280 190" className="bld-svg bld-main" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="mainCream" x2="0" y2="1"><stop stopColor="#fff8e9"/><stop offset="1" stopColor="#e9d8c3"/></linearGradient><linearGradient id="mainBrick" x2="0" y2="1"><stop stopColor="#c76e5c"/><stop offset="1" stopColor="#91483f"/></linearGradient></defs>
-    <ellipse cx="140" cy="177" rx="128" ry="9" fill="#35475b" opacity=".22"/>
-    <path d="M10 72L34 48H246L270 72V160H10Z" fill="url(#mainCream)" stroke="#947a68" strokeWidth="2"/>
-    <rect x="10" y="125" width="260" height="35" fill="url(#mainBrick)"/>
-    {Array.from({length:26},(_,i)=><path key={i} d={`M${14+i*10} 128v29`} stroke="#e9a28e" strokeWidth="1" opacity=".45"/>)}
-    <path d="M20 69H260M20 78H260" stroke="#b65b4d" strokeWidth="5"/>
-    <path d="M26 48V32H254V48" fill="#f6ead8" stroke="#b45c4e" strokeWidth="2"/>
-    <rect x="34" y="85" width="212" height="34" fill="#ead8c3" opacity=".55"/>
-    {[30,58,86,114,166,194,222,250].map(x=><g key={x}><rect x={x-8} y="87" width="16" height="30" rx="2" fill="#5c8da8" stroke="#fff7e9" strokeWidth="2.5"/><path d={`M${x} 88v28M${x-7} 101h14`} stroke="#d9edf0" strokeWidth="1.2"/><path d={`M${x-8} 120h16`} stroke="#b18c71" strokeWidth="2"/></g>)}
-    <path d="M111 160V103Q111 91 123 91H157Q169 91 169 103V160Z" fill="#914b40" stroke="#f6e8d5" strokeWidth="3"/>
-    <path d="M106 94H174L140 61Z" fill="#b85c4f" stroke="#8d443d" strokeWidth="2"/>
-    <rect x="112" y="44" width="56" height="22" rx="3" fill="#fff6e6" stroke="#a95147" strokeWidth="2"/>
-    <text x="140" y="58" textAnchor="middle" fontSize="10" fontWeight="900" letterSpacing="1" fill="#315b78">ALA-TOO</text>
-    <path d="M18 70V27H28V70M252 70V27H262V70" fill="#a94f43" stroke="#873f39" strokeWidth="1.5"/>
-    <path d="M17 26H29M251 26H263" stroke="#f4d6c1" strokeWidth="4" strokeLinecap="round"/>
-    <rect x="8" y="160" width="264" height="5" fill="#f0dfc9"/><path d="M85 165H195L207 176H73Z" fill="#d9c4a9"/>
-    <path d="M18 80V119M262 80V119" stroke="#a95147" strokeWidth="3" opacity=".7"/>
-    <g fill="#8eae78"><circle cx="20" cy="156" r="6"/><circle cx="32" cy="155" r="5"/><circle cx="248" cy="155" r="6"/><circle cx="260" cy="156" r="5"/></g>
+  if (kind === "main") return <svg viewBox="0 0 300 190" className="bld-svg bld-main" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mainCream" x2="0" y2="1"><stop stopColor="#fffaf0"/><stop offset=".58" stopColor="#f2e4d0"/><stop offset="1" stopColor="#ddc5a9"/></linearGradient>
+      <linearGradient id="mainBrick" x2="0" y2="1"><stop stopColor="#c87561"/><stop offset="1" stopColor="#91483f"/></linearGradient>
+      <linearGradient id="mainRoof" x2="0" y2="1"><stop stopColor="#d98770"/><stop offset="1" stopColor="#984b43"/></linearGradient>
+      <linearGradient id="mainGlass" x2="1" y2="1"><stop stopColor="#dff8ff"/><stop offset=".6" stopColor="#83bad3"/><stop offset="1" stopColor="#527f9d"/></linearGradient>
+    </defs>
+    <ellipse cx="150" cy="179" rx="137" ry="8" fill="#39475b" opacity=".17"/>
+    <path d="M13 74L28 57H272L287 74V160H13Z" fill="url(#mainCream)" stroke="#9a7864" strokeWidth="2"/>
+    <path d="M17 73H283V83H17Z" fill="url(#mainRoof)" stroke="#8e4b42" strokeWidth="1.5"/>
+    <path d="M27 57V42H273V57" fill="#f7ead7" stroke="#a95a4e" strokeWidth="2"/>
+    <path d="M22 42H278L265 33H35Z" fill="#b85f52" stroke="#8e4b42" strokeWidth="2"/>
+    <path d="M113 42L150 13L187 42Z" fill="url(#mainRoof)" stroke="#8e4b42" strokeWidth="2"/>
+    <path d="M123 39L150 20L177 39Z" fill="#f8e9d7" stroke="#fff8ed" strokeWidth="2"/>
+    <circle cx="150" cy="34" r="7" fill="#83b9ce" stroke="#fff" strokeWidth="2"/>
+    <rect x="117" y="45" width="66" height="20" rx="4" fill="#fff9ed" stroke="#a85b4f" strokeWidth="2"/>
+    <text x="150" y="58" textAnchor="middle" fontSize="10" fontWeight="900" letterSpacing="1.2" fill="#315b78">ALA-TOO</text>
+    <rect x="18" y="83" width="264" height="44" fill="#ead7bf" opacity=".5"/>
+    {[34,61,88,115,185,212,239,266].map(x=><g key={x}>
+      <rect x={x-8} y="88" width="16" height="28" rx="3" fill="url(#mainGlass)" stroke="#fffaf0" strokeWidth="2.4"/>
+      <path d={`M${x} 89V115M${x-7} 102H${x+7}`} stroke="#e9f8f8" strokeWidth="1.3"/>
+      <path d={`M${x-10} 118H${x+10}`} stroke="#b18b70" strokeWidth="2.5"/>
+    </g>)}
+    {[48,102,198,252].map(x=><g key={x}><rect x={x-4} y="130" width="8" height="28" rx="2" fill="#fff1dc" stroke="#b68e70" strokeWidth="1.2"/><path d={`M${x} 132V156`} stroke="#c4a080" strokeWidth="1"/></g>)}
+    <rect x="18" y="127" width="264" height="32" fill="url(#mainBrick)"/>
+    <path d="M18 127H282" stroke="#f6d9c3" strokeWidth="3"/>
+    {Array.from({length:22},(_,i)=><path key={i} d={`M${24+i*12} 132V156`} stroke="#e7a18b" strokeWidth="1" opacity=".4"/>)}
+    <path d="M126 159V100Q126 88 138 88H162Q174 88 174 100V159Z" fill="#8d493f" stroke="#f7e7d3" strokeWidth="3"/>
+    <path d="M119 97L150 66L181 97Z" fill="url(#mainRoof)" stroke="#8e443d" strokeWidth="2"/>
+    <path d="M132 110H168M132 116H168" stroke="#d7a07f" strokeWidth="1.5" opacity=".7"/>
+    <circle cx="165" cy="132" r="2" fill="#f4d28d"/>
+    <path d="M12 160H288L278 167H22Z" fill="#e5d0b7" stroke="#b99a7e" strokeWidth="1.5"/>
+    <path d="M89 167H211L223 178H77Z" fill="#d4b99a" stroke="#b99a7e" strokeWidth="1.2"/>
+    <path d="M103 171H197M97 175H203" stroke="#f8ead7" strokeWidth="2"/>
+    <g fill="#7fa477"><circle cx="22" cy="154" r="7"/><circle cx="34" cy="155" r="6"/><circle cx="266" cy="155" r="7"/><circle cx="278" cy="154" r="6"/></g>
+    <g fill="#f3b5ad"><circle cx="22" cy="150" r="2"/><circle cx="278" cy="150" r="2"/></g>
   </svg>;
   const s = SPEC[kind] ?? SPEC.library, glass = s.type === "glass", dark = kind === "gamelab";
   return <svg viewBox="0 0 160 140" className="bld-svg" aria-hidden="true" focusable="false">
