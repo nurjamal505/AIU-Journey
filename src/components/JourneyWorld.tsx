@@ -194,16 +194,15 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         meow.start(now); overtone.start(now); meow.stop(now + 0.42); overtone.stop(now + 0.34);
         return;
       }
-      const patterns: Record<typeof kind, number[]> = {
-        step: [392], discover: [659.25, 783.99, 987.77, 1174.66], cat: [], place: [523.25, 659.25, 783.99],
+      const patterns: Record<"step" | "discover" | "place", number[]> = {
+        step: [392], discover: [659.25, 783.99, 987.77, 1174.66], place: [523.25, 659.25, 783.99],
       };
       patterns[kind].forEach((frequency, index) => {
         const oscillator = ctx.createOscillator();
         const gain = ctx.createGain();
         const duration = kind === "step" ? 0.09 : 0.28;
-        oscillator.type = kind === "cat" ? "triangle" : "sine";
+        oscillator.type = "sine";
         oscillator.frequency.setValueAtTime(frequency, now + index * (kind === "step" ? 0 : 0.075));
-        if (kind === "cat") oscillator.frequency.exponentialRampToValueAtTime(frequency * 0.72, now + index * 0.075 + 0.16);
         gain.gain.setValueAtTime(0.0001, now + index * 0.075);
         gain.gain.exponentialRampToValueAtTime(kind === "step" ? 0.012 : 0.045, now + index * 0.075 + 0.025);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.075 + duration);
