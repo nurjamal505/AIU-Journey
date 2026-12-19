@@ -1424,3 +1424,38 @@
 .room-club-culture .room-poster,.room-media-club .room-poster{background:linear-gradient(145deg,#fff0f4,#f1dce8)!important}
 .room-club-sports .room-poster,.room-volunteer-club .room-poster{background:linear-gradient(145deg,#f3f8e9,#dcebd8)!important}
 .room-student-council .room-poster,.room-extracurricular .room-poster{background:linear-gradient(145deg,#fff5e9,#eadcf0)!important}
+
+
+/* Three polished in-game color grades, switchable from the HUD. */
+.world-camera{transition:filter .45s ease}
+.world-camera.visual-filter-soft{filter:saturate(1.13) contrast(1.025) brightness(1.035)}
+.world-camera.visual-filter-sakura{filter:saturate(1.2) sepia(.075) hue-rotate(-7deg) brightness(1.025)}
+.world-camera.visual-filter-golden{filter:saturate(1.12) sepia(.17) contrast(1.035) brightness(1.045)}
+.world-filter-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:34px;padding:0 11px;border:1px solid #ead7bd;border-radius:999px;
+ color:#76566b;background:linear-gradient(135deg,#fffdf8,#f7e8ec);
+ box-shadow:0 3px 10px #59415a18,inset 0 1px #fff;
+ font-size:9px;font-weight:900;letter-spacing:.09em;cursor:pointer;
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+}
+.world-filter-toggle:hover{transform:translateY(-1px);box-shadow:0 6px 14px #59415a22}
+.world-filter-toggle.filter-sakura{color:#a65379;background:linear-gradient(135deg,#fff8fb,#f4dce8);border-color:#e9bfd2}
+.world-filter-toggle.filter-golden{color:#986b32;background:linear-gradient(135deg,#fffaf0,#f5e3bc);border-color:#e5c994}
+.world-filter-toggle svg{width:14px;height:14px}
+@media(max-width:700px){
+ .world-filter-toggle{min-height:30px;padding:0 8px;font-size:8px;gap:4px}
+ .world-filter-toggle svg{width:12px;height:12px}
+}
+
+/* Extra depth and material definition for the smaller campus buildings. */
+.campus-building:not(.campus-main-building) .bld-svg{
+ filter:drop-shadow(0 4px 2px #31435422) drop-shadow(0 11px 9px #3143541c);
+}
+.campus-building:not(.campus-main-building) .bld-svg rect[fill="url(#aiuGlass)"]{
+ stroke:#fffdf7;stroke-width:2;
+}
+.campus-building:not(.campus-main-building):hover .bld-svg{
+ filter:drop-shadow(0 7px 4px #31435430) drop-shadow(0 15px 12px #31435424);
+}
+.campus-building .bld-label{backdrop-filter:blur(8px)}
