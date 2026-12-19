@@ -126,6 +126,21 @@ export function Building({ kind }: { kind: string }) {
     <path d="M69 128V108Q69 96 80 96Q91 96 91 108V128Z" fill="#7a4e3a" stroke="#5a3a28" strokeWidth="1.500"/><path d="M80 98V128" stroke="#5a3a28"/><circle cx="85" cy="114" r="1.700" fill="#ffd35e"/>
     <rect x="62" y="127" width="36" height="4" rx="2" fill="#e1d4bf"/><rect x="58" y="130" width="44" height="3" rx="1.500" fill="#d3c4ab"/>
     <Roof t={s.type} c={s.roof}/><Extras k={kind}/>
+    <g fill="none" stroke="#fffaf0" strokeWidth="1.5" opacity=".9">
+      <path d="M22 72H138M22 104H138" opacity=".48"/>
+      <path d="M24 58V126M136 58V126" stroke="#fff" strokeWidth="2" opacity=".5"/>
+      <path d="M18 130H142" stroke="#b78e72" strokeWidth="2"/>
+    </g>
+    <g fill="#fff7e9" stroke="#c9a98b" strokeWidth="1">
+      <path d="M25 87H46L44 91H27Z"/><path d="M114 87H135L133 91H116Z"/>
+      <path d="M25 116H46L44 120H27Z"/><path d="M114 116H135L133 120H116Z"/>
+    </g>
+    <g fill="#85ad82">
+      <circle cx="31" cy="84" r="2"/><circle cx="38" cy="83" r="2.2"/><circle cx="123" cy="84" r="2"/><circle cx="130" cy="83" r="2.2"/>
+      <circle cx="31" cy="113" r="2"/><circle cx="38" cy="112" r="2.2"/><circle cx="123" cy="113" r="2"/><circle cx="130" cy="112" r="2.2"/>
+    </g>
+    <g fill="#e6a6ad"><circle cx="34" cy="82" r="1.2"/><circle cx="127" cy="82" r="1.2"/><circle cx="34" cy="111" r="1.2"/><circle cx="127" cy="111" r="1.2"/></g>
+    <path d="M67 57H93" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".7"/>
   </svg>;
 }
 
