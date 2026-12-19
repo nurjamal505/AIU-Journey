@@ -24,6 +24,14 @@ const SPEC: Record<string, Spec> = {
   garden: { wall: "#e9f1e9", roof: "#739b83", type: "glass" },
   cafeteria: { wall: "#f7efe2", roof: "#bd765c", type: "gable", two: true },
   sports: { wall: "#f0efe5", roof: "#6e9478", type: "arch", two: true },
+  "club-academic": { wall: "#eaf1ed", roof: "#668b91", type: "flat", two: true },
+  "club-culture": { wall: "#f6e9ed", roof: "#b66e8c", type: "saw", two: true },
+  "club-sports": { wall: "#e9f0e5", roof: "#628c70", type: "flat", two: true },
+  "student-council": { wall: "#edf0f6", roof: "#697fa7", type: "flat", two: true },
+  extracurricular: { wall: "#f5ecdf", roof: "#bd8a62", type: "gable", two: true },
+  "media-club": { wall: "#eeeaf5", roof: "#8975a7", type: "glass", two: true },
+  "robotics-lab": { wall: "#e5eff2", roof: "#5e8798", type: "saw", two: true },
+  "volunteer-club": { wall: "#eaf1e4", roof: "#78966d", type: "flat", two: true },
 };
 
 function Win({ x, y, dark }: { x: number; y: number; dark?: boolean }) {
@@ -63,6 +71,14 @@ function Extras({ k }: { k: string }) {
     case "gamelab": return <g><rect x="46" y="72" width="68" height="14" rx="5" fill="#1d1a38" stroke="#7ff0ff" strokeWidth="1.500"/><text x="80" y="82.500" fontSize="9" fontWeight="900" textAnchor="middle" fill="#7ff0ff">GAMELAB</text><path d="M120 110h14a4 4 0 0 1 4 4v3a3 3 0 0 1-6 0h-10a3 3 0 0 1-6 0v-3a4 4 0 0 1 4-4Z" fill="#ff7fb0"/></g>;
     case "cafeteria": return <g>{Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${34 + i * 15} 92H${49 + i * 15}L${51 + i * 15} 104H${32 + i * 15}Z`} fill={i % 2 ? "#fff" : "#ee7a7a"}/>)}<circle cx="80" cy="78" r="8" fill="#fff" stroke="#ee7a7a" strokeWidth="2"/><path d="M76 75h8l-1 7h-6Z" fill="#c98f7a"/><circle cx="26" cy="124" r="5" fill="#fff" stroke="#c98f7a"/><circle cx="134" cy="124" r="5" fill="#fff" stroke="#c98f7a"/></g>;
     case "garden": return <g>{[34, 58, 102, 126].map((x, i) => <g key={x}><circle cx={x} cy="96" r="9" fill="url(#aiuLeaf)"/><circle cx={x - 3} cy="90" r="2.500" fill={["#ff9ec1", "#ffd35e", "#fff", "#c9a6f7"][i]}/></g>)}</g>;
+    case "club-academic": return <g><rect x="42" y="72" width="76" height="13" rx="3" fill="#fff" stroke="#668b91"/><text x="80" y="81" fontSize="7" fontWeight="900" textAnchor="middle" fill="#426e78">ACADEMIC HUB</text><path d="M50 104L62 91L74 104M86 104L98 91L110 104" stroke="#668b91" strokeWidth="2" fill="none"/><circle cx="62" cy="91" r="3" fill="#e3b75e"/><circle cx="98" cy="91" r="3" fill="#e3b75e"/></g>;
+    case "club-culture": return <g><rect x="35" y="72" width="90" height="13" rx="3" fill="#fff" stroke="#b66e8c"/><text x="80" y="81" fontSize="7" fontWeight="900" textAnchor="middle" fill="#9a5273">CULTURE CLUB</text><path d="M56 96Q80 82 104 96V112H56Z" fill="#d98eaa" stroke="#9a5273"/><path d="M66 96V111M80 92V111M94 96V111" stroke="#fff" strokeWidth="2"/></g>;
+    case "club-sports": return <g><rect x="37" y="72" width="86" height="13" rx="3" fill="#fff" stroke="#628c70"/><text x="80" y="81" fontSize="7" fontWeight="900" textAnchor="middle" fill="#477052">SPORTS CLUB</text><circle cx="80" cy="103" r="11" fill="#f4a64e" stroke="#fff" strokeWidth="2"/><path d="M80 92V114M69 103H91M72 95L88 111M88 95L72 111" stroke="#fff" strokeWidth="1.5"/></g>;
+    case "student-council": return <g><rect x="34" y="72" width="92" height="13" rx="3" fill="#fff" stroke="#697fa7"/><text x="80" y="81" fontSize="7" fontWeight="900" textAnchor="middle" fill="#536b91">STUDENT COUNCIL</text><path d="M55 104Q80 87 105 104" stroke="#697fa7" strokeWidth="3" fill="none"/><circle cx="55" cy="101" r="5" fill="#e6ad70"/><circle cx="80" cy="94" r="5" fill="#d98eaa"/><circle cx="105" cy="101" r="5" fill="#7bb5c5"/></g>;
+    case "extracurricular": return <g><rect x="31" y="72" width="98" height="13" rx="3" fill="#fff" stroke="#bd8a62"/><text x="80" y="81" fontSize="6.5" fontWeight="900" textAnchor="middle" fill="#95633f">ACTIVITY CENTER</text><path d="M80 91L84 100L94 101L86 108L88 117L80 112L72 117L74 108L66 101L76 100Z" fill="#e8b95f" stroke="#bd8a62"/></g>;
+    case "media-club": return <g><rect x="35" y="72" width="90" height="13" rx="3" fill="#fff" stroke="#8975a7"/><text x="80" y="81" fontSize="7" fontWeight="900" textAnchor="middle" fill="#6f5b91">MEDIA STUDIO</text><rect x="65" y="92" width="30" height="21" rx="4" fill="#34465d" stroke="#fff" strokeWidth="2"/><circle cx="80" cy="102.5" r="6" fill="#91c7d5" stroke="#fff" strokeWidth="2"/><path d="M72 91L76 87H86L90 91" stroke="#8975a7" strokeWidth="2" fill="none"/></g>;
+    case "robotics-lab": return <g><rect x="34" y="72" width="92" height="13" rx="3" fill="#fff" stroke="#5e8798"/><text x="80" y="81" fontSize="7" fontWeight="900" textAnchor="middle" fill="#416f82">ROBOTICS LAB</text><rect x="67" y="93" width="26" height="21" rx="5" fill="#d7e9ee" stroke="#5e8798" strokeWidth="2"/><circle cx="74" cy="101" r="2.5" fill="#5e8798"/><circle cx="86" cy="101" r="2.5" fill="#5e8798"/><path d="M75 108H85M80 88V93M73 114L69 120M87 114L91 120" stroke="#5e8798" strokeWidth="2" strokeLinecap="round"/></g>;
+    case "volunteer-club": return <g><rect x="31" y="72" width="98" height="13" rx="3" fill="#fff" stroke="#78966d"/><text x="80" y="81" fontSize="6.5" fontWeight="900" textAnchor="middle" fill="#58774e">VOLUNTEER HUB</text><path d="M80 115Q52 99 67 91Q77 86 80 98Q84 86 94 91Q108 99 80 115Z" fill="#e68d9b" stroke="#78966d" strokeWidth="1.5"/><path d="M80 113V121" stroke="#78966d" strokeWidth="2"/></g>;
     default: return null;
   }
 }
