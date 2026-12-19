@@ -223,25 +223,30 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
 
   const move = useCallback((dx: number, dy: number) => {
     const current = positionRef.current;
-    const next = { x: clamp(current.x + dx * 1.2, 4, 96), y: clamp(current.y + dy * 1.2, 15, 95) };
-    if (isBlocked(next)) {
-      setToast("There's a building here. Follow the campus paths ♡");
-      return;
-    }
+    const next = { ...current };
+    const xCandidate = { x: clamp(current.x + dx * 1.2, 4, 96), y: current.y };
+    if (!isBlocked(xCandidate)) next.x = xCandidate.x;
+    const yCandidate = { x: next.x, y: clamp(current.y + dy * 1.2, 15, 95) };
+    if (!isBlocked(yCandidate)) next.y = yCandidate.y;
+    if (next.x === current.x && next.y === current.y) return;
+
     positionRef.current = next;
     setPosition(next);
     setWalking(true);
     playSound("step");
     if (moveTimer.current) window.clearTimeout(moveTimer.current);
     moveTimer.current = window.setTimeout(() => setWalking(false), 220);
-    const place = campusPlaces.find((item) => Math.hypot(item.x - next.x, item.y - next.y) < 8);
+
+    const place = campusPlaces.find((item) => Math.hypot((item.x - next.x) * 1.08, (item.y - next.y) * 0.82) < 8);
     if (place && activePlace?.id !== place.id) {
-      setActivePlace(place); setToast("You discovered " + place.name + "! " + place.note);
-      setSparkle(value => value + 1); playSound("discover");
+      setActivePlace(place);
+      setToast("You discovered " + place.name + "! " + place.note);
+      setSparkle(value => value + 1);
+      playSound("discover");
     }
-    const cat = friends.find((item) => Math.hypot(item.x - next.x, item.y - next.y) < 8);
+    const cat = friends.find((item) => Math.hypot((item.x - next.x) * 1.08, (item.y - next.y) * 0.82) < 8);
     if (cat && activeCat?.id !== cat.id) meetCat(cat);
-  }, [position, activePlace, activeCat, playSound]);
+  }, [activePlace, activeCat, playSound]);
 
   const catDialogueIndex = useRef<Record<string, number>>({});
   function meetCat(cat: CatFriend) {
@@ -267,7 +272,9 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     const onKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
       if (!valid.has(key) || storyPlace) return;
-      event.preventDefault(); heldKeys.current.add(key);
+      event.preventDefault();
+      if (arrivalTimer.current) window.clearTimeout(arrivalTimer.current);
+      heldKeys.current.add(key);
       if (frameRef.current !== null) return;
       let previous = 0;
       let lastUiPaint = 0;
@@ -278,14 +285,17 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         let dx = Number(keys.has("d") || keys.has("arrowright")) - Number(keys.has("a") || keys.has("arrowleft"));
         let dy = Number(keys.has("s") || keys.has("arrowdown")) - Number(keys.has("w") || keys.has("arrowup"));
         if (dx || dy) {
-          const length = Math.hypot(dx,dy); dx /= length; dy /= length;
+          const length = Math.hypot(dx, dy); dx /= length; dy /= length;
           const current = positionRef.current;
           const step = 0.78 * dt;
-          const next = { x: clamp(current.x + dx * step,4,96), y: clamp(current.y + dy * step,15,95) };
-          if (!isBlocked(next)) {
+          const next = { ...current };
+          const xCandidate = { x: clamp(current.x + dx * step, 4, 96), y: current.y };
+          if (!isBlocked(xCandidate)) next.x = xCandidate.x;
+          const yCandidate = { x: next.x, y: clamp(current.y + dy * step, 15, 95) };
+          if (!isBlocked(yCandidate)) next.y = yCandidate.y;
+          if (next.x !== current.x || next.y !== current.y) {
             positionRef.current = next;
-            // Keep simulation frame-accurate but cap React paints to ~30 FPS.
-            if (time - lastUiPaint >= 33) { setPosition(next); lastUiPaint = time; }
+            if (time - lastUiPaint >= 24) { setPosition(next); lastUiPaint = time; }
           }
         }
         if (keys.size) frameRef.current = requestAnimationFrame(tick);
@@ -299,31 +309,101 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   }, [storyPlace]);
 
   function walkToPlace(place: Place) {
-    const destination = { x: clamp(place.x, 7, 93), y: clamp(place.y + 10, 13, 90) };
-    const route = Array.from({ length: 28 }, (_, index) => {
-      const t = (index + 1) / 28;
-      return { x: position.x + (destination.x - position.x) * t, y: position.y + (destination.y - position.y) * t };
-    });
+    if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+    frameRef.current = null;
+    heldKeys.current.clear();
     if (arrivalTimer.current) window.clearTimeout(arrivalTimer.current);
-    setStoryPlace(null); setActivePlace(null); setActiveCat(null); setWalking(true);
-    let step = 0;
+
+    const grid = 2;
+    const keyOf = (p: Point) => `${Math.round(p.x / grid)},${Math.round(p.y / grid)}`;
+    const fromKey = (key: string): Point => {
+      const [x, y] = key.split(",").map(Number);
+      return { x: x * grid, y: y * grid };
+    };
+    const start = {
+      x: clamp(Math.round(positionRef.current.x / grid) * grid, 4, 96),
+      y: clamp(Math.round(positionRef.current.y / grid) * grid, 15, 95)
+    };
+    const radius = place.id === "main" ? 16.5 : 9.5;
+    const goals = new Set<string>();
+    for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 8) {
+      const point = {
+        x: clamp(Math.round((place.x + Math.cos(angle) * radius) / grid) * grid, 4, 96),
+        y: clamp(Math.round((place.y + Math.sin(angle) * radius * 0.82) / grid) * grid, 15, 95)
+      };
+      if (!isBlocked(point)) goals.add(keyOf(point));
+    }
+    if (!goals.size) {
+      setToast("This building is crowded. Try another approach ♡");
+      return;
+    }
+
+    const directions: Point[] = [
+      {x:0,y:-grid},{x:0,y:grid},{x:-grid,y:0},{x:grid,y:0},
+      {x:-grid,y:-grid},{x:grid,y:-grid},{x:-grid,y:grid},{x:grid,y:grid}
+    ];
+    const startKey = keyOf(start);
+    const queue: Point[] = [start];
+    const cameFrom = new Map<string, string | null>([[startKey, null]]);
+    let head = 0;
+    let goalKey: string | null = goals.has(startKey) ? startKey : null;
+
+    while (head < queue.length && !goalKey && head < 2600) {
+      const current = queue[head++];
+      const currentKey = keyOf(current);
+      for (const direction of directions) {
+        const next = { x: current.x + direction.x, y: current.y + direction.y };
+        if (next.x < 4 || next.x > 96 || next.y < 15 || next.y > 95 || isBlocked(next)) continue;
+        const diagonal = direction.x !== 0 && direction.y !== 0;
+        if (diagonal &&
+          (isBlocked({x: current.x + direction.x, y: current.y}) ||
+           isBlocked({x: current.x, y: current.y + direction.y}))) continue;
+        const nextKey = keyOf(next);
+        if (cameFrom.has(nextKey)) continue;
+        cameFrom.set(nextKey, currentKey);
+        queue.push(next);
+        if (goals.has(nextKey)) { goalKey = nextKey; break; }
+      }
+    }
+
+    if (!goalKey) {
+      setToast("No clear path found. Move a little closer and try again ♡");
+      return;
+    }
+
+    const route: Point[] = [];
+    let cursor: string | null = goalKey;
+    while (cursor !== null) {
+      route.push(fromKey(cursor));
+      cursor = cameFrom.get(cursor) ?? null;
+    }
+    route.reverse();
+    route.shift();
+
+    setStoryPlace(null);
+    setActivePlace(null);
+    setActiveCat(null);
+    setWalking(true);
+    let index = 0;
     const advance = () => {
-      const point = route[step];
+      const point = route[index];
+      if (!point) {
+        setWalking(false);
+        setActivePlace(place);
+        setStoryPlace(place);
+        setJoy(true);
+        window.setTimeout(() => setJoy(false), 1300);
+        setToast("You arrived at " + place.name + ". Your story is waiting here ✨");
+        setSparkle(value => value + 1);
+        playSound("discover");
+        return;
+      }
       positionRef.current = point;
       setPosition(point);
-      if (step < route.length - 1) {
-        step += 1;
-        arrivalTimer.current = window.setTimeout(advance, 22);
-      } else {
-        arrivalTimer.current = window.setTimeout(() => {
-          setWalking(false); setActivePlace(place); setStoryPlace(place); setJoy(true);
-          window.setTimeout(() => setJoy(false), 1300);
-          setToast("You arrived at " + place.name + ". Your story is waiting here ✨");
-          setSparkle(value => value + 1); playSound("discover");
-        }, 260);
-      }
+      index += 1;
+      arrivalTimer.current = window.setTimeout(advance, 28);
     };
-    arrivalTimer.current = window.setTimeout(advance, 20);
+    advance();
   }
 
   function returnToPath() {
