@@ -1065,3 +1065,144 @@
  .world-camera .world-player .player-sprite .cb{animation:aiu-avatar-float 3.8s ease-in-out infinite}
  @keyframes aiu-avatar-float{0%,100%{translate:0 0}50%{translate:0 -2px}}
 }
+
+
+/* === Jury-ready art pass: architectural trees, richer facades and distinct room atmospheres === */
+.world-camera .campus-building .bld-svg:not(.bld-main){
+  filter:drop-shadow(0 3px 2px #5b4a3c22) drop-shadow(0 10px 9px #39495b24)!important;
+  overflow:visible;
+}
+.world-camera .campus-building:not(.campus-main-building) .bld-label{
+  border-radius:10px 10px 13px 13px!important;
+  padding:6px 9px!important;
+  min-width:76px;
+  box-shadow:0 3px 0 #d8c6b7,0 8px 16px #55483a24!important;
+}
+.world-camera .campus-building.campus-main-building .bld-svg{
+  filter:drop-shadow(0 8px 5px #53443a30) drop-shadow(0 16px 14px #354a5422)!important;
+}
+.world-camera .campus-prop.prop-tree svg{
+  filter:drop-shadow(0 5px 5px #385d4828);
+}
+
+/* Give the shared room stage real architectural depth rather than a flat illustration. */
+.world-story-art.room-scene{
+  background-image:
+    linear-gradient(180deg,#fffaf3 0 10%,transparent 10.5%),
+    linear-gradient(180deg,transparent 0 67%,#9c7157 67.2%,#c99a76 69%,#a9785b 100%)!important;
+  box-shadow:inset 0 0 0 1px #fff,inset 0 -24px 35px #4b332522,0 12px 30px #51423918!important;
+}
+.world-story-art.room-scene:before{
+  background:
+    linear-gradient(90deg,#ffffff18 0 1px,transparent 1px 100%),
+    linear-gradient(180deg,transparent 0 65%,#fff7e8 65.2% 66.5%,transparent 66.7%),
+    repeating-linear-gradient(90deg,transparent 0 12%,#765b4710 12.2% 12.5%);
+  background-size:100% 100%,100% 100%,100% 100%;
+}
+.world-story-art.room-scene .room-ceiling-light{
+  width:126px;height:31px;top:4%;
+  box-shadow:0 4px 0 #e7d7c0,0 12px 28px #f1d79b66!important;
+}
+.world-story-art.room-scene .room-window{
+  border-width:7px!important;
+  box-shadow:0 0 0 2px #d3bda8,0 10px 18px #46596b28,inset 0 0 0 2px #fff!important;
+}
+.world-story-art.room-scene .room-wall-clock{
+  border-width:3px!important;
+  box-shadow:0 3px 0 #e7d8c8,0 7px 14px #58473820!important;
+}
+.world-story-art.room-scene .room-poster{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:8px;text-align:center;line-height:1.35;
+  box-shadow:0 4px 0 #b89c84,0 10px 18px #51423822!important;
+}
+.world-story-art.room-scene .room-bookshelf{
+  border-radius:4px 4px 2px 2px!important;
+  background:linear-gradient(90deg,#86583f,#b7835d 48%,#8c5d43)!important;
+  box-shadow:inset 0 0 0 3px #d4a27b,0 8px 0 #704a38,0 13px 18px #49382d30!important;
+}
+.world-story-art.room-scene .room-desk{
+  border-radius:7px 7px 3px 3px!important;
+  box-shadow:0 7px 0 #754c38,0 14px 20px #49382d30!important;
+}
+.world-story-art.room-scene .room-monitor{
+  box-shadow:0 5px 0 #3c4658,0 10px 18px #30394b44!important;
+}
+.world-story-art.room-scene .room-rug{
+  box-shadow:0 5px 15px #6a4e4b22;
+}
+.world-story-art.room-scene .room-door{
+  box-shadow:inset 8px 0 #ffffff30,inset -5px 0 #713f3a33,0 0 0 2px #9a6c58,0 10px 18px #59403428!important;
+}
+
+/* Library: warm reading room, full-height shelves and quiet amber light. */
+.world-story-art.room-library{
+  background-image:linear-gradient(180deg,#d6eaf1 0 12%,#f4e6d0 12% 67%,#94674d 67% 100%)!important;
+}
+.world-story-art.room-library .room-bookshelf{width:30%;height:43%;bottom:19%;background:repeating-linear-gradient(180deg,#815238 0 8px,#bd895b 8px 12px)!important}
+.world-story-art.room-library .room-poster{background:linear-gradient(145deg,#fff7e5,#ead6b5)!important}
+.world-story-art.room-library .room-desk{background:linear-gradient(180deg,#c89b6d,#8c6044)!important}
+
+/* GameLab: dark acoustic panels, luminous displays and a workstation feel. */
+.world-story-art.room-gamelab{
+  background-image:radial-gradient(ellipse at 70% 38%,#5e6e9a 0,transparent 40%),linear-gradient(180deg,#252d49 0 12%,#424a69 12% 67%,#292d46 67% 100%)!important;
+}
+.world-story-art.room-gamelab:before{background:repeating-linear-gradient(90deg,transparent 0 8%,#a5c7ed0c 8.2% 8.5%),linear-gradient(180deg,transparent 0 66%,#8b9bc344 66.5% 67%,transparent 67.5%)}
+.world-story-art.room-gamelab .room-poster{background:linear-gradient(145deg,#26334e,#435b78)!important;color:#a9f4f0!important;border-color:#92d9e0!important;box-shadow:0 0 24px #7de8ff35!important}
+.world-story-art.room-gamelab .room-desk{background:linear-gradient(180deg,#71809e,#303b58)!important;border-color:#9bd9e0!important;box-shadow:0 7px 0 #20283d,0 0 24px #7de8ff28!important}
+.world-story-art.room-gamelab .room-monitor{border-color:#8bd9e1!important;box-shadow:0 0 20px #7de8ff55!important}
+
+/* Student hub: welcoming lounge rather than another classroom. */
+.world-story-art.room-student .room-rug{width:68%;left:16%;height:21%;background:radial-gradient(ellipse,#f5d9d8 0 48%,#d8a9b0 49% 72%,#ad7e8b 73%)!important}
+.world-story-art.room-student .room-desk{left:34%;width:43%;height:8%;background:linear-gradient(180deg,#d7b18a,#a87a5b)!important}
+.world-story-art.room-student .room-poster{background:linear-gradient(145deg,#fff6e9,#f1d9d6)!important}
+.world-story-art.room-student .room-chair{color:#b67d87!important}
+
+/* Arts studio: brighter daylight and a creative pinboard. */
+.world-story-art.room-arts{
+  background-image:linear-gradient(180deg,#d4eaf1 0 12%,#fff0df 12% 67%,#b57e61 67% 100%)!important;
+}
+.world-story-art.room-arts .room-poster{background:linear-gradient(135deg,#f8d9ce,#f7e9bd)!important;transform:rotate(-2deg);border-color:#fff8ed!important}
+.world-story-art.room-arts .room-bookshelf{background:linear-gradient(90deg,#a66e56,#d19b78)!important}
+
+/* Event hall: stage lighting and a deeper auditorium floor. */
+.world-story-art.room-auditorium{
+  background-image:radial-gradient(ellipse at 50% 28%,#fff2d866,transparent 42%),linear-gradient(180deg,#d8e5ed 0 12%,#f0e0e7 12% 67%,#70485e 67% 100%)!important;
+}
+.world-story-art.room-auditorium .room-rug{width:72%;left:14%;background:radial-gradient(ellipse,#d18ba5 0 48%,#a85f7d 49% 73%,#74445d 74%)!important}
+.world-story-art.room-auditorium .room-poster{background:linear-gradient(145deg,#fff0f0,#edcbd8)!important}
+
+/* Garden: glasshouse light, soft foliage and a green floor. */
+.world-story-art.room-garden{
+  background-image:linear-gradient(180deg,#a9d9e9 0 12%,#edf4df 12% 67%,#7ca66f 67% 100%)!important;
+}
+.world-story-art.room-garden .room-window{width:48%;height:39%;background:linear-gradient(180deg,#8ed0ed 0 52%,#8ebd78 53%)!important}
+.world-story-art.room-garden .room-poster{background:linear-gradient(145deg,#f7ffe9,#dcebd0)!important;color:#527b59!important}
+.world-story-art.room-garden .room-rug{background:radial-gradient(ellipse,#c4d9a6 0 48%,#8fb47d 49% 73%,#6d9567 74%)!important}
+
+/* Cafeteria and canteens: warm timber, cream tile and food-counter colors. */
+.world-story-art.room-cafeteria,.world-story-art.room-canteen-winter,.world-story-art.room-canteen-summer{
+  background-image:linear-gradient(180deg,#c8e6ef 0 12%,#fff0d9 12% 67%,#a97854 67% 100%)!important;
+}
+.world-story-art.room-cafeteria .room-desk,.world-story-art.room-canteen-winter .room-desk,.world-story-art.room-canteen-summer .room-desk{
+  background:linear-gradient(180deg,#d9ad7b,#a16d4b)!important;
+}
+.world-story-art.room-cafeteria .room-poster,.world-story-art.room-canteen-winter .room-poster,.world-story-art.room-canteen-summer .room-poster{
+  background:linear-gradient(145deg,#fff7e4,#f2d9b9)!important;color:#9b5c45!important;
+}
+
+/* Academic offices and international spaces: crisp, orderly and bright. */
+.world-story-art.room-faculty,.world-story-art.room-international,.world-story-art.room-student-services{
+  background-image:linear-gradient(180deg,#c7e4ee 0 12%,#f1f0e9 12% 67%,#9b8c7e 67% 100%)!important;
+}
+.world-story-art.room-faculty .room-poster,.world-story-art.room-international .room-poster,.world-story-art.room-student-services .room-poster{
+  background:linear-gradient(145deg,#f5fbf7,#dce9e8)!important;color:#496c7d!important;
+}
+.world-story-art.room-sports{
+  background-image:linear-gradient(180deg,#b8dfec 0 12%,#edf3e7 12% 67%,#70996f 67% 100%)!important;
+}
+.world-story-art.room-sports .room-rug{background:radial-gradient(ellipse,#b7d9a6 0 48%,#85b17c 49% 73%,#648d65 74%)!important}
+@media(max-width:700px){
+ .world-story-art.room-scene .room-bookshelf{height:22%;bottom:20%}
+ .world-story-art.room-scene .room-door{width:15%}
+}
