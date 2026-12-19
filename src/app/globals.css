@@ -596,3 +596,30 @@
 .world-camera .campus-plaza{background:transparent;border-color:#fff8eb}
 .world-camera .world-player{filter:drop-shadow(0 4px 5px #55456335)}
 .world-camera .world-player .cb-redrawn{filter:drop-shadow(0 5px 4px #40364a35)}
+
+/* Campus refresh: more room between landmarks and responsive character motion */
+.world-camera .campus-building{width:clamp(68px,7.6cqw,112px);z-index:8}
+.world-camera .campus-building.campus-main-building{width:clamp(145px,17cqw,230px);z-index:10}
+.world-camera .campus-building .bld-label{top:100%;max-width:clamp(92px,10cqw,138px);white-space:normal;text-align:center;line-height:1.15}
+.world-camera .campus-building.campus-main-building .bld-label{max-width:190px;font-size:clamp(8px,.85vw,11px);background:#fffaf0f5;border-color:#e8d3b6}
+.world-camera .campus-building .bld-svg{filter:drop-shadow(0 5px 3px #3d4b5930)}
+.world-camera .world-player{transition:none!important;will-change:left,top}
+.world-camera .world-player .player-sprite{transition:none!important;will-change:transform}
+.world-camera .world-player.walking .player-sprite{animation:hero-run-smooth .24s ease-in-out infinite alternate}
+.world-camera .world-player.walking .cb-bob{animation:hero-bob-smooth .24s ease-in-out infinite alternate}
+@keyframes hero-run-smooth{from{transform:translateY(-1px) rotate(-1deg)}to{transform:translateY(2px) rotate(1deg)}}
+@keyframes hero-bob-smooth{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.world-camera .campus-plaza{box-shadow:none!important}
+.world-camera .campus-plaza svg{filter:none!important}
+.world-camera .anime-campus-backdrop:before{background:linear-gradient(90deg,#a9d09b12,#fff0 18% 82%,#a9d09b12)!important}
+.world-camera .anime-campus-backdrop:after{background:linear-gradient(180deg,#ffffff03,transparent 78%)!important}
+.room-canteen-winter .room-window{background:linear-gradient(180deg,#c5e7fa 0 58%,#d8e7f0 59%)}
+.room-canteen-winter .room-poster{background:#f5e9d6;color:#98634e}
+.room-canteen-summer .room-poster{background:#fff0c9;color:#b66a55}
+.room-canteen-winter .room-bookshelf,.room-canteen-summer .room-bookshelf{display:none}
+.room-canteen-winter .room-desk,.room-canteen-summer .room-desk{left:12%;width:76%;height:18%;background:linear-gradient(180deg,#e8b47d,#a96f4f)}
+.room-canteen-winter .room-monitor,.room-canteen-summer .room-monitor{display:none}
+.room-canteen-winter .room-desk:after{content:"🥟  🍵  🥐";position:absolute;left:12%;top:-55%;font-size:clamp(18px,2vw,28px)}
+.room-canteen-summer .room-desk:after{content:"🍓  🧋  🍰";position:absolute;left:12%;top:-55%;font-size:clamp(18px,2vw,28px)}
+@media(max-width:700px){.world-camera .campus-building{width:clamp(58px,13cqw,86px)}.world-camera .campus-building.campus-main-building{width:clamp(118px,27cqw,168px)}.world-camera .campus-building .bld-label{max-width:84px;font-size:7px}.world-camera .campus-building.campus-main-building .bld-label{max-width:130px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.world-camera .world-player.walking .player-sprite,.world-camera .world-player.walking .cb-bob{animation:none!important}}
