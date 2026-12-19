@@ -196,7 +196,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   });
 
   const move = useCallback((dx: number, dy: number) => {
-    const next = { x: clamp(position.x + dx, 5, 95), y: clamp(position.y + dy, 18, 93) };
+    const next = { x: clamp(position.x + dx * 1.65, 5, 95), y: clamp(position.y + dy * 1.65, 18, 93) };
     if (isBlocked(next)) {
       setToast("There's a building here. Follow the campus paths ♡");
       return;
@@ -236,11 +236,10 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
 
   function walkToPlace(place: Place) {
     const destination = { x: clamp(place.x, 7, 93), y: clamp(place.y + 7, 13, 90) };
-    const route = [
-      { x: position.x + (destination.x - position.x) * 0.28, y: position.y + (destination.y - position.y) * 0.28 },
-      { x: position.x + (destination.x - position.x) * 0.68, y: position.y + (destination.y - position.y) * 0.68 },
-      destination,
-    ];
+    const route = Array.from({ length: 9 }, (_, index) => {
+      const t = (index + 1) / 9;
+      return { x: position.x + (destination.x - position.x) * t, y: position.y + (destination.y - position.y) * t };
+    });
     if (arrivalTimer.current) window.clearTimeout(arrivalTimer.current);
     setStoryPlace(null); setActivePlace(null); setActiveCat(null); setWalking(true);
     let step = 0;
@@ -249,7 +248,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       setPosition(point);
       if (step < route.length - 1) {
         step += 1;
-        arrivalTimer.current = window.setTimeout(advance, 430);
+        arrivalTimer.current = window.setTimeout(advance, 165);
       } else {
         arrivalTimer.current = window.setTimeout(() => {
           setWalking(false); setActivePlace(place); setStoryPlace(place); setJoy(true);
@@ -259,7 +258,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         }, 260);
       }
     };
-    arrivalTimer.current = window.setTimeout(advance, 100);
+    arrivalTimer.current = window.setTimeout(advance, 35);
   }
 
   function returnToPath() {
