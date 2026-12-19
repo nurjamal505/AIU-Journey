@@ -13,9 +13,9 @@ type CatFriend = { id: string; name: string; x: number; y: number; outfit: strin
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const friends: CatFriend[] = [
-  { id: "ak-moor", name: "Ak-Moor", x: 18, y: 72, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
-  { id: "bai-barys", name: "Bai-Barys", x: 82, y: 72, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
-  { id: "kymyz", name: "Kymyz", x: 50, y: 89, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
+  { id: "ak-moor", name: "Ak-Moor", x: 23, y: 65, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
+  { id: "bai-barys", name: "Bai-Barys", x: 77, y: 65, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
+  { id: "kymyz", name: "Kymyz", x: 50, y: 88, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
 ];
 
 function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
@@ -85,10 +85,10 @@ const PERSONAL_STORIES: Record<string, string> = {
 const SHORT: Record<string, string> = { faculty: "Engineering & Informatics", cafeteria: "Cafeteria", "student-services": "Student Services", international: "International Office" };
 
 export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExit: () => void }) {
-  const [position, setPosition] = useState<Point>({ x: 50, y: 79 });
+  const [position, setPosition] = useState<Point>({ x: 50, y: 94 });
   const [activePlace, setActivePlace] = useState<Place | null>(null);
   const [storyPlace, setStoryPlace] = useState<Place | null>(null);
-  const homePosition = { x: 50, y: 79 };
+  const homePosition = { x: 50, y: 94 };
   const [toast, setToast] = useState("Welcome to your little AIU world! Walk around and say hi to the cats ✨");
   const [soundOn, setSoundOn] = useState(true);
   const [musicOn, setMusicOn] = useState(false);
@@ -109,7 +109,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
   const audioRef = useRef<AudioContext | null>(null);
   const moveTimer = useRef<number | null>(null);
   const heldKeys = useRef<Set<string>>(new Set());
-  const positionRef = useRef<Point>({ x: 50, y: 79 });
+  const positionRef = useRef<Point>({ x: 50, y: 94 });
   const frameRef = useRef<number | null>(null);
   const arrivalTimer = useRef<number | null>(null);
   const musicTimer = useRef<number | null>(null);
