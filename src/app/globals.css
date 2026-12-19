@@ -1459,3 +1459,46 @@
  filter:drop-shadow(0 7px 4px #31435430) drop-shadow(0 15px 12px #31435424);
 }
 .campus-building .bld-label{backdrop-filter:blur(8px)}
+
+
+/* Final campus polish: compact edge hubs, grounded buildings and clearer labels. */
+.world-camera .campus-building{
+ isolation:isolate;
+}
+.world-camera .campus-building:before{
+ content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:1%;
+ height:12%;border-radius:50%;
+ background:radial-gradient(ellipse,#344b572c 0%,#344b5710 58%,transparent 74%);
+ filter:blur(3px);pointer-events:none;
+}
+.world-camera .campus-building-club{
+ width:max(48px,min(6.7cqw,15cqh));
+}
+.world-camera .campus-building.club-north{
+ transform:translate(-50%,0);
+}
+.world-camera .campus-building.club-north:hover,
+.world-camera .campus-building.club-north:focus-visible{
+ transform:translate(-50%,-2px);
+}
+.world-camera .campus-building-club .bld-label{
+ max-width:clamp(76px,8.2cqw,112px);
+ font-size:clamp(6px,.62vw,8px);
+ padding:3px 6px;
+}
+.world-camera .campus-building-club .bld-svg{
+ filter:drop-shadow(0 4px 3px #304b5a30) drop-shadow(0 9px 7px #304b5a18);
+}
+.world-camera .campus-building-club:hover .bld-svg,
+.world-camera .campus-building-club:focus-visible .bld-svg{
+ filter:drop-shadow(0 7px 5px #304b5a38) brightness(1.045);
+}
+.world-camera .campus-building.selected .bld-label{
+ background:linear-gradient(180deg,#fffdf6,#f4e1c8)!important;
+ border-color:#d5a86e!important;
+ box-shadow:0 0 0 2px #fff8,0 4px 12px #a66f3d35!important;
+}
+@media(max-width:700px){
+ .world-camera .campus-building-club{width:max(43px,min(8.4cqw,13cqh))}
+ .world-camera .campus-building-club .bld-label{max-width:82px;font-size:6px;padding:2px 4px}
+}
