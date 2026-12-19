@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Volume2, VolumeX, X, Cat, Flower2, Heart, Sparkles } from "lucide-react";
 import { campusPlaces, students } from "@/data/demo";
 import { ChibiSvg } from "./Chibi";
@@ -19,19 +19,21 @@ const friends: CatFriend[] = [
 ];
 
 function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
+  const uid = useId().replace(/:/g, "");
+  const furGradient = "catFur-" + uid, clothGradient = "catCloth-" + uid, eyeGradient = "catEye-" + uid;
   const blue = outfit === "blue chapan", red = outfit === "red velvet vest";
   const stripe = pattern === "ginger-tabby" ? "#a85b32" : pattern === "silver-tabby" ? "#59616b" : "#c6b7a5";
   const patch = pattern === "calico" || pattern === "tuxedo";
   return <svg viewBox="0 0 150 164" role="img" aria-label={"Campus cat wearing " + outfit} className="ky-cat-svg">
     <defs>
-      <linearGradient id="catFur" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".55" stopColor={fur}/><stop offset="1" stopColor="#b8a9a0"/></linearGradient>
-      <linearGradient id="catCloth" x1="0" y1="0" x2="0" y2="1"><stop stopColor={blue?"#75b6df":red?"#df7885":"#fff1d8"}/><stop offset="1" stopColor={blue?"#285f91":red?"#94394e":"#d4b88d"}/></linearGradient>
-      <radialGradient id="catEye"><stop stopColor="#a9e5b1"/><stop offset=".7" stopColor="#4b9477"/><stop offset="1" stopColor="#254b45"/></radialGradient>
+      <linearGradient id={furGradient} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".55" stopColor={fur}/><stop offset="1" stopColor="#b8a9a0"/></linearGradient>
+      <linearGradient id={clothGradient} x1="0" y1="0" x2="0" y2="1"><stop stopColor={blue?"#75b6df":red?"#df7885":"#fff1d8"}/><stop offset="1" stopColor={blue?"#285f91":red?"#94394e":"#d4b88d"}/></linearGradient>
+      <radialGradient id={eyeGradient}><stop stopColor="#a9e5b1"/><stop offset=".7" stopColor="#4b9477"/><stop offset="1" stopColor="#254b45"/></radialGradient>
     </defs>
     <ellipse cx="75" cy="153" rx="39" ry="7" fill="#4a3a56" opacity=".16"/>
     <path className="cat-tail" d="M100 119Q139 132 137 99Q137 81 120 84" fill="none" stroke={fur} strokeWidth="15" strokeLinecap="round"/>
     <path d="M100 119Q139 132 137 99Q137 81 120 84" fill="none" stroke={stripe} strokeWidth="3" strokeLinecap="round" strokeDasharray={pattern==="solid"?"0":"5 9"}/>
-    <ellipse cx="75" cy="119" rx="36" ry="30" fill="url(#catFur)" stroke="#75616a" strokeWidth="2"/>
+    <ellipse cx="75" cy="119" rx="36" ry="30" fill={`url(#${furGradient})`} stroke="#75616a" strokeWidth="2"/>
     {patch && <path d="M43 99Q51 87 65 97L62 123L43 127Z" fill="#38323a"/>}
     <path d="M51 135Q44 144 51 149Q59 153 64 143L64 133M86 133L86 144Q91 153 100 148Q105 142 97 134" fill={fur} stroke="#75616a" strokeWidth="2"/>
     <path d="M43 116Q36 106 42 98M106 116Q113 106 107 98" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".6"/>
@@ -42,13 +44,13 @@ function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; patt
     {pattern!=="solid" && <g fill="none" stroke={stripe} strokeWidth="4" strokeLinecap="round" opacity=".85"><path d="M52 30Q60 40 54 49M72 25Q78 38 73 47M93 30Q86 41 94 50"/>{pattern==="ginger-tabby"&&<path d="M34 73Q45 75 45 85M115 72Q104 76 105 85"/>}</g>}
     <path d="M47 58Q58 48 67 59M83 59Q92 48 103 58" fill="none" stroke="#4c3d4b" strokeWidth="3.5" strokeLinecap="round"/>
     <ellipse cx="58" cy="66" rx="8" ry="11" fill="#fff"/><ellipse cx="92" cy="66" rx="8" ry="11" fill="#fff"/>
-    <ellipse cx="59" cy="68" rx="5.2" ry="8" fill="url(#catEye)"/><ellipse cx="91" cy="68" rx="5.2" ry="8" fill="url(#catEye)"/>
+    <ellipse cx="59" cy="68" rx="5.2" ry="8" fill={`url(#${eyeGradient})`}/><ellipse cx="91" cy="68" rx="5.2" ry="8" fill="url(#catEye)"/>
     <ellipse cx="60" cy="69" rx="2" ry="5.5" fill="#182b2a"/><ellipse cx="90" cy="69" rx="2" ry="5.5" fill="#182b2a"/>
     <circle cx="56" cy="62" r="2.7" fill="#fff"/><circle cx="88" cy="62" r="2.7" fill="#fff"/>
     <path d="M69 83Q75 89 81 83L75 78Z" fill="#e98ea4"/><path d="M75 87Q68 95 61 89M75 87Q82 95 89 89" fill="none" stroke="#75616a" strokeWidth="2" strokeLinecap="round"/>
     <path d="M51 84L24 80M50 91L22 94M99 84L126 80M100 91L128 94" stroke="#9b858c" strokeWidth="1.7" strokeLinecap="round"/>
     <ellipse cx="46" cy="84" rx="7" ry="4" fill="#f2a0b3" opacity=".6"/><ellipse cx="104" cy="84" rx="7" ry="4" fill="#f2a0b3" opacity=".6"/>
-    <path d="M43 108Q48 99 62 101H88Q102 99 107 109L103 140Q75 151 47 140Z" fill="url(#catCloth)" stroke="#75616a" strokeWidth="2.5"/>
+    <path d="M43 108Q48 99 62 101H88Q102 99 107 109L103 140Q75 151 47 140Z" fill={`url(#${clothGradient})`} stroke="#75616a" strokeWidth="2.5"/>
     <path d="M63 102L75 119L87 102" fill="#fff4e8" stroke="#75616a" strokeWidth="1.8"/>
     <path d="M75 119V143M50 119H100" stroke={blue?"#f4d47b":red?"#f4d47b":"#b78b52"} strokeWidth="2.5"/>
     <circle cx="75" cy="128" r="3" fill="#ffe7a1"/><circle cx="75" cy="137" r="3" fill="#ffe7a1"/>
