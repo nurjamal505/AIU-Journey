@@ -45,20 +45,20 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
       <path d="M51 91H69V110Q60 117 51 110Z" fill={L.skin} stroke={INK} strokeWidth="1.2"/>
       <ellipse cx="27" cy="65" rx="7" ry="10" fill={L.skin} stroke={INK} strokeWidth="1.2"/><ellipse cx="93" cy="65" rx="7" ry="10" fill={L.skin} stroke={INK} strokeWidth="1.2"/>
       <path d="M29 57Q28 30 60 29Q92 29 91 59L88 80Q84 100 60 103Q36 100 32 80Z" fill={L.skin} stroke={INK} strokeWidth="1.8"/>
-      <g className="cb-eye" style={{transformOrigin:"45px 68px"}}><ellipse cx="45" cy="69" rx="7.2" ry="9.5" fill="#fff"/><ellipse cx="46" cy="70" rx="4.5" ry="7" fill={`url(#${iris})`}/><ellipse cx="46" cy="72" rx="2.2" ry="4" fill="#17131e"/><circle cx="43" cy="65" r="2.2" fill="#fff"/></g>
-      <g className="cb-eye" style={{transformOrigin:"75px 68px"}}><ellipse cx="75" cy="69" rx="7.2" ry="9.5" fill="#fff"/><ellipse cx="74" cy="70" rx="4.5" ry="7" fill={`url(#${iris})`}/><ellipse cx="74" cy="72" rx="2.2" ry="4" fill="#17131e"/><circle cx="72" cy="65" r="2.2" fill="#fff"/></g>
+      <g className="cb-eye" style={{transformOrigin:"45px 68px"}}><ellipse cx="45" cy="69" rx="7.2" ry="9.5" fill="#fff"/><ellipse cx="46" cy="70" rx="4.5" ry="7" fill={`url(#${iris})`}/><ellipse cx="46" cy="72" rx="2.2" ry="4" fill="#17131e"/><circle cx="43" cy="65" r="2.4" fill="#fff"/><circle cx="49" cy="74" r="1.1" fill="#fff"/><path d="M38 61Q44 57 51 61" fill="none" stroke={L.hair} strokeWidth="1.5" strokeLinecap="round"/></g>
+      <g className="cb-eye" style={{transformOrigin:"75px 68px"}}><ellipse cx="75" cy="69" rx="7.2" ry="9.5" fill="#fff"/><ellipse cx="74" cy="70" rx="4.5" ry="7" fill={`url(#${iris})`}/><ellipse cx="74" cy="72" rx="2.2" ry="4" fill="#17131e"/><circle cx="72" cy="65" r="2.4" fill="#fff"/><circle cx="78" cy="74" r="1.1" fill="#fff"/><path d="M69 61Q76 57 82 61" fill="none" stroke={L.hair} strokeWidth="1.5" strokeLinecap="round"/></g>
       <path d="M37 56Q44 52 51 56M69 56Q76 52 83 56" fill="none" stroke={L.hair} strokeWidth="2.6" strokeLinecap="round"/>
       <path d="M59 79Q60 81 61 79" fill="none" stroke="#c48a78" strokeWidth="1.4" strokeLinecap="round"/><path d="M54 87Q60 92 66 87" fill="none" stroke="#a9566b" strokeWidth="2.1" strokeLinecap="round"/>
       <ellipse cx="37" cy="83" rx="6" ry="3" fill="#ef91a5" opacity=".45"/><ellipse cx="83" cy="83" rx="6" ry="3" fill="#ef91a5" opacity=".45"/>
-      {girl && <g className="cb-glasses" fill="#ffffff18" stroke="#292631" strokeWidth="2.2"><rect x="35" y="62" width="21" height="17" rx="6"/><rect x="64" y="62" width="21" height="17" rx="6"/><path d="M56 68H64M35 67L29 65M85 67L91 65" fill="none" strokeLinecap="round"/></g>}
+      {girl && <g className="cb-glasses" fill="#ffffff24" stroke="#55465a" strokeWidth="1.8"><rect x="35" y="62" width="21" height="17" rx="6"/><rect x="64" y="62" width="21" height="17" rx="6"/><path d="M56 68H64M35 67L29 65M85 67L91 65" fill="none" strokeLinecap="round"/><path d="M38 65H43M67 65H72" stroke="#fff" strokeWidth="1.2" strokeLinecap="round" opacity=".9"/></g>}
       {girl ? <>
         <path d="M27 62Q22 24 48 17Q78 8 94 38Q101 54 91 75Q88 55 77 53Q68 52 63 64Q56 48 48 54Q37 51 27 68Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.8" strokeLinejoin="round"/>
         <path d="M31 66Q25 91 34 125Q37 133 42 126L44 95M88 65Q97 91 86 126Q83 133 78 125L77 94" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.7" strokeLinejoin="round"/>
-        <path d="M34 47Q39 30 56 26M69 23Q84 26 89 44" fill="none" stroke={L.hairHi} strokeWidth="3" strokeLinecap="round" opacity=".8"/>
+        <path d="M34 47Q39 30 56 26M69 23Q84 26 89 44" fill="none" stroke={L.hairHi} strokeWidth="3.2" strokeLinecap="round" opacity=".86"/><path d="M37 43Q44 29 55 28M69 26Q82 28 86 40" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity=".55"/>
         <path d="M42 29Q54 18 69 23" fill="none" stroke="#fff" strokeOpacity=".32" strokeWidth="3" strokeLinecap="round"/>
         <path d="M88 37Q102 30 101 43Q99 53 91 51Z" fill={L.accent} stroke={INK} strokeWidth="1.2"/>
         <path d="M90 38Q98 30 105 37Q101 45 93 47Z" fill={L.accent} stroke={INK} strokeWidth="1.4"/>
-        <circle cx="98" cy="40" r="2.5" fill="#fff4e8"/>
+        <circle cx="98" cy="40" r="2.5" fill="#fff4e8"/><path d="M92 30Q98 25 104 30" fill="none" stroke="#fff" strokeWidth="1.2" opacity=".8"/><circle cx="103" cy="47" r="1.4" fill="#fff4e8"/>
         <path d="M30 78Q28 91 33 104M91 78Q94 92 87 105" fill="none" stroke={L.hairHi} strokeWidth="2.2" strokeLinecap="round"/>
       </> : <>
         <path d="M27 62Q22 32 43 20Q66 8 85 25Q97 36 93 62Q86 49 77 48L71 37L62 49L54 34L46 49Q35 47 27 62Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
@@ -66,7 +66,7 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
       </>}
       {girl && <g className="cb-student-details">
         <path d="M34 111Q60 119 86 111" fill="none" stroke="#fff" strokeWidth="2" opacity=".5"/>
-        <path d="M46 117L60 128L74 117" fill="none" stroke={L.accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M46 117L60 128L74 117" fill="none" stroke={L.accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/><path d="M60 128L60 140" stroke="#fff" strokeWidth="1.2" opacity=".65"/><path d="M52 151L48 162M68 151L72 162" stroke="#fff" strokeWidth="1.2" opacity=".42"/>
         <path d="M29 145Q60 153 91 145L96 162Q60 171 24 162Z" fill={L.bottom} stroke={INK} strokeWidth="1.8"/>
         <path d="M31 151Q60 158 89 151" fill="none" stroke="#fff" strokeWidth="2" opacity=".42"/>
         <circle cx="60" cy="139" r="3" fill={L.accent}/><path d="M57 139h6M60 136v6" stroke="#fff" strokeWidth="1"/>
