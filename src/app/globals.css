@@ -1615,3 +1615,30 @@
  .room-theme-props span{padding:5px 7px}
  .world-story-card{max-height:92vh;overflow:auto}
 }
+
+/* Room-specific set dressing: each destination gets its own material palette and architectural cues. */
+.world-story-art.room-library{background:linear-gradient(180deg,#d8e9e9 0 18%,#f4ead9 18% 66%,#9c785d 66% 100%)!important}
+.world-story-art.room-library .room-bookshelf{left:4%!important;width:27%!important;height:55%!important;bottom:14%!important}
+.world-story-art.room-library .room-desk{left:42%!important;width:35%!important;bottom:18%!important}
+.world-story-art.room-library .room-poster{background:linear-gradient(145deg,#e8f3e7,#fff7e7)!important;color:#496f61!important}
+.world-story-art.room-gamelab{background:radial-gradient(ellipse at 72% 35%,#3d4b70 0,transparent 34%),linear-gradient(180deg,#242c46 0 18%,#44405e 18% 67%,#25283d 67% 100%)!important}
+.world-story-art.room-gamelab .room-window{background:linear-gradient(145deg,#536d92,#283d5e)!important}
+.world-story-art.room-gamelab .room-poster{background:linear-gradient(135deg,#252f51,#64548a)!important;color:#c7f1f2!important;border-color:#a4dce3!important}
+.world-story-art.room-gamelab .room-desk{background:linear-gradient(180deg,#59627d,#252c43)!important;border-color:#91b8cf!important}
+.world-story-art.room-gamelab .room-monitor{box-shadow:0 0 0 2px #8fe8ef,0 0 24px #69d9ef8c!important}
+.world-story-art.room-cafeteria,.world-story-art.room-canteen-winter,.world-story-art.room-canteen-summer{background:linear-gradient(180deg,#f5d9b8 0 16%,#fff0d8 16% 65%,#bd9169 65% 100%)!important}
+.world-story-art.room-cafeteria .room-poster,.world-story-art.room-canteen-winter .room-poster,.world-story-art.room-canteen-summer .room-poster{background:linear-gradient(145deg,#fff8e8,#f2cda9)!important;color:#a35c42!important}
+.world-story-art.room-cafeteria .room-bookshelf,.world-story-art.room-canteen-winter .room-bookshelf,.world-story-art.room-canteen-summer .room-bookshelf{background:linear-gradient(90deg,#9b5f3e,#d39a62)!important}
+.world-story-art.room-sports{background:repeating-linear-gradient(90deg,transparent 0 19%,#fff8 19.2% 19.8%,transparent 20% 40%),linear-gradient(180deg,#c4e4ed 0 17%,#eff2df 17% 65%,#7caa83 65% 100%)!important}
+.world-story-art.room-sports .room-rug{background:linear-gradient(90deg,transparent 0 47%,#fff 47.5% 48.5%,transparent 49%),radial-gradient(ellipse,#a7d2a0,#6c9b78)!important}
+.world-story-art.room-auditorium{background:linear-gradient(180deg,#e7d7e7 0 14%,#f8eee7 14% 58%,#8c6377 58% 100%)!important}
+.world-story-art.room-auditorium .room-poster{width:42%!important;height:30%!important;left:29%!important;top:20%!important;background:linear-gradient(145deg,#fff0e7,#e8c5d2)!important}
+.world-story-art.room-arts{background:linear-gradient(180deg,#dce9ee 0 17%,#fff3df 17% 65%,#b58a6b 65% 100%)!important}
+.world-story-art.room-arts .room-poster{transform:rotate(-5deg) scale(1.08);background:linear-gradient(145deg,#f8e3d9,#e6dff0)!important}
+.world-story-art.room-robotics-lab{background:linear-gradient(180deg,#cfe4eb 0 15%,#e8edf0 15% 66%,#778c9a 66% 100%)!important}
+.world-story-art.room-robotics-lab .room-monitor{background:linear-gradient(145deg,#29495d,#152b3b)!important;box-shadow:0 0 0 2px #a5d8df,0 0 18px #7ad9e766!important}
+.world-story-art.room-club-culture{background:linear-gradient(180deg,#f2d9e5 0 17%,#fff0e5 17% 66%,#bd8d82 66% 100%)!important}
+.world-story-art.room-club-culture .room-rug{background:repeating-linear-gradient(45deg,#f4d6dd 0 8px,#d89aaa 8px 10px,#f4d6dd 10px 18px)!important}
+.world-story-art.room-volunteer-club{background:linear-gradient(180deg,#d9e9d3 0 17%,#f4f0dc 17% 66%,#8fae82 66% 100%)!important}
+.cb-kyrgyz-trim{opacity:.95}
+@media(prefers-reduced-motion:reduce){.campus-prop svg,.world-player,.player-sprite{animation:none!important;transition:none!important}}
