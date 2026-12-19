@@ -137,26 +137,27 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     const ctx = audioRef.current ?? new AudioContextClass();
     audioRef.current = ctx;
     if (ctx.state === "suspended") void ctx.resume();
-    const chords = [
-      [523.25,659.25,783.99], [440,554.37,659.25],
-      [392,493.88,587.33], [440,554.37,698.46]
-    ];
+    // Original quiet komuz-inspired pentatonic arpeggio: short plucked notes
+    // instead of repetitive block chords, with a soft low octave on phrase accents.
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880, 783.99, 523.25, 587.33, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25];
     let index = 0;
     const playNote = () => {
       const now = ctx.currentTime;
-      const chord = chords[index++ % chords.length];
-      chord.forEach((frequency, voice) => {
-        const osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = voice === 0 ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(frequency, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(voice === 0 ? 0.009 : 0.004, now + 0.16);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(now); osc.stop(now + 1.5);
-      });
+      const frequency = melody[index++ % melody.length];
+      const pluck = (hz: number, start: number, level: number, decay: number) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), filter = ctx.createBiquadFilter();
+        osc.type = "triangle"; osc.frequency.setValueAtTime(hz, start);
+        filter.type = "lowpass"; filter.frequency.setValueAtTime(2400, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(level, start + 0.018);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
+        osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+        osc.start(start); osc.stop(start + decay + 0.02);
+      };
+      pluck(frequency, now, 0.022, 0.62);
+      if (index % 4 === 0) pluck(frequency * 0.5, now + 0.035, 0.009, 0.9);
     };
-    playNote(); musicTimer.current = window.setInterval(playNote, 1450);
+    playNote(); musicTimer.current = window.setInterval(playNote, 520);
     return () => { if (musicTimer.current) window.clearInterval(musicTimer.current); musicTimer.current = null; };
   }, [musicOn]);
 
