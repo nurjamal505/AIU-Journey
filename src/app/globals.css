@@ -573,3 +573,17 @@
  .world-camera .world-cat-friend .ky-cat-svg{width:45px}
 }
 @media(prefers-reduced-motion:reduce){.room-opening,.room-opening *{animation:none!important}}
+
+
+/* Movement and character polish: responsive controls and a clearer heroine */
+.world-camera .world-player{transition:left .13s cubic-bezier(.2,.72,.24,1),top .13s cubic-bezier(.2,.72,.24,1)}
+.world-camera .world-player .player-sprite{filter:drop-shadow(0 9px 6px #51415d38);transform:scale(1.08);transform-origin:50% 92%}
+.world-camera .world-player.walking .player-sprite{animation:hero-step .22s ease-in-out infinite alternate}
+.world-camera .world-player .cb-redrawn .cb-eye ellipse:first-child{rx:8.2}
+.world-camera .world-player .cb-redrawn .cb-eye ellipse:nth-child(2){rx:5.1;ry:7.8}
+.world-camera .world-player .cb-redrawn .cb-glasses{stroke-width:2.5}
+@keyframes hero-step{from{translate:0 -1px;rotate:-2deg}to{translate:0 2px;rotate:2deg}}
+.world-camera .campus-plaza{box-shadow:0 5px 0 #c8ad8a,0 8px 12px #67886a22}
+.world-camera .campus-plaza svg{filter:none}
+.world-camera .campus-plaza .fx-ripple,.world-camera .campus-plaza .fx-drop{display:none}
+.world-camera .anime-campus-backdrop:after{background:linear-gradient(180deg,#ffffff04 0%,transparent 70%,#426f5a08 100%)}
