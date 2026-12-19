@@ -37,14 +37,14 @@ function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; patt
     {patch && <path d="M43 99Q51 87 65 97L62 123L43 127Z" fill="#38323a"/>}
     <path d="M51 135Q44 144 51 149Q59 153 64 143L64 133M86 133L86 144Q91 153 100 148Q105 142 97 134" fill={fur} stroke="#75616a" strokeWidth="2"/>
     <path d="M43 116Q36 106 42 98M106 116Q113 106 107 98" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".6"/>
-    <path d="M44 53L34 13Q32 5 42 11L66 34Q75 29 84 34L108 11Q118 5 116 15L106 55Z" fill="url(#catFur)" stroke="#75616a" strokeWidth="2.8" strokeLinejoin="round"/>
+    <path d="M44 53L34 13Q32 5 42 11L66 34Q75 29 84 34L108 11Q118 5 116 15L106 55Z" fill={`url(#${furGradient})`} stroke="#75616a" strokeWidth="2.8" strokeLinejoin="round"/>
     <path d="M43 22L52 42M107 22L98 42" stroke="#eaa0aa" strokeWidth="7" strokeLinecap="round"/>
-    <ellipse cx="75" cy="67" rx="45" ry="43" fill="url(#catFur)" stroke="#75616a" strokeWidth="2.8"/>
+    <ellipse cx="75" cy="67" rx="45" ry="43" fill={`url(#${furGradient})`} stroke="#75616a" strokeWidth="2.8"/>
     {patch && <path d="M36 47Q40 26 61 31L64 63Q50 76 38 65Z" fill="#37313b"/>}
     {pattern!=="solid" && <g fill="none" stroke={stripe} strokeWidth="4" strokeLinecap="round" opacity=".85"><path d="M52 30Q60 40 54 49M72 25Q78 38 73 47M93 30Q86 41 94 50"/>{pattern==="ginger-tabby"&&<path d="M34 73Q45 75 45 85M115 72Q104 76 105 85"/>}</g>}
     <path d="M47 58Q58 48 67 59M83 59Q92 48 103 58" fill="none" stroke="#4c3d4b" strokeWidth="3.5" strokeLinecap="round"/>
     <ellipse cx="58" cy="66" rx="8" ry="11" fill="#fff"/><ellipse cx="92" cy="66" rx="8" ry="11" fill="#fff"/>
-    <ellipse cx="59" cy="68" rx="5.2" ry="8" fill={`url(#${eyeGradient})`}/><ellipse cx="91" cy="68" rx="5.2" ry="8" fill="url(#catEye)"/>
+    <ellipse cx="59" cy="68" rx="5.2" ry="8" fill={`url(#${eyeGradient})`}/><ellipse cx="91" cy="68" rx="5.2" ry="8" fill={`url(#${eyeGradient})`}/>
     <ellipse cx="60" cy="69" rx="2" ry="5.5" fill="#182b2a"/><ellipse cx="90" cy="69" rx="2" ry="5.5" fill="#182b2a"/>
     <circle cx="56" cy="62" r="2.7" fill="#fff"/><circle cx="88" cy="62" r="2.7" fill="#fff"/>
     <path d="M69 83Q75 89 81 83L75 78Z" fill="#e98ea4"/><path d="M75 87Q68 95 61 89M75 87Q82 95 89 89" fill="none" stroke="#75616a" strokeWidth="2" strokeLinecap="round"/>
