@@ -134,10 +134,11 @@ export function Roads() {
 
 export function Plaza() {
   return <div className="campus-plaza" aria-hidden="true"><svg viewBox="0 0 260 150">
-    <ellipse cx="130" cy="78" rx="124" ry="68" fill="#fff7e9"/><ellipse cx="130" cy="78" rx="114" ry="60" fill="#f3dfba"/><ellipse cx="130" cy="78" rx="96" ry="48" fill="none" stroke="#e5cb9a" strokeWidth="2" strokeDasharray="6 8"/>
-    <ellipse cx="130" cy="92" rx="62" ry="28" fill="#cfc4ae"/><ellipse cx="130" cy="88" rx="55" ry="24" fill="url(#aiuWater)"/>
-    <ellipse className="fx-ripple" cx="130" cy="90" rx="40" ry="15" fill="none" stroke="#fff" strokeWidth="2" opacity=".7"/>
-    <rect x="122" y="48" width="16" height="42" rx="6" fill="#cfc4ae"/><ellipse cx="130" cy="48" rx="26" ry="8" fill="#e3dac6"/><ellipse cx="130" cy="47" rx="22" ry="6" fill="url(#aiuWater)"/>
-    <g fill="#bdeefc">{[-14, -5, 5, 14].map((o, i) => <circle key={o} className="fx-drop" style={{ animationDelay: i * .25 + "s" }} cx={130 + o} cy="46" r="3"/>)}</g>
+    <ellipse cx="130" cy="78" rx="124" ry="68" fill="#fff8eb"/>
+    <ellipse cx="130" cy="78" rx="114" ry="60" fill="#ead8b8"/>
+    <ellipse cx="130" cy="78" rx="96" ry="48" fill="none" stroke="#d8c09a" strokeWidth="2" strokeDasharray="3 8"/>
+    <ellipse cx="130" cy="88" rx="54" ry="21" fill="#b7d99e" stroke="#fff8eb" strokeWidth="7"/>
+    <g fill="#f4a5c2"><circle cx="88" cy="82" r="5"/><circle cx="103" cy="70" r="5"/><circle cx="119" cy="65" r="5"/><circle cx="141" cy="65" r="5"/><circle cx="157" cy="72" r="5"/><circle cx="172" cy="84" r="5"/></g>
+    <g fill="#ffe08b"><circle cx="88" cy="82" r="2"/><circle cx="103" cy="70" r="2"/><circle cx="119" cy="65" r="2"/><circle cx="141" cy="65" r="2"/><circle cx="157" cy="72" r="2"/><circle cx="172" cy="84" r="2"/></g>
   </svg></div>;
 }
