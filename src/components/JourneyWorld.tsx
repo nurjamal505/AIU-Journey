@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Volume2, VolumeX, X, Cat, Flower2, Heart, Sparkles } from "lucide-react";
 import { campusPlaces, students } from "@/data/demo";
 import { ChibiSvg } from "./Chibi";
-import { Building, Plaza, Prop, PROPS, Roads, SceneDefs } from "./CampusArt";
+import { Building, Prop, PROPS, Roads, SceneDefs } from "./CampusArt";
 
 type Place = typeof campusPlaces[number];
 type Point = { x: number; y: number };
@@ -393,7 +393,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
           <div className="anime-campus-path"/>
           </div>
         {decorations.map(item => <button key={item.id} className="world-decoration" style={{left:item.x+"%",top:item.y+"%"}} onClick={event => {event.stopPropagation();setDecorations(current=>current.filter(d=>d.id!==item.id));setToast("Decoration picked up!");}} title="Pick up decoration">{item.emoji}</button>)}
-        <Roads/><Plaza/>
+        <Roads/>
         {PROPS.map((p, i) => <span key={i} className={"campus-prop prop-" + p.k} style={{ left: p.x + "%", top: p.y + "%", width: p.w + "%", zIndex: 2 + Math.round(p.y / 10) }}><Prop kind={p.k}/></span>)}
         {campusPlaces.map(place => <button key={place.id} type="button" className={"campus-building " + (place.id === "main" ? "campus-main-building " : "") + (place.id.startsWith("club-") || place.id === "student-council" || place.id === "extracurricular" || place.id === "media-club" || place.id === "robotics-lab" || place.id === "volunteer-club" ? "campus-building-club " : "") + (place.y <= 10 ? "club-north " : "") + (activePlace?.id === place.id ? "selected" : "")} style={{ left: place.x + "%", top: place.y + "%", zIndex: 3 + Math.round(place.y / 10) }} onClick={event => { event.stopPropagation(); walkToPlace(place); }} aria-label={"Enter " + place.name}><Building kind={place.id}/><span className="bld-label">{place.id === "main" ? "Ala-Too International University" : SHORT[place.id] ?? place.name}</span></button>)}
         {friends.map(cat => <button key={cat.id} className="world-cat-friend" style={{left:cat.x+"%",top:cat.y+"%"}} onClick={event=>{event.stopPropagation();meetCat(cat);}}><KyrgyzCat outfit={cat.outfit} fur={cat.fur} pattern={cat.pattern}/><b>{cat.name}</b><small>MEOW · САЛАМ!</small></button>)}
