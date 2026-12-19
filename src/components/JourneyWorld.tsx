@@ -139,7 +139,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     if (ctx.state === "suspended") void ctx.resume();
     // Original quiet komuz-inspired pentatonic arpeggio: short plucked notes
     // instead of repetitive block chords, with a soft low octave on phrase accents.
-    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 783.99, 880, 783.99, 523.25, 587.33, 659.25, 783.99, 698.46, 659.25, 587.33, 523.25];
+    const melody = [293.66, 349.23, 392, 440, 523.25, 440, 392, 349.23, 293.66, 392, 440, 523.25, 587.33, 523.25, 440, 392];
     let index = 0;
     const playNote = () => {
       const now = ctx.currentTime;
@@ -157,7 +157,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       pluck(frequency, now, 0.022, 0.62);
       if (index % 4 === 0) pluck(frequency * 0.5, now + 0.035, 0.009, 0.9);
     };
-    playNote(); musicTimer.current = window.setInterval(playNote, 520);
+    playNote(); musicTimer.current = window.setInterval(playNote, 480);
     return () => { if (musicTimer.current) window.clearInterval(musicTimer.current); musicTimer.current = null; };
   }, [musicOn]);
 
