@@ -141,6 +141,20 @@ export function Building({ kind }: { kind: string }) {
     </g>
     <g fill="#e6a6ad"><circle cx="34" cy="82" r="1.2"/><circle cx="127" cy="82" r="1.2"/><circle cx="34" cy="111" r="1.2"/><circle cx="127" cy="111" r="1.2"/></g>
     <path d="M67 57H93" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".7"/>
+    {/* Architectural finish: cornice, pilasters, window reveals and a proper entrance canopy. */}
+    <path d="M14 55H146L151 60H9Z" fill="#fff8ec" stroke="#c6a98e" strokeWidth="1.2"/>
+    <path d="M24 59V126M136 59V126" stroke="#fffaf2" strokeWidth="4"/>
+    <path d="M48 59V126M112 59V126" stroke="#c6a88d" strokeWidth="2" opacity=".8"/>
+    <path d="M46 90H62M98 90H114" stroke="#fff" strokeWidth="2.5" strokeLinecap="round"/>
+    <path d="M62 100H98L104 106H56Z" fill="#fff4e5" stroke="#c4a487" strokeWidth="1.2"/>
+    <path d="M64 101L64 106M72 101V106M80 101V106M88 101V106M96 101V106" stroke="#d1b79e" strokeWidth="1"/>
+    <path d="M22 132H138" stroke="#fff8ed" strokeWidth="2.5" opacity=".9"/>
+    <g fill="#e8c99e" opacity=".95"><circle cx="18" cy="54" r="2"/><circle cx="142" cy="54" r="2"/><circle cx="18" cy="126" r="2"/><circle cx="142" cy="126" r="2"/></g>
+    <g fill="#fff8ed" stroke="#c7aa8d" strokeWidth="1">
+      <path d="M24 52H46V56H24Z"/><path d="M114 52H136V56H114Z"/>
+      <path d="M25 91H45V94H25Z"/><path d="M115 91H135V94H115Z"/>
+    </g>
+    <path d="M65 126Q80 117 95 126" fill="none" stroke="#f4d9b8" strokeWidth="2"/>
   </svg>;
 }
 
