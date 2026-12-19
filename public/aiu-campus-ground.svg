@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c6e7f4"/><stop offset=".42" stop-color="#eaf1dc"/><stop offset="1" stop-color="#b8d39f"/></linearGradient>
+ <linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#c5dda9"/><stop offset="1" stop-color="#a9ca91"/></linearGradient>
+ <pattern id="grass" width="42" height="36" patternUnits="userSpaceOnUse"><path d="M5 28l3-7m4 7l-1-5m22 9l3-8" stroke="#6f9d68" stroke-width="1.4" opacity=".22"/><circle cx="28" cy="8" r="1.4" fill="#fff" opacity=".24"/></pattern>
+ <pattern id="pavers" width="34" height="22" patternUnits="userSpaceOnUse"><path d="M0 0H34M0 0V22" stroke="#b9a88d" stroke-width="1" opacity=".35"/></pattern>
+ <g id="tree"><ellipse cx="0" cy="22" rx="24" ry="8" fill="#526d4b" opacity=".18"/><path d="M-3 12h6v17h-6z" fill="#916b4c"/><circle cy="-1" r="19" fill="#6eaa70"/><circle cx="-12" cy="5" r="12" fill="#88bd78"/><circle cx="12" cy="7" r="13" fill="#5d9b68"/><circle cx="-6" cy="-10" r="8" fill="#a5ce87"/><circle cx="8" cy="-7" r="9" fill="#91c37b"/><circle cx="-4" cy="-5" r="2" fill="#e9f1bf"/></g>
+ <g id="flowerbed"><ellipse cx="0" cy="0" rx="40" ry="13" fill="#789b63"/><circle cx="-25" cy="-3" r="4" fill="#f3c1d0"/><circle cx="-10" cy="3" r="4" fill="#fff0c3"/><circle cx="8" cy="-4" r="4" fill="#d6c2f3"/><circle cx="25" cy="2" r="4" fill="#f3c1d0"/><path d="M-25 0v7m15-4v7m18-9v9m17-7v7" stroke="#4c875a" stroke-width="2"/></g>
+</defs>
+<rect width="1200" height="820" fill="url(#sky)"/>
+<path d="M0 184L85 126l68 38 86-91 83 90 105-117 94 112 108-132 99 129 103-92 78 74 92-56 99 69v116H0Z" fill="#91b6a6" opacity=".62"/>
+<path d="M0 215l105-56 76 34 90-83 93 85 102-72 94 72 108-91 101 83 96-59 89 68 88-46 78 54v94H0Z" fill="#759f91" opacity=".55"/>
+<path d="M0 244Q210 220 400 248T800 245T1200 230V820H0Z" fill="url(#lawn)"/>
+<path d="M0 244Q210 220 400 248T800 245T1200 230V820H0Z" fill="url(#grass)"/>
+<!-- campus perimeter walk and internal pedestrian spine -->
+<path d="M-30 522C170 465 256 450 420 474S725 548 900 477 1110 398 1230 430" fill="none" stroke="#fff8e9" stroke-width="72" opacity=".92"/>
+<path d="M-30 522C170 465 256 450 420 474S725 548 900 477 1110 398 1230 430" fill="none" stroke="#d7c6a8" stroke-width="3" opacity=".55"/>
+<path d="M600 260C560 365 610 430 600 540S575 690 610 850" fill="none" stroke="#fff8e9" stroke-width="62"/>
+<path d="M600 260C560 365 610 430 600 540S575 690 610 850" fill="none" stroke="#d7c6a8" stroke-width="3" opacity=".55"/>
+<path d="M80 325C235 350 320 355 440 330S830 315 1120 340" fill="none" stroke="#fff8e9" stroke-width="40"/>
+<path d="M80 325C235 350 320 355 440 330S830 315 1120 340" fill="none" stroke="#d7c6a8" stroke-width="2" opacity=".5"/>
+<!-- plaza -->
+<ellipse cx="600" cy="430" rx="175" ry="102" fill="#e9d9bd" stroke="#fff9ee" stroke-width="10"/>
+<ellipse cx="600" cy="430" rx="146" ry="78" fill="#f3e8d4" stroke="#cdb894" stroke-width="2" stroke-dasharray="5 8"/>
+<ellipse cx="600" cy="430" rx="48" ry="28" fill="#c2d9bf" stroke="#fff" stroke-width="5"/>
+<path d="M580 430q20-25 40 0q-20 25-40 0" fill="#75a98a"/>
+<!-- lawn pockets -->
+<path d="M30 275Q130 248 230 275L250 400Q145 430 35 390Z" fill="#9dc68b" opacity=".55"/>
+<path d="M950 275Q1060 245 1170 275L1160 400Q1040 430 950 390Z" fill="#9dc68b" opacity=".55"/>
+<path d="M40 600Q170 570 300 620L280 760Q130 780 30 730Z" fill="#9fc88e" opacity=".55"/>
+<path d="M900 600Q1040 570 1170 620L1180 740Q1040 790 920 745Z" fill="#9fc88e" opacity=".55"/>
+<rect x="0" y="0" width="1200" height="820" fill="url(#pavers)" opacity=".12"/>
+<!-- trees and garden beds -->
+<use href="#tree" x="80" y="285"/><use href="#tree" x="150" y="430"/><use href="#tree" x="250" y="290"/><use href="#tree" x="340" y="390"/><use href="#tree" x="460" y="280"/><use href="#tree" x="740" y="280"/><use href="#tree" x="850" y="390"/><use href="#tree" x="960" y="285"/><use href="#tree" x="1110" y="390"/>
+<use href="#tree" x="95" y="675"/><use href="#tree" x="220" y="735"/><use href="#tree" x="360" y="640"/><use href="#tree" x="820" y="650"/><use href="#tree" x="970" y="740"/><use href="#tree" x="1110" y="650"/>
+<use href="#flowerbed" x="280" y="500"/><use href="#flowerbed" x="920" y="520"/><use href="#flowerbed" x="430" y="745"/><use href="#flowerbed" x="760" y="745"/>
+<!-- Kyrgyz-inspired ornamental wayfinding bands, abstract and decorative -->
+<g opacity=".38" fill="none" stroke="#b75e4e" stroke-width="4">
+ <path d="M18 18h1164v20H18zM18 782h1164v20H18z"/>
+ <path d="M34 28l12-10 12 10-12 10zM82 28l12-10 12 10-12 10zM130 28l12-10 12 10-12 10zM1058 28l12-10 12 10-12 10zM1106 28l12-10 12 10-12 10z"/>
+ <path d="M34 792l12-10 12 10-12 10zM82 792l12-10 12 10-12 10zM130 792l12-10 12 10-12 10zM1058 792l12-10 12 10-12 10zM1106 792l12-10 12 10-12 10z"/>
+</g>
+</svg>
