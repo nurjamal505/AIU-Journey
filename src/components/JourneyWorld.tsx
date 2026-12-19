@@ -123,17 +123,26 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     const ctx = audioRef.current ?? new AudioContextClass();
     audioRef.current = ctx;
     if (ctx.state === "suspended") void ctx.resume();
-    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880, 698.46];
+    const chords = [
+      [523.25,659.25,783.99], [440,554.37,659.25],
+      [392,493.88,587.33], [440,554.37,698.46]
+    ];
     let index = 0;
     const playNote = () => {
-      const osc = ctx.createOscillator(); const gain = ctx.createGain();
-      osc.type = "sine"; osc.frequency.value = notes[index++ % notes.length];
-      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.018, ctx.currentTime + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.48);
-      osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.5);
+      const now = ctx.currentTime;
+      const chord = chords[index++ % chords.length];
+      chord.forEach((frequency, voice) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = voice === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(frequency, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(voice === 0 ? 0.009 : 0.004, now + 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 1.5);
+      });
     };
-    playNote(); musicTimer.current = window.setInterval(playNote, 620);
+    playNote(); musicTimer.current = window.setInterval(playNote, 1450);
     return () => { if (musicTimer.current) window.clearInterval(musicTimer.current); musicTimer.current = null; };
   }, [musicOn]);
 
