@@ -64,6 +64,13 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
         <path d="M27 62Q22 32 43 20Q66 8 85 25Q97 36 93 62Q86 49 77 48L71 37L62 49L54 34L46 49Q35 47 27 62Z" fill={`url(#${hair})`} stroke={INK} strokeWidth="1.6" strokeLinejoin="round"/>
         <path d="M39 32Q50 20 63 23" fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="2.4" strokeLinecap="round"/>
       </>}
+      {girl && <g className="cb-glasses" fill="none" stroke="#302a35" strokeWidth="2.1">
+        <rect x="35.5" y="62.5" width="19.5" height="15.5" rx="5.5"/>
+        <rect x="65" y="62.5" width="19.5" height="15.5" rx="5.5"/>
+        <path d="M55 68Q60 65 65 68M35 67L31 65M84.5 67L89 65" strokeLinecap="round"/>
+        <path d="M39 65.5L43 64" stroke="#fff" strokeWidth="1" opacity=".8"/>
+        <path d="M69 65.5L73 64" stroke="#fff" strokeWidth="1" opacity=".8"/>
+      </g>}
       {girl && <g className="cb-student-details">
         <path d="M34 111Q60 119 86 111" fill="none" stroke="#fff" strokeWidth="2" opacity=".5"/>
         <path d="M46 117L60 128L74 117" fill="none" stroke={L.accent} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/><path d="M60 128L60 140" stroke="#fff" strokeWidth="1.2" opacity=".65"/><path d="M52 151L48 162M68 151L72 162" stroke="#fff" strokeWidth="1.2" opacity=".42"/>
