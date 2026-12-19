@@ -296,6 +296,13 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       return;
     }
     const point = { x: clamp((mapX / bounds.width) * 100, 5, 95), y: clamp((mapY / bounds.height) * 100, 18, 93) };
+    if (isBlocked(point)) {
+      const nearbyPlace = campusPlaces.find(item => Math.hypot((item.x - point.x) * 1.08, (item.y - point.y) * 0.82) < (item.id === "main" ? 16 : 10));
+      if (nearbyPlace) {
+        setActivePlace(nearbyPlace); setToast(nearbyPlace.note); setSparkle(value => value + 1); playSound("discover");
+      } else setToast("That spot is occupied. Choose an open path ♡");
+      return;
+    }
     setPosition(point); setWalking(true);
     window.setTimeout(() => setWalking(false), 300);
     const cat = friends.find(item => Math.hypot(item.x - point.x, item.y - point.y) < 10);
