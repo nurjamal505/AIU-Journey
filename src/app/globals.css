@@ -1642,3 +1642,21 @@
 .world-story-art.room-volunteer-club{background:linear-gradient(180deg,#d9e9d3 0 17%,#f4f0dc 17% 66%,#8fae82 66% 100%)!important}
 .cb-kyrgyz-trim{opacity:.95}
 @media(prefers-reduced-motion:reduce){.campus-prop svg,.world-player,.player-sprite{animation:none!important;transition:none!important}}
+
+/* Replace the empty flat backdrop with an original illustrated campus ground asset. */
+.world-camera .anime-campus-backdrop{
+ background:#b9d69f url('/aiu-campus-ground.svg') center center / 100% 100% no-repeat!important;
+}
+.world-camera .anime-campus-backdrop:before,.world-camera .anime-campus-backdrop:after{display:none!important}
+.world-camera .anime-campus-path{display:none!important}
+.world-camera .anime-campus-title{display:flex!important}
+.world-camera .anime-campus-title .campus-seal{width:30px;height:30px;flex:0 0 30px}
+.world-camera .anime-campus-title .campus-seal svg{width:100%;height:100%}
+.world-camera .campus-building{filter:drop-shadow(0 5px 4px #405a4930)}
+.world-camera .campus-building:hover{filter:drop-shadow(0 7px 5px #405a4940)}
+.world-camera .world-cat-friend,.world-camera .world-player{filter:none}
+.world-camera .world-player .player-sprite{filter:drop-shadow(0 5px 4px #51415d32)}
+@media(max-width:700px){
+ .world-camera .anime-campus-title{font-size:7px;gap:5px;padding:5px 8px}
+ .world-camera .anime-campus-title small{font-size:6px}
+}
