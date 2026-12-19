@@ -4,6 +4,7 @@ import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
 import { Award, BookOpen, Camera, ChevronRight, Compass, GraduationCap, Heart, Home, Map, MapPin, Menu, Music2, Settings, Sparkles, Star, Trophy, X } from "lucide-react";
 import { campusPlaces, memories, students } from "@/data/demo";
 import JourneyWorld from "@/components/JourneyWorld";
+import ShowcaseKiosk from "@/components/ShowcaseKiosk";
 
 type Section = "journey" | "campus" | "achievements" | "grades" | "memories" | "profile" | "settings";
 
@@ -21,6 +22,7 @@ export default function Dashboard() {
   const student = students[0];
   const [enteredId, setEnteredId] = useState("");
   const [unlocked, setUnlocked] = useState(false);
+  const [showKiosk, setShowKiosk] = useState(false);
   const [section, setSection] = useState<Section>("journey");
   const [selectedPlace, setSelectedPlace] = useState(campusPlaces[0]);
   const [selectedMilestone, setSelectedMilestone] = useState(student.milestones[0]);
@@ -70,6 +72,8 @@ export default function Dashboard() {
     setStickers((current) => current.includes(sticker) ? current.filter((item) => item !== sticker) : [...current, sticker]);
   }
 
+  if (showKiosk) return <ShowcaseKiosk onExit={() => setShowKiosk(false)} />;
+
   if (!unlocked) {
     return (
       <main className="welcome-screen">
@@ -86,7 +90,8 @@ export default function Dashboard() {
             <button type="submit">Start my journey <ChevronRight size={18} /></button>
             {message && <p className="form-error" role="alert">{message}</p>}
           </form>
-          <div className="demo-hint">Demo prototype · Try ID 230142008</div>
+          <button type="button" className="public-showcase-entry" onClick={() => setShowKiosk(true)}><Sparkles size={16}/> Explore the public student showcase <ChevronRight size={16}/></button>
+          <div className="demo-hint">Demo prototype · Sample student profile</div>
         </div>
         <div className="welcome-footer">Made with ♡ for your AIU days</div>
       </main>
