@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Award, ChevronLeft, ChevronRight, GraduationCap, Pause, Play, Sparkles, Trophy, X } from "lucide-react";
 import { students } from "@/data/demo";
+import { ChibiSvg } from "@/components/Chibi";
 
 export default function ShowcaseKiosk({ onExit }: { onExit: () => void }) {
   const student = students[0];
@@ -59,7 +60,7 @@ export default function ShowcaseKiosk({ onExit }: { onExit: () => void }) {
         <div className="kiosk-visual" aria-hidden="true">
           <div className="kiosk-sun">☀</div><div className="kiosk-mountain mountain-a"/><div className="kiosk-mountain mountain-b"/>
           <div className="kiosk-path"/>
-          <div className="kiosk-figure">👩🏻‍🎓</div>
+          <div className="kiosk-figure"><ChibiSvg style="girl"/></div>
           <span className="kiosk-sticker sticker-one">✦</span><span className="kiosk-sticker sticker-two">♡</span>
           <div className="kiosk-seal">БИЛИМ<br/><small>KNOWLEDGE</small></div>
         </div>
@@ -73,8 +74,8 @@ export default function ShowcaseKiosk({ onExit }: { onExit: () => void }) {
         </div>
         <div className="kiosk-detail">
           <div className="kiosk-detail-icon">{["🎓","📚","🎮","✈️","🚀"][active] ?? "✦"}</div>
-          <div className="kiosk-detail-copy"><small>CHAPTER {String(active + 1).padStart(2,"0")} · {current.date}</small><h3>{current.title}</h3><p>{current.detail}</p></div>
-          <div className="kiosk-outcome"><b>WHAT THIS CHAPTER BUILT</b><span>{active === 0 ? "A new beginning · curiosity · courage" : active === 1 ? "Learning habits · academic foundations · independence" : active === 2 ? "Creative teamwork · game design · prototyping" : active === 3 ? "Adaptability · global perspective · confidence" : "Portfolio · professional direction · future goals"}</span></div>
+          <div className="kiosk-detail-copy"><small>CHAPTER {String(active + 1).padStart(2,"0")} · {current.date}{current.status === "locked" ? " · FUTURE GOAL" : ""}</small><h3>{current.title}</h3><p>{current.detail}</p></div>
+          <div className="kiosk-outcome"><b>WHAT THIS CHAPTER BUILT</b><span>{active === 0 ? "A new beginning · curiosity · courage" : active === 1 ? "Learning habits · academic foundations · independence" : active === 2 ? "Creative teamwork · game design · prototyping" : active === 3 ? "Adaptability · global perspective · confidence" : active === 4 ? "Portfolio · professional direction · future goals" : "Degree completion · final portfolio · next step"}</span></div>
         </div>
         <div className="kiosk-progress"><span style={{width: progress + "%"}}/></div>
       </section>
