@@ -729,3 +729,94 @@
 .world-camera .anime-campus-title{display:none!important}
 .world-camera .world-player,.world-camera .world-player .player-sprite,.world-camera .world-player .cb-wrap{opacity:1!important;visibility:visible}
 .world-camera .world-player{z-index:40}
+
+
+/* === Soft anime-RPG art direction: balanced avatar, polished companions and rooms === */
+.world-camera .world-player{z-index:35!important}
+.world-camera .world-player .player-sprite{
+  width:clamp(56px,5.7cqw,78px)!important;
+  height:clamp(92px,10cqw,122px)!important;
+  filter:drop-shadow(0 5px 5px #49394a30)!important;
+}
+.world-camera .world-player .cb-wrap{width:100%!important;height:100%!important}
+.world-camera .world-player .cb{width:100%!important;height:100%!important}
+.world-camera .world-player .player-shadow{width:34px;height:9px;bottom:9px;filter:blur(3px)}
+.world-camera .world-player>b{font-size:9px;padding:3px 8px;background:#fffaf0ed;color:#66536d;box-shadow:0 2px 8px #55445a18}
+.world-camera .world-player>small{font-size:6px;padding:2px 6px;letter-spacing:1px}
+.world-camera .world-cat-friend{
+  min-width:74px!important;
+  padding:2px 5px 4px!important;
+  gap:0!important;
+  border:1px solid #fffaf0!important;
+  border-radius:17px!important;
+  background:linear-gradient(155deg,#fffdf8f2,#f8eee7ed)!important;
+  box-shadow:0 3px 0 #d9c8b7,0 6px 13px #51415f1c!important;
+}
+.world-camera .world-cat-friend .ky-cat-svg{width:clamp(58px,5.4cqw,72px)!important;filter:drop-shadow(0 2px 2px #55485c20)!important}
+.world-camera .world-cat-friend b{font-size:8px!important;color:#66536d!important}
+.world-camera .world-cat-friend small{font-size:6px!important;letter-spacing:.55px!important}
+.world-camera .world-cat-friend:hover{transform:translate(-50%,-54%) scale(1.045)!important}
+.world-camera .campus-building{
+  width:clamp(72px,7.2cqw,108px)!important;
+  filter:drop-shadow(0 5px 5px #455b4925)!important;
+}
+.world-camera .campus-building.campus-main-building{width:clamp(170px,16.5cqw,218px)!important;z-index:12!important}
+.world-camera .campus-building .bld-svg{filter:drop-shadow(0 2px 2px #fff9) drop-shadow(0 5px 5px #43546b20)!important}
+.world-camera .campus-building .bld-label{
+  border:1px solid #f4e8dc!important;
+  background:linear-gradient(180deg,#fffdf8f7,#f8f0e8f4)!important;
+  color:#5e596b!important;
+  box-shadow:0 3px 9px #46546b17!important;
+  font-weight:750!important;
+}
+.world-camera .campus-building.campus-main-building .bld-label{background:#fffaf0f5!important;color:#765044!important}
+.world-camera .anime-campus-backdrop{filter:saturate(.94) contrast(1.01) brightness(1.015)!important}
+.world-camera .world-scene:after{
+  content:"";position:absolute;inset:0;z-index:22;pointer-events:none;
+  background:linear-gradient(180deg,#fff4e508 0%,transparent 20% 82%,#54745a0b 100%),
+    radial-gradient(ellipse at 50% 48%,transparent 54%,#536d5a0c 100%);
+}
+.world-camera .world-floating{color:#fff9e9;text-shadow:0 1px 5px #bd94d566;opacity:.58!important}
+.world-camera .music-toggle{font-family:Georgia,serif;font-size:21px!important;color:#9a78a7!important;background:linear-gradient(145deg,#fffaf5,#f4eafa)!important;border-color:#eadcf1!important}
+.world-camera .music-toggle[aria-label="Pause music"]{color:#c47d9b!important;box-shadow:0 0 0 3px #efd8e766,0 3px 12px #b77e9b22}
+
+/* Room interiors: warm light, depth, restrained pastel palette */
+.room-scene{
+  background-color:#f5e9dc!important;
+  filter:saturate(.94);
+}
+.room-scene:before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,#fff8ec33 0%,transparent 24% 75%,#664b3c14 100%);
+}
+.room-scene .room-window{border:7px solid #fff8ed!important;box-shadow:0 4px 12px #53657b24,inset 0 0 0 1px #ffffff88!important;border-radius:7px!important}
+.room-scene .room-bookshelf{border:5px solid #8b604b!important;box-shadow:4px 5px 0 #69493622!important}
+.room-scene .room-desk{border:2px solid #a97659!important;box-shadow:0 8px 16px #61453225!important;border-radius:7px!important}
+.room-scene .room-poster{border:5px solid #fffaf0!important;box-shadow:0 5px 13px #56465b20!important;border-radius:5px!important}
+.room-scene .room-rug{filter:saturate(.8);opacity:.86}
+.room-scene .room-theme-props span{
+  border:1px solid #fff!important;border-radius:16px!important;
+  box-shadow:0 5px 15px #55445a1c!important;
+  backdrop-filter:blur(8px);
+}
+.room-scene.room-main{background:linear-gradient(180deg,#c4e6f0 0 12%,#f7ead8 12% 72%,#b78b6b 72% 76%,#87604b 76%)!important}
+.room-scene.room-main .room-theme-props span{background:#fff8edeb!important;color:#96644e!important}
+.room-scene.room-faculty{background:linear-gradient(180deg,#b9d9eb 0 12%,#e9edf3 12% 72%,#9d8e83 72% 76%,#665b65 76%)!important}
+.room-scene.room-library{background:linear-gradient(180deg,#b8d9e8 0 12%,#f1e3c9 12% 72%,#a97d59 72% 76%,#76513b 76%)!important}
+.room-scene.room-gamelab{background:linear-gradient(180deg,#333653 0 12%,#45466b 12% 72%,#282940 72% 76%,#191a2b 76%)!important}
+.room-scene.room-garden{background:linear-gradient(180deg,#a8d9ed 0 12%,#edf2d9 12% 72%,#91bd7d 72% 76%,#5c8d5a 76%)!important}
+.room-scene.room-auditorium{background:linear-gradient(180deg,#b7d7e8 0 12%,#f0e4ed 12% 72%,#a66d88 72% 76%,#70465e 76%)!important}
+.room-scene.room-arts{background:linear-gradient(180deg,#b9dceb 0 12%,#fff0dc 12% 72%,#c68f6e 72% 76%,#91644e 76%)!important}
+.room-scene.room-sports{background:linear-gradient(180deg,#b5dff0 0 12%,#e9f2df 12% 72%,#8cbd83 72% 76%,#57875e 76%)!important}
+.room-scene.room-international{background:linear-gradient(180deg,#b4dced 0 12%,#eaf4f5 12% 72%,#91b9c2 72% 76%,#557b84 76%)!important}
+.room-scene.room-residence{background:linear-gradient(180deg,#c2e0ef 0 12%,#f8e9e8 12% 72%,#c38f8b 72% 76%,#8e6267 76%)!important}
+@media(max-width:700px){
+ .world-camera .world-player .player-sprite{width:54px!important;height:88px!important}
+ .world-camera .world-cat-friend{min-width:64px!important}
+ .world-camera .world-cat-friend .ky-cat-svg{width:54px!important}
+ .world-camera .campus-building{width:clamp(62px,12cqw,88px)!important}
+ .world-camera .campus-building.campus-main-building{width:clamp(140px,25cqw,180px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .world-camera .world-player .player-sprite,.world-camera .world-cat-friend .ky-cat-svg{animation:none!important}
+}
