@@ -154,10 +154,14 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
         osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
         osc.start(start); osc.stop(start + decay + 0.02);
       };
-      pluck(frequency, now, 0.022, 0.62);
-      if (index % 4 === 0) pluck(frequency * 0.5, now + 0.035, 0.009, 0.9);
+      pluck(frequency, now, 0.020, 0.72);
+      // A quiet octave and fifth add the rounded, plucked-string colour of a
+      // komuz-inspired original motif without using a sampled recording.
+      pluck(frequency * 2, now + 0.012, 0.0028, 0.34);
+      if (index % 4 === 0) pluck(frequency * 0.5, now + 0.04, 0.008, 1.05);
+      if (index % 8 === 1) pluck(frequency * 1.5, now + 0.055, 0.0045, 0.58);
     };
-    playNote(); musicTimer.current = window.setInterval(playNote, 480);
+    playNote(); musicTimer.current = window.setInterval(playNote, 520);
     return () => { if (musicTimer.current) window.clearInterval(musicTimer.current); musicTimer.current = null; };
   }, [musicOn]);
 
