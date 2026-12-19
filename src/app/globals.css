@@ -587,3 +587,12 @@
 .world-camera .campus-plaza svg{filter:none}
 .world-camera .campus-plaza .fx-ripple,.world-camera .campus-plaza .fx-drop{display:none}
 .world-camera .anime-campus-backdrop:after{background:linear-gradient(180deg,#ffffff04 0%,transparent 70%,#426f5a08 100%)}
+
+
+/* Remove the artificial central bloom that washes out the plaza and avatar */
+.world-scene:after{background:linear-gradient(180deg,#ffffff08,transparent 58%)!important}
+.world-camera .anime-campus-backdrop:before{background:linear-gradient(90deg,#a9d09b18,#fff0 18% 82%,#a9d09b18)!important}
+.world-camera .anime-campus-backdrop:after{background:linear-gradient(180deg,#ffffff04 0%,transparent 76%,#426f5a08 100%)!important}
+.world-camera .campus-plaza{background:transparent;border-color:#fff8eb}
+.world-camera .world-player{filter:drop-shadow(0 4px 5px #55456335)}
+.world-camera .world-player .cb-redrawn{filter:drop-shadow(0 5px 4px #40364a35)}
