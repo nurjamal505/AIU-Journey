@@ -623,3 +623,13 @@
 .room-canteen-summer .room-desk:after{content:"🍓  🧋  🍰";position:absolute;left:12%;top:-55%;font-size:clamp(18px,2vw,28px)}
 @media(max-width:700px){.world-camera .campus-building{width:clamp(58px,13cqw,86px)}.world-camera .campus-building.campus-main-building{width:clamp(118px,27cqw,168px)}.world-camera .campus-building .bld-label{max-width:84px;font-size:7px}.world-camera .campus-building.campus-main-building .bld-label{max-width:130px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.world-camera .world-player.walking .player-sprite,.world-camera .world-player.walking .cb-bob{animation:none!important}}
+
+/* Cat companions: subtle idle life without distracting from navigation */
+.world-camera .world-cat-friend{animation:campus-cat-idle 2.8s ease-in-out infinite}
+.world-camera .world-cat-friend:nth-of-type(2n){animation-delay:-1.2s}
+.world-camera .world-cat-friend .ky-cat-svg{transform-origin:50% 92%}
+.world-camera .world-cat-friend:hover .ky-cat-svg{animation:campus-cat-greet .42s ease-in-out 2}
+.world-camera .world-cat-friend .cat-tail{transform-box:fill-box}
+@keyframes campus-cat-idle{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes campus-cat-greet{0%,100%{rotate:0deg}30%{rotate:-5deg}70%{rotate:5deg}}
+@media(prefers-reduced-motion:reduce){.world-camera .world-cat-friend{animation:none!important}.world-camera .world-cat-friend:hover .ky-cat-svg{animation:none!important}}
