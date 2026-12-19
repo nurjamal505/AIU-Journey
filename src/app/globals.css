@@ -1580,3 +1580,38 @@
  .anime-campus-path{left:-8%;right:-8%;top:45%;height:28%;border-width:15px}
  .world-map-label{font-size:7px}
 }
+
+
+/* Interior art direction: layered furniture, warm light, Kyrgyz textile accents. */
+.world-story-art{position:relative;overflow:hidden;isolation:isolate}
+.world-story-art:before{content:"";position:absolute;left:0;right:0;top:0;height:17%;background:linear-gradient(180deg,#fff8e8,#f4e8d6);border-bottom:5px solid #c99b6d;box-shadow:0 5px 14px #58433318}
+.world-story-art:after{content:"";position:absolute;left:7%;right:7%;bottom:7%;height:15%;border-radius:50%;background:repeating-linear-gradient(90deg,#a94e42 0 8px,#f0d5a5 8px 16px,#4f7b69 16px 24px,#f0d5a5 24px 32px);opacity:.12;filter:blur(.2px);pointer-events:none}
+.room-ceiling-light{position:absolute;z-index:2;top:4%;left:50%;color:#e6b65e;text-shadow:0 0 18px #ffe6a4;font-size:clamp(20px,3vw,38px);animation:room-light-glow 4s ease-in-out infinite}
+@keyframes room-light-glow{0%,100%{filter:drop-shadow(0 0 3px #f7d88a);opacity:.8}50%{filter:drop-shadow(0 0 12px #f7d88a);opacity:1}}
+.room-window{border:7px solid #fff8ec;box-shadow:0 0 0 2px #b68a63,0 8px 18px #394b4430}
+.room-poster{background:linear-gradient(145deg,#fff9e9,#f2dfc4);border:2px solid #fff;box-shadow:0 6px 12px #5c4c3d25;color:#5c5145}
+.room-poster span{color:#b85e4e;letter-spacing:3px}
+.room-bookshelf{border:5px solid #9a6549;background:linear-gradient(90deg,#81533d,#b57c55);box-shadow:0 9px 15px #4d3a2d35}
+.room-bookshelf i{filter:drop-shadow(1px 2px 1px #48382c40)}
+.room-desk{background:linear-gradient(180deg,#c58e5c,#86563d);border:2px solid #754b39;box-shadow:0 10px 15px #4b392b38}
+.room-monitor{background:linear-gradient(145deg,#233e50,#172b3b);border:5px solid #e8d8b9;box-shadow:0 0 18px #75b8c65c}
+.room-monitor span{color:#f4d17d}
+.room-keyboard{color:#f5e7cb}
+.room-mug{filter:drop-shadow(0 3px 2px #4d392d40)}
+.room-rug{background:repeating-linear-gradient(90deg,#9f4f45 0 10px,#e8c88e 10px 18px,#3d7868 18px 26px,#e8c88e 26px 34px);border:5px solid #f5e2bf;box-shadow:0 5px 12px #59433324}
+.room-door{background:linear-gradient(90deg,#986a4e,#c39168);border:4px solid #f4e1c6;box-shadow:inset 0 0 0 2px #82563f,0 7px 14px #49372b30}
+.room-door span{background:#fff4dc;color:#79523c;border-radius:6px;padding:3px 7px}
+.room-plant{filter:drop-shadow(0 5px 4px #425b3d35)}
+.room-theme-props{filter:drop-shadow(0 3px 2px #51423830)}
+.room-theme-props span{display:inline-block;padding:8px 12px;border-radius:16px;background:#fffaf0d9;border:1px solid #ead6b8}
+.room-character .cb-wrap{filter:drop-shadow(0 7px 5px #45384935)}
+.room-entry-label{background:#fff9efed;border:1px solid #e8d5b8;box-shadow:0 5px 14px #55433320}
+.room-entry-label b{color:#385b60}
+.world-story-copy{background:linear-gradient(180deg,#fffdf8,#f7f0e5)}
+.world-story-actions button{background:linear-gradient(135deg,#527e70,#315d59);color:#fff;border:0;box-shadow:0 5px 14px #315d592b}
+.world-story-close{background:#fff8ec;color:#775b48;border:1px solid #ead8bf}
+@media(max-width:700px){
+ .room-poster{font-size:8px}
+ .room-theme-props span{padding:5px 7px}
+ .world-story-card{max-height:92vh;overflow:auto}
+}
