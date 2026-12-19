@@ -1401,3 +1401,26 @@
 }
 .world-story-art.room-scene .room-character{filter:drop-shadow(0 7px 5px #45394b2a)}
 .world-story-art.room-scene .room-theme-props{filter:drop-shadow(0 3px 2px #54443720)}
+
+
+/* Student-life destinations: each club hub gets a distinct room mood and recognizable props. */
+.room-club-academic{background:linear-gradient(145deg,#e6f0ed,#f8f0df)!important}
+.room-club-academic .room-theme-props{color:#547b8c}
+.room-club-culture{background:linear-gradient(145deg,#f2dce7,#f9ecd9)!important}
+.room-club-culture .room-theme-props{color:#a75f82}
+.room-club-sports{background:linear-gradient(145deg,#dcebdc,#f3eddb)!important}
+.room-club-sports .room-theme-props{color:#58866a}
+.room-student-council{background:linear-gradient(145deg,#e5e8f3,#f8e9e0)!important}
+.room-student-council .room-theme-props{color:#64769b}
+.room-extracurricular{background:linear-gradient(145deg,#f5e1cf,#f9efdf)!important}
+.room-extracurricular .room-theme-props{color:#b77a53}
+.room-media-club{background:linear-gradient(145deg,#e3e6ef,#f4e3e7)!important}
+.room-media-club .room-theme-props{color:#796d9e}
+.room-robotics-lab{background:linear-gradient(145deg,#d9e9ed,#e7e7f4)!important}
+.room-robotics-lab .room-theme-props{color:#527c91}
+.room-volunteer-club{background:linear-gradient(145deg,#deebdc,#f7f0df)!important}
+.room-volunteer-club .room-theme-props{color:#63845d}
+.room-club-academic .room-poster,.room-robotics-lab .room-poster{background:linear-gradient(145deg,#eaf7f7,#d5e9eb)!important}
+.room-club-culture .room-poster,.room-media-club .room-poster{background:linear-gradient(145deg,#fff0f4,#f1dce8)!important}
+.room-club-sports .room-poster,.room-volunteer-club .room-poster{background:linear-gradient(145deg,#f3f8e9,#dcebd8)!important}
+.room-student-council .room-poster,.room-extracurricular .room-poster{background:linear-gradient(145deg,#fff5e9,#eadcf0)!important}
