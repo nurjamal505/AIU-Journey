@@ -19,33 +19,44 @@ const friends: CatFriend[] = [
 ];
 
 function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
-  const blue = outfit === "blue chapan";
-  const red = outfit === "red velvet vest";
-  const stripe = pattern === "ginger-tabby" ? "#9e572f" : pattern === "silver-tabby" ? "#454c55" : "#c2b7a5";
+  const blue = outfit === "blue chapan", red = outfit === "red velvet vest";
+  const stripe = pattern === "ginger-tabby" ? "#a85b32" : pattern === "silver-tabby" ? "#59616b" : "#c6b7a5";
   const patch = pattern === "calico" || pattern === "tuxedo";
-  return <svg viewBox="0 0 112 132" role="img" aria-label={"Campus cat wearing " + outfit} className="ky-cat-svg">
-    <ellipse cx="56" cy="124" rx="31" ry="5" fill="#51415f" opacity=".18"/>
-    <path className="cat-tail" d="M77 98Q104 103 101 82Q99 68 89 75" fill="none" stroke={fur} strokeWidth="10" strokeLinecap="round"/>
-    <path d="M77 98Q104 103 101 82Q99 68 89 75" fill="none" stroke={stripe} strokeWidth="2.5" strokeLinecap="round" strokeDasharray={pattern === "solid" ? "0" : "5 8"}/>
-    <ellipse cx="56" cy="93" rx="29" ry="27" fill={fur} stroke="#65566a" strokeWidth="2.5"/>
-    {patch && <path d="M31 78Q37 65 51 72L48 91L32 96Z" fill="#292633"/>}
-    <path d="M39 108Q34 115 39 120Q45 123 49 117L49 108M64 108L64 117Q69 123 75 119Q78 114 72 108" fill={fur} stroke="#65566a" strokeWidth="2"/>
-    <ellipse cx="56" cy="58" rx="35" ry="34" fill={fur} stroke="#65566a" strokeWidth="2.7"/>
-    <path d="M26 43L22 13Q22 6 29 12L45 28M86 43L90 13Q90 6 83 12L67 28" fill={fur} stroke="#65566a" strokeWidth="2.7" strokeLinejoin="round"/>
-    <path d="M29 20L31 34M83 20L81 34" stroke="#d98e9c" strokeWidth="5" strokeLinecap="round"/>
-    {pattern !== "solid" && <g fill="none" stroke={stripe} strokeWidth="3.5" strokeLinecap="round" opacity=".9"><path d="M37 30Q44 39 39 47M51 24Q57 34 53 43M67 25Q63 35 69 44M80 34Q72 41 78 49"/>{pattern === "ginger-tabby" && <path d="M29 54Q37 58 35 66M77 55Q70 61 76 68"/>}</g>}
-    <path d="M38 57Q44 51 49 57M64 57Q69 51 75 57" fill="none" stroke="#3d3547" strokeWidth="3" strokeLinecap="round"/>
-    <ellipse cx="44" cy="59" rx="3.2" ry="5" fill="#6c9c78"/><ellipse cx="68" cy="59" rx="3.2" ry="5" fill="#6c9c78"/>
-    <circle cx="45" cy="57" r="1.2" fill="#fff"/><circle cx="69" cy="57" r="1.2" fill="#fff"/>
-    <path d="M53 68Q56 72 59 68L56 65Z" fill="#d987a0"/><path d="M56 71Q52 77 47 73M56 71Q60 77 65 73" fill="none" stroke="#65566a" strokeWidth="1.8" strokeLinecap="round"/>
-    <path d="M36 70L18 67M36 75L17 78M76 70L94 67M76 75L95 78" stroke="#8c7a80" strokeWidth="1.4" strokeLinecap="round"/>
-    <ellipse cx="34" cy="70" rx="5" ry="3" fill="#f2a2b7" opacity=".55"/><ellipse cx="78" cy="70" rx="5" ry="3" fill="#f2a2b7" opacity=".55"/>
-    <path d="M31 86Q34 77 45 78L67 78Q78 77 81 87L77 111Q56 119 35 111Z" fill={blue ? "#3475a8" : red ? "#a83e52" : "#eee1c9"} stroke="#65566a" strokeWidth="2.5"/>
-    <path d="M45 79L56 94L67 79" fill="#fff4e8" stroke="#65566a" strokeWidth="1.8"/>
-    <path d="M56 94V112M39 98H73M38 105H74" stroke={blue ? "#f4d47b" : "#e8c77e"} strokeWidth="2.3" strokeDasharray="3 3"/>
-    <path d="M28 91Q18 94 23 105Q27 110 34 105M84 91Q94 94 89 105Q85 110 78 105" fill={fur} stroke="#65566a" strokeWidth="2.5"/>
-    <path d="M25 103Q29 107 34 103M78 103Q83 107 87 103" stroke="#fff" strokeWidth="2" strokeLinecap="round"/>
-    {blue ? <g><path d="M33 29L56 5L79 29L72 37H40Z" fill="#fff" stroke="#526f91" strokeWidth="2.5"/><path d="M42 27L56 12L70 27" fill="none" stroke="#d8b15b" strokeWidth="2.5"/><path d="M41 34H71" stroke="#d8b15b" strokeWidth="2.5"/></g> : <g><path d="M32 31L56 6L80 31L73 39H39Z" fill={red ? "#b84759" : "#fff8e9"} stroke="#8b7780" strokeWidth="2.5"/><path d="M42 28L56 13L70 28" fill="none" stroke="#d8b15b" strokeWidth="2.5"/><path d="M42 36H70" stroke="#d8b15b" strokeWidth="2.5"/></g>}
+  return <svg viewBox="0 0 150 164" role="img" aria-label={"Campus cat wearing " + outfit} className="ky-cat-svg">
+    <defs>
+      <linearGradient id="catFur" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".55" stopColor={fur}/><stop offset="1" stopColor="#b8a9a0"/></linearGradient>
+      <linearGradient id="catCloth" x1="0" y1="0" x2="0" y2="1"><stop stopColor={blue?"#75b6df":red?"#df7885":"#fff1d8"}/><stop offset="1" stopColor={blue?"#285f91":red?"#94394e":"#d4b88d"}/></linearGradient>
+      <radialGradient id="catEye"><stop stopColor="#a9e5b1"/><stop offset=".7" stopColor="#4b9477"/><stop offset="1" stopColor="#254b45"/></radialGradient>
+    </defs>
+    <ellipse cx="75" cy="153" rx="39" ry="7" fill="#4a3a56" opacity=".16"/>
+    <path className="cat-tail" d="M100 119Q139 132 137 99Q137 81 120 84" fill="none" stroke={fur} strokeWidth="15" strokeLinecap="round"/>
+    <path d="M100 119Q139 132 137 99Q137 81 120 84" fill="none" stroke={stripe} strokeWidth="3" strokeLinecap="round" strokeDasharray={pattern==="solid"?"0":"5 9"}/>
+    <ellipse cx="75" cy="119" rx="36" ry="30" fill="url(#catFur)" stroke="#75616a" strokeWidth="2"/>
+    {patch && <path d="M43 99Q51 87 65 97L62 123L43 127Z" fill="#38323a"/>}
+    <path d="M51 135Q44 144 51 149Q59 153 64 143L64 133M86 133L86 144Q91 153 100 148Q105 142 97 134" fill={fur} stroke="#75616a" strokeWidth="2"/>
+    <path d="M43 116Q36 106 42 98M106 116Q113 106 107 98" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".6"/>
+    <path d="M44 53L34 13Q32 5 42 11L66 34Q75 29 84 34L108 11Q118 5 116 15L106 55Z" fill="url(#catFur)" stroke="#75616a" strokeWidth="2.8" strokeLinejoin="round"/>
+    <path d="M43 22L52 42M107 22L98 42" stroke="#eaa0aa" strokeWidth="7" strokeLinecap="round"/>
+    <ellipse cx="75" cy="67" rx="45" ry="43" fill="url(#catFur)" stroke="#75616a" strokeWidth="2.8"/>
+    {patch && <path d="M36 47Q40 26 61 31L64 63Q50 76 38 65Z" fill="#37313b"/>}
+    {pattern!=="solid" && <g fill="none" stroke={stripe} strokeWidth="4" strokeLinecap="round" opacity=".85"><path d="M52 30Q60 40 54 49M72 25Q78 38 73 47M93 30Q86 41 94 50"/>{pattern==="ginger-tabby"&&<path d="M34 73Q45 75 45 85M115 72Q104 76 105 85"/>}</g>}
+    <path d="M47 58Q58 48 67 59M83 59Q92 48 103 58" fill="none" stroke="#4c3d4b" strokeWidth="3.5" strokeLinecap="round"/>
+    <ellipse cx="58" cy="66" rx="8" ry="11" fill="#fff"/><ellipse cx="92" cy="66" rx="8" ry="11" fill="#fff"/>
+    <ellipse cx="59" cy="68" rx="5.2" ry="8" fill="url(#catEye)"/><ellipse cx="91" cy="68" rx="5.2" ry="8" fill="url(#catEye)"/>
+    <ellipse cx="60" cy="69" rx="2" ry="5.5" fill="#182b2a"/><ellipse cx="90" cy="69" rx="2" ry="5.5" fill="#182b2a"/>
+    <circle cx="56" cy="62" r="2.7" fill="#fff"/><circle cx="88" cy="62" r="2.7" fill="#fff"/>
+    <path d="M69 83Q75 89 81 83L75 78Z" fill="#e98ea4"/><path d="M75 87Q68 95 61 89M75 87Q82 95 89 89" fill="none" stroke="#75616a" strokeWidth="2" strokeLinecap="round"/>
+    <path d="M51 84L24 80M50 91L22 94M99 84L126 80M100 91L128 94" stroke="#9b858c" strokeWidth="1.7" strokeLinecap="round"/>
+    <ellipse cx="46" cy="84" rx="7" ry="4" fill="#f2a0b3" opacity=".6"/><ellipse cx="104" cy="84" rx="7" ry="4" fill="#f2a0b3" opacity=".6"/>
+    <path d="M43 108Q48 99 62 101H88Q102 99 107 109L103 140Q75 151 47 140Z" fill="url(#catCloth)" stroke="#75616a" strokeWidth="2.5"/>
+    <path d="M63 102L75 119L87 102" fill="#fff4e8" stroke="#75616a" strokeWidth="1.8"/>
+    <path d="M75 119V143M50 119H100" stroke={blue?"#f4d47b":red?"#f4d47b":"#b78b52"} strokeWidth="2.5"/>
+    <circle cx="75" cy="128" r="3" fill="#ffe7a1"/><circle cx="75" cy="137" r="3" fill="#ffe7a1"/>
+    <path d="M42 112Q27 115 29 131Q32 140 45 135M108 112Q123 115 121 131Q118 140 105 135" fill={fur} stroke="#75616a" strokeWidth="2.5"/>
+    <path d="M33 132Q38 138 45 132M105 132Q112 138 117 132" stroke="#fff" strokeWidth="2.4" strokeLinecap="round"/>
+    {blue ? <g><path d="M42 38L75 7L108 38L99 47H51Z" fill="#fff" stroke="#526f91" strokeWidth="2.5"/><path d="M55 35L75 16L95 35" fill="none" stroke="#d8b15b" strokeWidth="3"/><path d="M52 44H98" stroke="#d8b15b" strokeWidth="3"/><circle cx="75" cy="35" r="4" fill="#d8b15b"/></g> :
+      <g><path d="M42 38L75 7L108 38L99 47H51Z" fill={red?"#b84759":"#fff8e9"} stroke="#8b7780" strokeWidth="2.5"/><path d="M55 35L75 16L95 35" fill="none" stroke="#d8b15b" strokeWidth="3"/><path d="M52 44H98" stroke="#d8b15b" strokeWidth="3"/></g>}
+    <path d="M44 112Q75 105 106 112" fill="none" stroke="#fff" strokeWidth="2" opacity=".5"/>
   </svg>;
 }
 
