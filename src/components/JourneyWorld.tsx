@@ -228,8 +228,18 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     if (cat && activeCat?.id !== cat.id) meetCat(cat);
   }, [position, activePlace, activeCat, playSound]);
 
+  const catDialogueIndex = useRef<Record<string, number>>({});
   function meetCat(cat: CatFriend) {
-    setActiveCat(cat); setToast(cat.line); setSparkle(value => value + 10); playSound("cat");
+    const dialogue: Record<string, string[]> = {
+      "ak-moor": [cat.line, "Салам, досум! You look ready for a new chapter. ♡", "A little kindness makes every campus brighter. 🐾"],
+      "bai-barys": [cat.line, "Purr-fect focus! Your next big idea is waiting. ✨", "Билим күч! Keep learning and keep creating. 📚"],
+      "kymyz": [cat.line, "Meow-meow! Have you had a little snack today? 🍓", "Take a sunny pause. Even heroes need a break. 🌷"]
+    };
+    const lines = dialogue[cat.id] ?? [cat.line];
+    const index = catDialogueIndex.current[cat.id] ?? 0;
+    const greeting = { ...cat, line: lines[index % lines.length] };
+    catDialogueIndex.current[cat.id] = index + 1;
+    setActiveCat(greeting); setToast(greeting.line); setSparkle(value => value + 10); playSound("cat");
   }
 
   useEffect(() => {
