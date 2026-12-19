@@ -188,8 +188,19 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     } catch { setToast("Sound is unavailable in this browser. The adventure still works ♡"); }
   }, [soundOn]);
 
+  const isBlocked = (point: Point) => campusPlaces.some((place) => {
+    const radius = place.id === "main" ? 14 : 7.2;
+    const dx = (point.x - place.x) * 1.08;
+    const dy = (point.y - (place.y + (place.id === "main" ? 0 : 2))) * 0.82;
+    return Math.hypot(dx, dy) < radius;
+  });
+
   const move = useCallback((dx: number, dy: number) => {
     const next = { x: clamp(position.x + dx, 5, 95), y: clamp(position.y + dy, 18, 93) };
+    if (isBlocked(next)) {
+      setToast("There's a building here. Follow the campus paths ♡");
+      return;
+    }
     setPosition(next);
     setWalking(true);
     playSound("step");
