@@ -206,10 +206,7 @@ export const PROPS: { k: string; x: number; y: number; w: number }[] = [
  {k:"bench",x:43,y:61,w:3},{k:"bench",x:57,y:61,w:3},{k:"flowers",x:34,y:91,w:5},{k:"flowers",x:66,y:91,w:5},
  {k:"bike",x:15,y:57,w:3},{k:"bike",x:85,y:57,w:3},{k:"sign",x:35,y:78,w:4},{k:"sign",x:65,y:78,w:4},
  // Layered campus landscaping: tree alleys, flower beds, seating pockets and Kyrgyz-inspired welcome markers.
- {k:"tree",x:8,y:31,w:4.8},{k:"tree",x:8,y:47,w:4.4},{k:"tree",x:8,y:66,w:4.8},{k:"tree",x:8,y:82,w:4.2},
- {k:"tree",x:92,y:31,w:4.8},{k:"tree",x:92,y:47,w:4.4},{k:"tree",x:92,y:66,w:4.8},{k:"tree",x:92,y:82,w:4.2},
- {k:"bush",x:26,y:35,w:3.8},{k:"bush",x:74,y:35,w:3.8},{k:"bush",x:26,y:70,w:3.8},{k:"bush",x:74,y:70,w:3.8},
- {k:"flowers",x:25,y:44,w:5.5},{k:"flowers",x:75,y:44,w:5.5},{k:"flowers",x:25,y:63,w:5.5},{k:"flowers",x:75,y:63,w:5.5},
+
  {k:"bench",x:43,y:39,w:3.5},{k:"bench",x:57,y:39,w:3.5},{k:"bench",x:43,y:73,w:3.5},{k:"bench",x:57,y:73,w:3.5},
  {k:"lamp",x:29,y:49,w:1.6},{k:"lamp",x:71,y:49,w:1.6},{k:"lamp",x:29,y:59,w:1.6},{k:"lamp",x:71,y:59,w:1.6},
  {k:"sign",x:11,y:73,w:4.5},{k:"sign",x:89,y:73,w:4.5},{k:"flowers",x:43,y:12,w:4.2},{k:"flowers",x:57,y:12,w:4.2}
