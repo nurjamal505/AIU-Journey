@@ -278,6 +278,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     let step = 0;
     const advance = () => {
       const point = route[step];
+      positionRef.current = point;
       setPosition(point);
       if (step < route.length - 1) {
         step += 1;
