@@ -52,6 +52,7 @@ export const students: Student[] = [
       { id: "gamelab", title: "GameLab era", short: "Found your creative crew", description: "GameLab Club Member", date: "Mar–Jun 2025", status: "completed", detail: "You joined the GameLab community and explored creativity beyond the classroom.", x: 50, y: 18 },
       { id: "hof", title: "A little world tour", short: "Hof University, Germany", description: "International Academic Mobility", date: "2025–2026", status: "completed", detail: "An international academic mobility experience at Hof University, Germany.", x: 68, y: 29 },
       { id: "next", title: "The next chapter", short: "More dreams loading…", description: "Your story is still being written", date: "2026–2027", status: "current", detail: "Keep collecting experiences, ideas and people. Your next milestone is waiting.", x: 87, y: 56 },
+      { id: "graduation", title: "Graduation", short: "A goal still ahead", description: "Future milestone · planned", date: "2027 · planned", status: "locked", detail: "Graduation is the next major goal, not a completed achievement yet. The final chapter will be filled with the projects, skills and experiences still to come.", x: 96, y: 72 },
     ],
   },
 ];
