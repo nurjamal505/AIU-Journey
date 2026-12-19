@@ -326,14 +326,14 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
     };
     const start = {
       x: clamp(Math.round(positionRef.current.x / grid) * grid, 4, 96),
-      y: clamp(Math.round(positionRef.current.y / grid) * grid, 15, 95)
+      y: clamp(Math.round(positionRef.current.y / grid) * grid, 16, 94)
     };
     const radius = place.id === "main" ? 16.5 : 9.5;
     const goals = new Set<string>();
     for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 8) {
       const point = {
         x: clamp(Math.round((place.x + Math.cos(angle) * radius) / grid) * grid, 4, 96),
-        y: clamp(Math.round((place.y + Math.sin(angle) * radius * 0.82) / grid) * grid, 15, 95)
+        y: clamp(Math.round((place.y + Math.sin(angle) * radius * 0.82) / grid) * grid, 16, 94)
       };
       if (!isBlocked(point)) goals.add(keyOf(point));
     }
@@ -357,7 +357,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       const currentKey = keyOf(current);
       for (const direction of directions) {
         const next = { x: current.x + direction.x, y: current.y + direction.y };
-        if (next.x < 4 || next.x > 96 || next.y < 15 || next.y > 95 || isBlocked(next)) continue;
+        if (next.x < 4 || next.x > 96 || next.y < 16 || next.y > 94 || isBlocked(next)) continue;
         const diagonal = direction.x !== 0 && direction.y !== 0;
         if (diagonal &&
           (isBlocked({x: current.x + direction.x, y: current.y}) ||
@@ -472,7 +472,7 @@ export default function JourneyWorld({ avatar, onExit }: { avatar: string; onExi
       <section ref={sceneRef} className={selectedDecor ? "world-scene placing-decor" : "world-scene"} onClick={handleMapClick} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => { dragRef.current = null; }} onPointerCancel={() => { dragRef.current = null; }} onWheel={e => { const r = e.currentTarget.getBoundingClientRect(); zoomBy(e.deltaY < 0 ? 1.15 : 0.87, e.clientX - r.left, e.clientY - r.top); }} aria-label="Interactive campus map. Click a place to walk there.">
         <div className={"world-camera visual-filter-"+visualFilter} ref={camRef} style={{ transform: "translate(" + cam.x + "px," + cam.y + "px) scale(" + cam.k + ")" }}><SceneDefs/>
         <div className="anime-campus-backdrop" aria-hidden="true">
-          <div className="anime-campus-title"><span className="campus-seal"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#173d72" stroke="#d8b35d" strokeWidth="2"/><circle cx="32" cy="32" r="22" fill="#fff8e8"/><circle cx="43" cy="18" r="6" fill="#e4a63c"/><path d="M12 43L27 22l9 13 7-9 10 17Z" fill="#315d91"/><path d="M12 44H52" stroke="#bd4b4c" strokeWidth="3"/></svg></span> ALA-TOO INTERNATIONAL UNIVERSITY <small>BISHKEK · KYRGYZSTAN</small></div><div className="campus-info-ribbon">5 ACADEMIC BUILDINGS · LIBRARY · COMPUTER LABS · SPORTS COURTS</div><div className="campus-entry-marker">MAIN CAMPUS WALKWAY <span>↓</span></div>
+          <div className="anime-campus-title"><span className="campus-seal"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#173d72" stroke="#d8b35d" strokeWidth="2"/><circle cx="32" cy="32" r="22" fill="#fff8e8"/><circle cx="43" cy="18" r="6" fill="#e4a63c"/><path d="M12 43L27 22l9 13 7-9 10 17Z" fill="#315d91"/><path d="M12 44H52" stroke="#bd4b4c" strokeWidth="3"/></svg></span> ALA-TOO INTERNATIONAL UNIVERSITY <small>TUNGUCH · ANKARA ST 1/8 · BISHKEK</small></div><div className="campus-info-ribbon">5 ACADEMIC BUILDINGS · LIBRARY · COMPUTER LABS · SPORTS COURTS</div><div className="campus-entry-marker">MAIN CAMPUS WALKWAY <span>↓</span></div>
           <div className="anime-campus-sun">☀</div>
           <div className="anime-campus-path"/>
           </div>
