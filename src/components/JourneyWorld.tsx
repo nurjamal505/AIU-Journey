@@ -18,7 +18,7 @@ const friends: CatFriend[] = [
   { id: "kymyz", name: "Kymyz", x: 50, y: 78, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
 ];
 
-function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
+export function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
   const uid = useId().replace(/:/g, "");
   const furGradient = "catFur-" + uid, clothGradient = "catCloth-" + uid, eyeGradient = "catEye-" + uid;
   const blue = outfit === "blue chapan", red = outfit === "red velvet vest";
