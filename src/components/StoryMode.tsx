@@ -31,6 +31,7 @@ function buildChapters(student: Student) {
       scene: copy?.scene ?? scenes[Math.min(index, scenes.length - 1)],
       stat: milestone.id === "faculty" ? "156 кредитов · GPA 3.24 · средний балл 82.42" : copy?.stat ?? milestone.description,
       landmark: copy?.landmark ?? milestone.title.toUpperCase(),
+      country: milestone.id === "hof" ? student.internationalExperiences?.[0] : undefined,
     };
   });
 }
@@ -47,7 +48,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const audioRef = useRef<AudioContext | null>(null);
   const noteRef = useRef(0);
   const chapters = useMemo(() => buildChapters(student), [student]);
-  const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY" };
+  const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", country: undefined };
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
 
   useEffect(() => {
@@ -109,9 +110,9 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       </header>
 
       <section className={styles.intro}>
-        <span className={styles.kicker}><Film size={13}/> A STUDENT'S STORY · ALA-TOO</span>
+        <span className={styles.kicker}><Film size={13}/> YOUR CINEMATIC STUDENT STORY · ALA-TOO</span>
         <h1>История {student.name.split(" ")[0]}<br/><em>в Ala-Too</em></h1>
-        <p>Не шаблонная история студента, а твой путь: события, достижения и даты из личной учебной хроники.</p>
+        <p>Каждая глава меняет место, атмосферу и детали. История собирается из личных событий и международного опыта студента.</p>
       </section>
 
       <section className={styles.film} aria-live="polite">
@@ -125,6 +126,10 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.ground}><span/><span/><span/></div>
             <div className={styles.lamp + " " + styles.lampOne}/><div className={styles.lamp + " " + styles.lampTwo}/>
             <div className={styles.tree + " " + styles.treeOne}>✿</div><div className={styles.tree + " " + styles.treeTwo}>✿</div>
+            <div className={styles.locationDecor} aria-hidden="true"><span>✦</span><span>🌸</span><span>🕊️</span><span>✧</span></div>
+            {(current.scene === "creative" || current.scene === "global") && <div className={styles.companion} key={"friend-" + active}><span><ChibiSvg style="boy" look={{ hair: "#302431", hairHi: "#827084", eyes: "#26364e", top: "#8a648f", bottom: "#394c68", accent: "#e8c17b" }}/></span><small>{current.scene === "global" ? "NEW FRIENDS" : "GAMELAB TEAM"}</small></div>}
+            {current.country && <div className={styles.countryCard}><span>{current.country.countryCode === "DE" ? "🇩🇪" : current.country.countryCode === "KG" ? "🇰🇬" : "🌍"}</span><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
+            <div className={styles.sceneLocation}><span>LOCATION</span><b>{current.scene === "arrival" ? "AIU · MAIN CAMPUS" : current.scene === "study" ? "UNIVERSITY LIBRARY" : current.scene === "creative" ? "GAMELAB · CREATIVE STUDIO" : current.scene === "global" ? (current.country?.institution ?? "INTERNATIONAL CAMPUS") : "THE NEXT CHAPTER"}</b></div>
             <div className={styles.walker} key={active}><span><ChibiSvg style="girl" look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
             <div className={styles.filmGrain}/><div className={styles.vignette}/>
             <div className={styles.sceneCaption}><small>{current.year} · {current.place}</small><b>{current.title}</b><span>{current.copy}</span></div>
