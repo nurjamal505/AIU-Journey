@@ -130,3 +130,14 @@
 @keyframes heroBob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 @media(max-width:760px){.countryCard{top:62px;right:12px;padding:7px 9px;gap:7px}.countryCard>span{font-size:25px}.countryCard b{font-size:15px}.countryCard small{font-size:6px;max-width:130px}.sceneLocation{top:12px;left:12px;padding:7px 9px;max-width:45%}.sceneLocation b{font-size:7px}.companion{right:8%;bottom:11%}.companion>span{width:53px;height:86px}.locationDecor span:nth-child(2){right:34%}}
 @media(prefers-reduced-motion:reduce){.locationDecor span,.companion,.companion>span,.countryCard,.walker span{animation:none!important}}
+
+.sceneProps{position:absolute;z-index:5;inset:0;pointer-events:none}
+.sceneProps span{position:absolute;display:grid;place-items:center;width:clamp(42px,5vw,70px);height:clamp(42px,5vw,70px);border:1px solid #ffffff66;border-radius:18px;background:linear-gradient(145deg,#fff9,#fff2);box-shadow:0 12px 30px #243c4b25;backdrop-filter:blur(8px);font-size:clamp(24px,3vw,38px);animation:propDrift 4.5s ease-in-out infinite}
+.bookStack{left:12%;bottom:26%}.deskProp{right:18%;bottom:29%;animation-delay:-1.5s!important}.laptopProp{left:30%;bottom:19%;animation-delay:-3s!important}
+.study .sceneProps span{background:linear-gradient(145deg,#fff9f0dd,#e6d7c7bb);border-color:#fff}
+.creative .sceneProps span{background:linear-gradient(145deg,#f5e6f6dd,#c5b3dfbb)}
+.global .sceneProps span{background:linear-gradient(145deg,#e6f4ffdd,#b5c9e6bb)}
+.future .sceneProps span{background:linear-gradient(145deg,#fff0dfdd,#d4c4e6bb)}
+@keyframes propDrift{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+@media(max-width:760px){.sceneProps span{width:38px;height:38px;font-size:22px;border-radius:12px}.bookStack{left:5%;bottom:33%}.deskProp{right:5%;bottom:34%}.laptopProp{left:22%;bottom:19%}}
+@media(prefers-reduced-motion:reduce){.sceneProps span{animation:none!important}}
