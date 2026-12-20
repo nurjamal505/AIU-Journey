@@ -30,7 +30,7 @@ function buildChapters(student: Student) {
       place: copy?.place ?? milestone.date.toUpperCase(),
       year: milestone.date,
       title: copy?.title ?? milestone.title,
-      copy: milestone.id === "first-year" ? (copy?.copy ?? milestone.detail) + " В моём профиле также отмечены оценки A+ по Startup: From Idea to Launch, Design Thinking и History of Kyrgyzstan." : (copy?.copy ?? milestone.detail),
+      copy: copy?.copy ?? milestone.detail,
       scene: copy?.scene ?? scenes[Math.min(index, scenes.length - 1)],
       stat: milestone.id === "faculty" ? "156 кредитов · GPA 3.24 · средний балл 82.42" : copy?.stat ?? milestone.description,
       landmark: copy?.landmark ?? milestone.title.toUpperCase(),
@@ -48,18 +48,20 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const [finished, setFinished] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [volume, setVolume] = useState(0.65);
   const [filter, setFilter] = useState<Filter>("cinema");
   const audioRef = useRef<AudioContext | null>(null);
   const noteRef = useRef(0);
   const chapters = useMemo(() => buildChapters(student), [student]);
   const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", country: undefined };
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
-  const focusBuilding = current.scene === "arrival" ? "main" : current.scene === "study" ? "library" : current.scene === "creative" ? "gamelab" : current.scene === "global" ? "international" : "main";
+  const sceneTargetIds: Record<string, string> = { arrival: "main", study: "library", creative: "gamelab", global: "international", future: "main" };
+  const focusBuilding = sceneTargetIds[current.scene] ?? "main";
   const focusPlace = campusPlaces.find((place) => place.id === focusBuilding);
-  const sceneTargets: Record<string, number> = { arrival: 50, study: 12, creative: 63, global: 90, future: 50 };
-  const walkTo = sceneTargets[current.scene] ?? 50;
+  const walkTo = focusPlace?.x ?? 50;
   const previousScene = chapters[Math.max(0, active - 1)]?.scene ?? "arrival";
-  const walkFrom = active === 0 ? 8 : sceneTargets[previousScene] ?? 8;
+  const previousPlaceId = sceneTargetIds[previousScene] ?? "main";
+  const walkFrom = active === 0 ? 8 : campusPlaces.find((place) => place.id === previousPlaceId)?.x ?? 8;
   const buildingStyle = (id: string) => {
     const place = campusPlaces.find((item) => item.id === id);
     return { left: `${place?.x ?? 50}%`, top: `${place?.y ?? 50}%` };
@@ -92,7 +94,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       tone.frequency.setValueAtTime(isGerman ? 3600 : 2900, start);
       tone.Q.setValueAtTime(0.65, start);
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume * level), start + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
       osc.connect(tone); tone.connect(gain); gain.connect(ctx.destination);
       osc.start(start); osc.stop(start + decay + 0.03);
@@ -112,7 +114,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       if (isGerman && step % 3 === 0) pluck(frequency * 1.5, now + 0.08, 0.004, 0.42, "sine");
     }, isGerman ? 390 : 360);
     return () => window.clearInterval(timer);
-  }, [musicOn, muted, current.scene, current.country?.countryCode]);
+  }, [musicOn, muted, volume, current.scene, current.country?.countryCode]);
 
   useEffect(() => () => { if (audioRef.current && audioRef.current.state !== "closed") void audioRef.current.close(); }, []);
 
@@ -195,6 +197,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.soundControls}>
               <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "GERMAN WALTZ" : "KOMUZ & ORCHESTRA") : "MUSIC OFF"}</span></button>
               <button onClick={() => setMuted((value) => !value)} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}</button>
+              <input className={styles.volumeSlider} type="range" min="0" max="1" step="0.05" value={volume} onChange={(event) => setVolume(Number(event.target.value))} aria-label="Music volume"/>
             </div>
           </div>
         </div>
