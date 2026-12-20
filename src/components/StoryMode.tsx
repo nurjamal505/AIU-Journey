@@ -148,7 +148,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
     <main className={styles.screen}>
       <header className={styles.top}>
         <div className={styles.brand}><span className={styles.brandMark}>A</span><span><b>ALA-TOO JOURNEY</b><small>AN INTERACTIVE STUDENT FILM</small></span></div>
-        <div className={styles.student}><span className={styles.avatar}><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><span><b>{student.name}</b><small>{student.program}</small></span></div>
+        <div className={styles.student}><span className={styles.avatar} aria-hidden="true">{student.name.trim().charAt(0).toUpperCase()}</span><span><b>{student.name}</b><small>{student.program}</small></span></div>
       </header>
 
       <section className={styles.intro}>
@@ -189,7 +189,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             
             {current.country && <div className={styles.countryCard}><span className={`${styles.flagBadge} ${current.country.countryCode === "DE" ? styles.flagGermany : styles.flagKyrgyz}` } aria-label={`${current.country.countryName} flag`} /><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
             <div className={styles.sceneLocation}><span>LOCATION</span><b>{current.scene === "arrival" ? "AIU · MAIN CAMPUS" : current.scene === "study" ? "UNIVERSITY LIBRARY" : current.scene === "creative" ? "GAMELAB · CREATIVE STUDIO" : current.scene === "global" ? (current.country?.institution ?? "INTERNATIONAL CAMPUS") : "THE NEXT CHAPTER"}</b></div>
-            <div className={styles.walker} key={active} style={{ "--walk-from": `${walkFrom}%`, "--walk-to": `${walkTo}%`, "--walk-from-y": `${walkFromY}%`, "--walk-to-y": `${walkToY}%` } as CSSProperties}><span><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
+            <div className={styles.walker} key={active} data-scene={current.scene} style={{ "--walk-from": `${walkFrom}%`, "--walk-to": `${walkTo}%`, "--walk-from-y": `${walkFromY}%`, "--walk-to-y": `${walkToY}%` } as CSSProperties}><span><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
             <div className={styles.filmGrain}/><div className={styles.vignette}/>
             <div className={styles.sceneCaption} key={active}><small>{current.year} · {current.place}</small><b>{current.title}</b><span>{current.copy}</span></div>
             <div className={styles.chapterCount}>{String(active + 1).padStart(2, "0")} <i/> {String(chapters.length).padStart(2, "0")}</div>
