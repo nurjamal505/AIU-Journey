@@ -88,3 +88,16 @@ export function ChibiSvg({ style, look }: { style: "girl" | "boy"; look?: Partia
     </g>
   </svg>;
 }
+
+
+/* Final character finish: expressive proportions, softer outlines and layered uniform details. */
+.cb-redrawn{overflow:visible;filter:drop-shadow(0 10px 12px #26354b2b)}
+.cb-redrawn .cb-bob{transform-origin:60px 95px;animation:heroIdle 3.8s ease-in-out infinite}
+.cb-redrawn .cb-eye{transform-box:fill-box;animation:heroBlink 6.2s infinite}
+.cb-redrawn .cb-armL{transform-box:fill-box;animation:heroGesture 4.2s ease-in-out infinite}
+.cb-redrawn .cb-armR{transform-box:fill-box;animation:heroGesture 4.6s ease-in-out infinite reverse}
+.cb-redrawn .cb-kyrgyz-trim{filter:drop-shadow(0 1px 1px #fff7)}
+@keyframes heroIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-.45deg)}}
+@keyframes heroBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
+@keyframes heroGesture{0%,100%{transform:rotate(0)}45%{transform:rotate(-5deg)}}
+@media(prefers-reduced-motion:reduce){.cb-redrawn *{animation:none!important}}
