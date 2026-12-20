@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight, Music2, VolumeX, Volume2, Sparkles, Film } from "lucide-react";
+import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight, Music2, VolumeX, Volume2, Film } from "lucide-react";
 import styles from "./StoryMode.module.css";
 import { ChibiSvg } from "./Chibi";
 import type { Student } from "@/data/demo";
