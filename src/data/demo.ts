@@ -24,6 +24,7 @@ export type Student = {
   badges: string[];
   milestones: Milestone[];
   avatarUrl?: string;
+  internationalExperiences?: { kind: "exchange" | "dual-degree"; countryCode: string; countryName: string; institution: string; period: string }[];
 };
 
 export const students: Student[] = [
@@ -34,6 +35,7 @@ export const students: Student[] = [
     program: "Чыгармачыл өндүрүштүн негиздери · Bachelor",
     faculty: "Faculty of Engineering and Informatics",
     semester: 7,
+    internationalExperiences: [{ kind: "exchange", countryCode: "DE", countryName: "Германия", institution: "Hof University", period: "2025–2026" }],
     gpa: 3.24,
     average: 82.42,
     progress: 78,
