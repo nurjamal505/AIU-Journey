@@ -97,7 +97,7 @@ export default function Dashboard() {
 
   if (section === "story") return <StoryMode student={student} onExploreMap={() => setSection("campus")} />;
 
-  if (section === "campus") return <JourneyWorld avatar={avatar} onExit={() => setSection("journey")} />;
+  if (section === "campus") return <JourneyWorld avatar={avatar} onExit={() => setSection("story")} />;
 
   return (
     <main className="journey-app">
