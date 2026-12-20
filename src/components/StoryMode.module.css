@@ -49,3 +49,51 @@
 .timelineHead{gap:14px}.timelineHead h3{font:21px Georgia,serif}.chapterCopy h2{font:25px Georgia,serif}
 @media(max-width:760px){.scene{height:310px}.building{width:68%;height:35%}.sceneCaption{max-width:74%;bottom:16px}.landmarkTag{display:none}.timelineHead{align-items:flex-start;flex-direction:column}.filters{flex-wrap:wrap}.soundControls button:first-child span{display:none}.soundControls button:first-child{width:34px;padding:0}}
 @media(prefers-reduced-motion:reduce){.walker,.cloud,.sun,.tree{animation:none!important}.scene{animation:none!important}}
+
+
+/* FILM-FIRST PRESENTATION: make the animated story the unmistakable main screen. */
+.screen{background:radial-gradient(ellipse at 50% -15%,#f8e6d6 0,#f4efe7 44%,#e8e4df 100%);padding:14px clamp(12px,3vw,42px) 28px}
+.top{max-width:1500px;margin:0 auto 6px}
+.intro{padding:10px 0 14px}
+.intro .kicker{display:inline-flex;align-items:center;gap:7px}
+.intro h1{font-size:clamp(28px,3.2vw,44px);margin:6px 0}
+.intro p{margin-top:6px;font-size:12px}
+.film{max-width:1500px;border:1px solid #fff;border-radius:20px;box-shadow:0 28px 85px #20384b35,0 4px 18px #20384b18;position:relative}
+.frame{background:#172b3c}
+.scene{height:clamp(430px,64vh,760px);min-height:430px}
+.sceneCaption{left:clamp(20px,4vw,62px);bottom:clamp(22px,4vh,52px);max-width:min(52%,690px);padding:0;background:linear-gradient(90deg,#132b40b8,transparent);padding:18px 22px;border-left:2px solid #e7c59a;border-radius:0 12px 12px 0}
+.sceneCaption small{font-size:10px;letter-spacing:.2em;color:#f3d9b3}
+.sceneCaption b{font-size:clamp(26px,3.6vw,48px);line-height:1.06;max-width:620px}
+.sceneCaption span{font-size:clamp(12px,1.1vw,15px);line-height:1.7;max-width:620px;color:#fff}
+.chapterCount{top:24px;right:26px;background:#122b40b8;color:#fff;border:1px solid #ffffff55;backdrop-filter:blur(8px);font-size:12px}
+.landmarkTag{right:30px;bottom:34px;color:#fff9;font-size:9px}
+.walker{animation-duration:11.8s}
+.filmControls{padding:14px 22px 16px;background:linear-gradient(110deg,#fff,#fbf8f3)}
+.progressTrack{height:5px;background:#e6e1d9}
+.progressTrack span{background:linear-gradient(90deg,#c18b6c,#e3bd91)}
+.controlRow{padding-top:13px}
+.controlButtons button{width:40px;height:40px}
+.controlButtons .play{width:46px;height:46px;box-shadow:0 5px 15px #23485f35}
+.playState{font-size:10px}
+.chapter,.timeline,.footer{max-width:1500px}
+.chapter{margin-top:18px}
+.timeline{margin-top:18px}
+@media(max-width:760px){
+ .screen{padding:10px 10px 22px}
+ .top{padding-bottom:10px}
+ .brand b{font-size:10px}.brand small{font-size:7px}
+ .intro{padding:8px 0 10px}
+ .intro p{font-size:11px;line-height:1.45}
+ .scene{height:64svh;min-height:390px;max-height:620px}
+ .sceneCaption{left:12px;right:12px;bottom:16px;max-width:calc(100% - 24px);padding:12px 14px}
+ .sceneCaption b{font-size:25px}
+ .sceneCaption span{font-size:11px;line-height:1.45}
+ .walker span{width:62px;height:100px}
+ .controlRow{gap:8px;flex-wrap:wrap}
+ .playState{order:3;width:100%;text-align:center}
+ .chapter{grid-template-columns:1fr}
+ .stats{min-height:100px}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .footer{align-items:flex-start;flex-direction:column}
+ .footerActions{flex-wrap:wrap}
+}
