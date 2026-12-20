@@ -18,8 +18,6 @@ const chapterCopy: Record<string, { place: string; title: string; copy: string; 
   next: { icon: "✦", place: "СЛЕДУЮЩАЯ ГЛАВА", title: "История продолжается", copy: "Сегодня в моём демонстрационном профиле указаны 156 кредитов, 7-й семестр, GPA 3.24 и средний балл 82.42. Эти цифры фиксируют пройденную часть пути, но не измеряют часы работы, попытки, решения и постепенное изменение профессиональных интересов. Следующая глава ещё не написана. Её создадут новые идеи, решения и возможности.", stat: "156 кредитов · 7 семестр · путь продолжается", landmark: "TO BE CONTINUED…", scene: "future" },
 };
 
-function countryFlag(code: string) { return code.trim().toUpperCase(); }
-
 function buildChapters(student: Student) {
   const scenes = ["arrival", "study", "creative", "global", "future"];
   const icons = ["✦", "⌁", "✧", "◇", "✦"];
@@ -51,7 +49,6 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const [volume, setVolume] = useState(0.65);
   const [filter, setFilter] = useState<Filter>("cinema");
   const audioRef = useRef<AudioContext | null>(null);
-  const noteRef = useRef(0);
   const chapters = useMemo(() => buildChapters(student), [student]);
   const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", country: undefined };
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
@@ -205,11 +202,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
 
       <section className={styles.chapter}>
         <div className={styles.chapterCopy}><span className={styles.kicker}>ГЛАВА {String(active + 1).padStart(2, "0")} · {current.year}</span><h2>{current.icon} {current.title}</h2><p>{current.copy}</p><strong>{current.stat}</strong></div>
-        <div className={styles.stats}>
-          <div><b>{student.milestones.filter((item) => item.status === "completed").length}</b><small>COMPLETED MILESTONES</small></div>
-          <div><b>{student.badges.length}</b><small>RECORDED HIGHLIGHTS</small></div>
-          <div><b>{student.credits}</b><small>DEMO CREDITS</small></div>
-        </div>
+
       </section>
 
       <section className={styles.timeline}>
