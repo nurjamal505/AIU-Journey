@@ -22,7 +22,6 @@ const chapters = [
 export default function StoryMode({ student, onExploreMap }: Props) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [muted, setMuted] = useState(true);
   const [finished, setFinished] = useState(false);
   const current = chapters[active];
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active]);
@@ -94,7 +93,6 @@ export default function StoryMode({ student, onExploreMap }: Props) {
               <button onClick={next} aria-label="Next chapter"><ChevronRight/></button>
             </div>
             <div className={styles.playState}>{finished ? "STORY COMPLETE" : playing ? "NOW PLAYING · AUTO STORY" : "PAUSED · YOUR PACE"}</div>
-            <button className={styles.sound} onClick={() => setMuted((value) => !value)} aria-label={muted ? "Enable sound" : "Mute sound"}>{muted ? <VolumeX/> : <Volume2/>}</button>
           </div>
         </div>
       </section>
