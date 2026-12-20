@@ -9,6 +9,7 @@ import StoryMode from "@/components/StoryMode";
 type Section = "story" | "journey" | "campus" | "achievements" | "grades" | "memories" | "profile" | "settings";
 
 const nav: { id: Section; label: string; icon: typeof Home }[] = [
+  { id: "story", label: "Watch my story", icon: Clapperboard },
   { id: "journey", label: "My Journey", icon: Home },
   { id: "campus", label: "Campus Map", icon: Map },
   { id: "achievements", label: "Achievements", icon: Trophy },
