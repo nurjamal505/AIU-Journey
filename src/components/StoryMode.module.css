@@ -239,8 +239,8 @@
 .scene>.cloud{z-index:3}
 .scene>.tree{z-index:4}
 .scene>.cultureSet{z-index:5}
-.walker{z-index:8;left:var(--walk-from,8%);transform:translateX(-50%);animation:chapterWalk 11.8s cubic-bezier(.42,0,.25,1) both;will-change:left,transform}
-@keyframes chapterWalk{0%{left:var(--walk-from,8%);transform:translate(-50%,0) scale(.86)}16%{transform:translate(-50%,-4px) scale(.9)}48%{transform:translate(-50%,0) scale(1)}72%{transform:translate(-50%,-3px) scale(1.04)}100%{left:var(--walk-to,50%);transform:translate(-50%,0) scale(1.08)}}
+.walker{z-index:8;left:var(--walk-from,8%);top:var(--walk-from-y,78%);bottom:auto;transform:translate(-50%,-50%);animation:chapterWalk 11.8s cubic-bezier(.42,0,.25,1) both;will-change:left,top,transform}
+@keyframes chapterWalk{0%{left:var(--walk-from,8%);top:var(--walk-from-y,78%);transform:translate(-50%,-50%) scale(.86)}16%{transform:translate(-50%,calc(-50% - 4px)) scale(.9)}48%{transform:translate(-50%,-50%) scale(1)}72%{transform:translate(-50%,calc(-50% - 3px)) scale(1.04)}100%{left:var(--walk-to,50%);top:var(--walk-to-y,64%);transform:translate(-50%,-50%) scale(1.08)}}
 .scene{animation:sceneReveal .9s ease both, sceneDrift 18s ease-in-out infinite alternate}
 @keyframes sceneDrift{from{background-position:0 0}to{background-position:4% 2%}}
 .campusCat{position:absolute;z-index:7;width:clamp(42px,6vw,76px);display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 5px 5px #263b4933);animation:campusCatHop 3.4s ease-in-out infinite}
@@ -262,7 +262,7 @@
 .global .mapBuildingFocus{filter:drop-shadow(0 0 18px #f4dcaa) drop-shadow(0 12px 9px #243d4566)}
 .global .cultureGermany{transform:scale(1.12);transform-origin:78% 70%}
 @media(max-width:720px){.mapMain{width:29%}.mapBuilding{width:16%;min-width:42px}.sceneCaption{max-width:68%;bottom:12px}.sceneCaption span{max-height:4.4em}.mapBuildingFocus{transform:translate(-50%,-55%) scale(1.18)}.walker span{width:58px;height:94px}}
-@media(prefers-reduced-motion:reduce){.campusMapShot,.walker,.scene,.tree,.filmPetals span,.locationDecor span{animation:none!important}.walker{left:var(--walk-to,50%);transform:translateX(-50%)}.mapBuilding{transition:none}}
+@media(prefers-reduced-motion:reduce){.campusMapShot,.walker,.scene,.tree,.filmPetals span,.locationDecor span{animation:none!important}.walker{left:var(--walk-to,50%);top:var(--walk-to-y,64%);transform:translate(-50%,-50%)}.mapBuilding{transition:none}}
 
 /* Slow chapter-specific camera moves: the film frames the campus place being narrated. */
 @keyframes mapCameraIn{0%{transform:scale(1.04) translate3d(0,1%,0)}45%{transform:scale(1.14) translate3d(-.6%,-.4%,0)}100%{transform:scale(1.09) translate3d(.3%,-.2%,0)}}
