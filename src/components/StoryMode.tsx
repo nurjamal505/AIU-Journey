@@ -72,12 +72,12 @@ export default function StoryMode({ student, onExploreMap }: Props) {
     const timer = window.setTimeout(() => {
       if (active === chapters.length - 1) { setPlaying(false); setFinished(true); }
       else setActive((value) => Math.min(value + 1, chapters.length - 1));
-    }, 9800);
+    }, 11800);
     return () => window.clearTimeout(timer);
   }, [active, playing, finished]);
 
   useEffect(() => {
-    if (!musicOn || muted || !audioRef.current) return;
+    if (!musicOn || muted || !playing || !audioRef.current) return;
     const ctx = audioRef.current;
     const isGerman = current.scene === "global" && current.country?.countryCode === "DE";
     const motif = isGerman ? germanMelody : kyrgyzMelody;
@@ -114,7 +114,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       if (isGerman && step % 3 === 0) pluck(frequency * 1.5, now + 0.08, 0.004, 0.42, "sine");
     }, isGerman ? 390 : 360);
     return () => window.clearInterval(timer);
-  }, [musicOn, muted, volume, current.scene, current.country?.countryCode]);
+  }, [musicOn, muted, playing, volume, current.scene, current.country?.countryCode]);
 
   useEffect(() => () => { if (audioRef.current && audioRef.current.state !== "closed") void audioRef.current.close(); }, []);
 
@@ -149,7 +149,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
 
       <section className={styles.film} aria-live="polite">
         <div className={styles.frame}>
-          <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter]} key={active}>
+          <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter] + (!playing ? " " + styles.paused : "")} key={active}>
             <div className={styles.campusMapShot} aria-hidden="true">
               <img src="/aiu-campus-ground.svg" alt="" />
               <div className={`${styles.mapBuilding} ${styles.mapMain} ${focusBuilding === "main" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("main")}><Building kind="main"/><small>ALA-TOO · MAIN BLOCK</small></div>
