@@ -1,11 +1,12 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
-import { Award, BookOpen, Camera, ChevronRight, Compass, GraduationCap, Heart, Home, Map, MapPin, Menu, Music2, Settings, Sparkles, Star, Trophy, X } from "lucide-react";
+import { Award, BookOpen, Camera, ChevronRight, Compass, GraduationCap, Heart, Home, Map, MapPin, Menu, Music2, Settings, Sparkles, Star, Trophy, X, Clapperboard } from "lucide-react";
 import { campusPlaces, memories, students } from "@/data/demo";
 import JourneyWorld from "@/components/JourneyWorld";
+import StoryMode from "@/components/StoryMode";
 
-type Section = "journey" | "campus" | "achievements" | "grades" | "memories" | "profile" | "settings";
+type Section = "story" | "journey" | "campus" | "achievements" | "grades" | "memories" | "profile" | "settings";
 
 const nav: { id: Section; label: string; icon: typeof Home }[] = [
   { id: "journey", label: "My Journey", icon: Home },
@@ -21,7 +22,7 @@ export default function Dashboard() {
   const student = students[0];
   const [enteredId, setEnteredId] = useState("");
   const [unlocked, setUnlocked] = useState(false);
-  const [section, setSection] = useState<Section>("journey");
+  const [section, setSection] = useState<Section>("story");
   const [selectedPlace, setSelectedPlace] = useState(campusPlaces[0]);
   const [selectedMilestone, setSelectedMilestone] = useState(student.milestones[0]);
   const [avatar, setAvatar] = useState("");
@@ -93,7 +94,7 @@ export default function Dashboard() {
     );
   }
 
-  if (section === "campus") return <JourneyWorld avatar={avatar} onExit={() => setSection("journey")} />;
+  if (section === "story") return <StoryMode student={student} onExploreMap={() => setSection("campus")} />;\n\n  if (section === "campus") return <JourneyWorld avatar={avatar} onExit={() => setSection("journey")} />;
 
   return (
     <main className="journey-app">
