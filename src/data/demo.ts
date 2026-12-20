@@ -45,7 +45,6 @@ export const students: Student[] = [
     badges: [
       "International Academic Mobility · Hof University",
       "GameLab Club Member",
-      "AIU Open Day Participant",
       "Startup: From Idea to Launch · A+",
       "Design Thinking · A+",
       "History of Kyrgyzstan · A+",
