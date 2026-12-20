@@ -17,6 +17,12 @@ const chapterCopy: Record<string, { place: string; title: string; copy: string; 
   next: { icon: "✦", place: "СЛЕДУЮЩАЯ ГЛАВА", title: "История продолжается", copy: "Сегодня в моём демонстрационном профиле указаны 156 кредитов, 7-й семестр, GPA 3.24 и средний балл 82.42. Эти цифры фиксируют пройденную часть пути, но не описывают всё: проекты, сомнения, маленькие победы и людей, которые встретились по дороге. Следующая глава ещё не написана. Её создадут новые идеи, решения и возможности.", stat: "156 кредитов · 7 семестр · путь продолжается", landmark: "TO BE CONTINUED…", scene: "future" },
 };
 
+function countryFlag(code: string) {
+  const normalized = code.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(normalized)) return "🌍";
+  return String.fromCodePoint(...[...normalized].map((letter) => 127397 + letter.charCodeAt(0)));
+}
+
 function buildChapters(student: Student) {
   const scenes = ["arrival", "study", "creative", "global", "future"];
   const icons = ["✦", "⌁", "✧", "◇", "✦"];
@@ -31,7 +37,7 @@ function buildChapters(student: Student) {
       scene: copy?.scene ?? scenes[Math.min(index, scenes.length - 1)],
       stat: milestone.id === "faculty" ? "156 кредитов · GPA 3.24 · средний балл 82.42" : copy?.stat ?? milestone.description,
       landmark: copy?.landmark ?? milestone.title.toUpperCase(),
-      country: milestone.id === "hof" ? student.internationalExperiences?.[0] : undefined,
+      country: student.internationalExperiences?.find((experience) => milestone.date.includes(experience.period.split("–")[0]) || milestone.id.toLowerCase().includes(experience.kind)) ?? (milestone.id === "hof" || milestone.id.toLowerCase().includes("international") ? student.internationalExperiences?.[0] : undefined),
     };
   });
 }
@@ -121,15 +127,15 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.skyGlow}/><div className={styles.sun}/><div className={styles.mountains}/>
             <div className={styles.cloud + " " + styles.cloudOne}/><div className={styles.cloud + " " + styles.cloudTwo}/>
             <div className={styles.distantCampus}><i/><i/><i/></div>
-            <div className={styles.building}><span>{current.landmark}</span><i/><b/></div>
+            <div className={styles.sceneArchitecture} aria-hidden="true"><div className={styles.archWing}/><div className={styles.archTower}/><div className={styles.archWindows}/></div><div className={styles.building}><span>{current.landmark}</span><i/><b/></div>
             <div className={styles.windows}/>
             <div className={styles.ground}><span/><span/><span/></div>
             <div className={styles.lamp + " " + styles.lampOne}/><div className={styles.lamp + " " + styles.lampTwo}/>
             <div className={styles.tree + " " + styles.treeOne}>✿</div><div className={styles.tree + " " + styles.treeTwo}>✿</div>
             <div className={styles.locationDecor} aria-hidden="true"><span>✦</span><span>🌸</span><span>🕊️</span><span>✧</span></div>
             <div className={styles.sceneProps} aria-hidden="true">{current.scene === "study" ? <><span className={styles.bookStack}>📚</span><span className={styles.deskProp}>🪴</span><span className={styles.laptopProp}>💻</span></> : current.scene === "creative" ? <><span className={styles.bookStack}>🎮</span><span className={styles.deskProp}>🎨</span><span className={styles.laptopProp}>🖥️</span></> : current.scene === "global" ? <><span className={styles.bookStack}>🧳</span><span className={styles.deskProp}>✈️</span><span className={styles.laptopProp}>🌍</span></> : current.scene === "future" ? <><span className={styles.bookStack}>✨</span><span className={styles.deskProp}>🌙</span><span className={styles.laptopProp}>🌠</span></> : <><span className={styles.bookStack}>🌷</span><span className={styles.deskProp}>🕊️</span><span className={styles.laptopProp}>🎓</span></>}</div>
-            {(current.scene === "creative" || current.scene === "global") && <div className={styles.companion} key={"friend-" + active}><span><ChibiSvg style="boy" look={{ hair: "#302431", hairHi: "#827084", eyes: "#26364e", top: "#8a648f", bottom: "#394c68", accent: "#e8c17b" }}/></span><small>{current.scene === "global" ? "NEW FRIENDS" : "GAMELAB TEAM"}</small></div>}
-            {current.country && <div className={styles.countryCard}><span>{current.country.countryCode === "DE" ? "🇩🇪" : current.country.countryCode === "KG" ? "🇰🇬" : "🌍"}</span><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
+            {(current.scene === "creative" || current.scene === "global") && <div className={styles.companion} key={"friend-" + active}><span><ChibiSvg style={student.characterStyle === "boy" ? "girl" : "boy"} look={{ hair: student.characterStyle === "boy" ? "#211923" : "#302431", hairHi: "#827084", eyes: "#26364e", top: "#8a648f", bottom: "#394c68", accent: "#e8c17b" }}/></span><small>{current.scene === "global" ? "NEW FRIENDS" : "GAMELAB TEAM"}</small></div>}
+            {current.country && <div className={styles.countryCard}><span>{countryFlag(current.country.countryCode)}</span><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
             <div className={styles.sceneLocation}><span>LOCATION</span><b>{current.scene === "arrival" ? "AIU · MAIN CAMPUS" : current.scene === "study" ? "UNIVERSITY LIBRARY" : current.scene === "creative" ? "GAMELAB · CREATIVE STUDIO" : current.scene === "global" ? (current.country?.institution ?? "INTERNATIONAL CAMPUS") : "THE NEXT CHAPTER"}</b></div>
             <div className={styles.walker} key={active}><span><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
             <div className={styles.filmGrain}/><div className={styles.vignette}/>
