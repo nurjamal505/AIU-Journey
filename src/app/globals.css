@@ -1660,3 +1660,55 @@
  .world-camera .anime-campus-title{font-size:7px;gap:5px;padding:5px 8px}
  .world-camera .anime-campus-title small{font-size:6px}
 }
+
+
+/* Campus map layout correction: consistent building scale and non-overlapping rows. */
+.world-camera .campus-building{
+  width:clamp(70px,6.9cqw,108px)!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:8!important;
+}
+.world-camera .campus-building.campus-main-building{
+  width:clamp(172px,16cqw,218px)!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:12!important;
+}
+.world-camera .campus-building-club{
+  width:clamp(66px,6.1cqw,94px)!important;
+}
+.world-camera .campus-building .bld-label{
+  top:94%!important;
+  max-width:clamp(82px,8.2cqw,118px)!important;
+  min-width:72px;
+  padding:4px 6px!important;
+  font-size:clamp(7px,.62vw,9px)!important;
+  line-height:1.12!important;
+  white-space:normal!important;
+  text-align:center!important;
+}
+.world-camera .campus-building.campus-main-building .bld-label{
+  top:98%!important;
+  max-width:190px!important;
+  font-size:clamp(8px,.72vw,10px)!important;
+}
+.world-camera .campus-building:hover,
+.world-camera .campus-building:focus-visible{
+  transform:translate(-50%,-54%) scale(1.025)!important;
+}
+.world-camera .campus-building.club-north{
+  transform:translate(-50%,-50%)!important;
+}
+.world-camera .campus-building.club-north:hover{
+  transform:translate(-50%,-54%) scale(1.025)!important;
+}
+.world-camera .world-cat-friend{z-index:5;max-width:92px}
+.world-camera .ky-cat-svg{width:clamp(48px,5vw,68px)}
+.world-camera .world-cat-friend b{font-size:8px;padding:2px 7px}
+.world-camera .world-cat-friend small{font-size:6px;padding:2px 5px}
+@media(max-width:700px){
+ .world-camera .campus-building{width:clamp(52px,11cqw,78px)!important}
+ .world-camera .campus-building.campus-main-building{width:clamp(116px,24cqw,156px)!important}
+ .world-camera .campus-building-club{width:clamp(48px,9cqw,66px)!important}
+ .world-camera .campus-building .bld-label{min-width:54px;max-width:68px!important;font-size:6px!important;padding:2px 3px!important}
+ .world-camera .campus-building.campus-main-building .bld-label{max-width:120px!important}
+}
