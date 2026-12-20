@@ -279,3 +279,34 @@
 .arrival .campusMapShot{transform-origin:50% 51%;animation:mapCameraMain 10s cubic-bezier(.2,.7,.2,1) both}
 .future .campusMapShot{transform-origin:88% 33%;animation:mapCameraIn 10s ease-in-out both}
 @media(prefers-reduced-motion:reduce){.campusMapShot{transform:none!important}}
+
+
+/* Softer, editorial color grades. Filters tint the scenery gently rather than crushing contrast. */
+.filtercinema{filter:saturate(.96) contrast(1.015) brightness(1.015)}
+.filtersakura{filter:saturate(1.04) sepia(.025) hue-rotate(-3deg) brightness(1.025)}
+.filtergolden{filter:saturate(1.04) sepia(.075) contrast(1.005) brightness(1.035)}
+.filteraurora{filter:saturate(1.05) hue-rotate(5deg) contrast(1.015) brightness(1.015)}
+.filterdream{filter:saturate(1.03) sepia(.025) hue-rotate(-5deg) brightness(1.04) contrast(.99)}
+.locationDecor span{color:#fff9df;filter:drop-shadow(0 2px 5px #526a7a22)}
+.sceneProps span{color:#3b5669;background:linear-gradient(145deg,#fffdf8ee,#e8f0e9dd);border:1px solid #fff;box-shadow:0 10px 24px #243c4b18}
+.sceneProps span svg{width:52%;height:52%;stroke-width:1.65}
+.sceneProps span:nth-child(2){color:#a77b69}
+.sceneProps span:nth-child(3){color:#587f98}
+.cultureSymbol{font:800 9px/1 Arial,sans-serif;letter-spacing:.14em;color:#fff;background:#344d61c9;padding:7px 8px;border-radius:7px;align-self:center;box-shadow:0 3px 10px #24384b22}
+.cultureFlag,.flagBadge{display:block;overflow:hidden;width:42px;height:27px;border-radius:4px;box-shadow:0 3px 9px #24384b30;border:1px solid #ffffffaa;position:relative;flex:none}
+.flagGermany{background:linear-gradient(to bottom,#171717 0 33.33%,#c83232 33.33% 66.66%,#e7bd45 66.66% 100%)}
+.flagKyrgyz{background:#d52b35}
+.flagKyrgyz:before{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border:1.8px solid #ffdf76;border-radius:50%;transform:translate(-50%,-50%)}
+.flagKyrgyz:after{content:"";position:absolute;left:50%;top:50%;width:19px;height:2px;background:#ffdf76;transform:translate(-50%,-50%);box-shadow:0 -5px 0 -0.2px #ffdf76,0 5px 0 -0.2px #ffdf76}
+.flagBadge{width:38px;height:25px}
+.cultureGermany .cultureSymbol{background:#3d5268}
+.cultureSet{gap:9px;filter:drop-shadow(0 5px 7px #30465b22)}
+.sceneCaption{background:linear-gradient(100deg,#18364bc4,#254b5b99);border:1px solid #ffffff55;box-shadow:0 12px 30px #1c334322}
+.sceneCaption span{line-height:1.55}
+.walker span{width:clamp(58px,6.3vw,78px);height:clamp(91px,9vw,116px);filter:drop-shadow(0 8px 9px #1b2f4140)}
+.walker small{font-weight:800;letter-spacing:.02em;box-shadow:0 3px 10px #263b4b20}
+.cb-redrawn{filter:drop-shadow(0 8px 10px #1c263b25)}
+.cb-redrawn .cb-bob{animation:avatarFloat 3.4s ease-in-out infinite}
+.cb-redrawn .cb-armL{animation:avatarWave 3.4s ease-in-out infinite}
+.cb-redrawn .cb-armR{animation:avatarWave 3.6s ease-in-out infinite reverse}
+@media(max-width:720px){.cultureSymbol{font-size:7px;padding:5px}.cultureFlag{width:32px;height:21px}.flagBadge{width:32px;height:21px}}
