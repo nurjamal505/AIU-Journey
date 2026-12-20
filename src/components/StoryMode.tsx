@@ -7,7 +7,7 @@ import { ChibiSvg } from "./Chibi";
 import type { Student } from "@/data/demo";
 
 type Props = { student: Student; onExploreMap: () => void };
-type Filter = "cinema" | "sakura" | "golden";
+type Filter = "cinema" | "sakura" | "golden" | "aurora" | "dream";
 
 const chapterCopy: Record<string, { place: string; title: string; copy: string; stat: string; landmark: string; scene: string; icon: string }> = {
   admission: { icon: "✦", place: "21 ИЮЛЯ 2023", title: "Всё началось с одного шага", copy: "21 июля 2023 года я зарегистрировалась в Ala-Too International University. Это была точка отсчёта: новый кампус, новая специальность и незнакомая университетская жизнь. Впереди были лекции, дедлайны, первые знакомства и вопросы о том, кем я хочу стать. Тогда я ещё не знала, что этот путь приведёт меня к GameLab, международному опыту и собственным проектам.", stat: "Поступление и начало пути в AIU", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", scene: "arrival" },
@@ -164,7 +164,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       </section>
 
       <section className={styles.timeline}>
-        <div className={styles.timelineHead}><div><span className={styles.kicker}>YOUR TIMELINE</span><h3>Мой путь: от первого дня до новых горизонтов</h3></div><div className={styles.filters}><span>VISUAL MOOD</span><button className={filter === "cinema" ? styles.filterActive : ""} onClick={() => setFilter("cinema")}>CINEMA</button><button className={filter === "sakura" ? styles.filterActive : ""} onClick={() => setFilter("sakura")}>SAKURA</button><button className={filter === "golden" ? styles.filterActive : ""} onClick={() => setFilter("golden")}>GOLDEN</button></div></div>
+        <div className={styles.timelineHead}><div><span className={styles.kicker}>YOUR TIMELINE</span><h3>Мой путь: от первого дня до новых горизонтов</h3></div><div className={styles.filters}><span>VISUAL MOOD</span><button className={filter === "cinema" ? styles.filterActive : ""} onClick={() => setFilter("cinema")}>CINEMA</button><button className={filter === "sakura" ? styles.filterActive : ""} onClick={() => setFilter("sakura")}>SAKURA</button><button className={filter === "golden" ? styles.filterActive : ""} onClick={() => setFilter("golden")}>GOLDEN</button><button className={filter === "aurora" ? styles.filterActive : ""} onClick={() => setFilter("aurora")}>AURORA</button><button className={filter === "dream" ? styles.filterActive : ""} onClick={() => setFilter("dream")}>DREAM</button></div></div>
         <div className={styles.steps}>{chapters.map((chapter, index) => <button key={chapter.scene} className={index === active ? styles.activeStep : index < active ? styles.doneStep : ""} onClick={() => { setActive(index); setPlaying(false); setFinished(false); }}><span>{chapter.icon}</span><b>{chapter.year}</b><small>{chapter.place}</small></button>)}</div>
       </section>
 
