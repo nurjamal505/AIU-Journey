@@ -42,7 +42,8 @@ function buildChapters(student: Student) {
   });
 }
 
-const melody = [293.66, 349.23, 392, 440, 523.25, 440, 392, 349.23, 293.66, 392, 440, 523.25, 587.33, 523.25, 440, 392];
+const kyrgyzMelody = [293.66, 349.23, 392, 440, 392, 349.23, 293.66, 261.63, 293.66, 392, 440, 523.25, 440, 392, 349.23, 293.66];
+const germanMelody = [293.66, 369.99, 440, 493.88, 440, 369.99, 329.63, 293.66, 349.23, 440, 523.25, 493.88, 440, 369.99, 329.63, 293.66];
 
 export default function StoryMode({ student, onExploreMap }: Props) {
   const [active, setActive] = useState(0);
@@ -69,26 +70,32 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   useEffect(() => {
     if (!musicOn || muted || !audioRef.current) return;
     const ctx = audioRef.current;
+    const isGerman = current.scene === "global" && current.country?.countryCode === "DE";
+    const motif = isGerman ? germanMelody : kyrgyzMelody;
     if (ctx.state === "suspended") void ctx.resume();
     const timer = window.setInterval(() => {
       if (ctx.state !== "running") return;
       const now = ctx.currentTime;
-      const frequency = melody[noteRef.current++ % melody.length];
-      const playNote = (hz: number, start: number, volume: number, decay: number) => {
+      const frequency = motif[noteRef.current++ % motif.length];
+      const playNote = (hz: number, start: number, volume: number, decay: number, overtone = false) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain(), filterNode = ctx.createBiquadFilter();
-        osc.type = "triangle"; osc.frequency.setValueAtTime(hz, start);
-        filterNode.type = "lowpass"; filterNode.frequency.setValueAtTime(2100, start);
+        osc.type = isGerman ? "sawtooth" : "triangle";
+        osc.frequency.setValueAtTime(overtone ? hz * 2 : hz, start);
+        filterNode.type = "lowpass";
+        filterNode.frequency.setValueAtTime(isGerman ? 1250 : 2600, start);
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(volume, start + 0.025);
+        gain.gain.exponentialRampToValueAtTime(volume, start + (isGerman ? 0.055 : 0.012));
         gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
         osc.connect(filterNode); filterNode.connect(gain); gain.connect(ctx.destination);
-        osc.start(start); osc.stop(start + decay + 0.02);
+        osc.start(start); osc.stop(start + decay + 0.025);
       };
-      playNote(frequency, now, 0.018, 0.7);
-      if (noteRef.current % 4 === 0) playNote(frequency / 2, now + 0.04, 0.008, 1.05);
-    }, 480);
+      playNote(frequency, now, isGerman ? 0.008 : 0.016, isGerman ? 0.58 : 0.34);
+      if (noteRef.current % 4 === 0) {
+        playNote(frequency / 2, now + 0.035, 0.006, isGerman ? 0.82 : 0.48, true);
+      }
+    }, isGerman ? 560 : 430);
     return () => window.clearInterval(timer);
-  }, [musicOn, muted]);
+  }, [musicOn, muted, current.scene, current.country?.countryCode]);
 
   useEffect(() => () => { if (audioRef.current && audioRef.current.state !== "closed") void audioRef.current.close(); }, []);
 
@@ -133,6 +140,15 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.lamp + " " + styles.lampOne}/><div className={styles.lamp + " " + styles.lampTwo}/>
             <div className={styles.tree + " " + styles.treeOne}>✿</div><div className={styles.tree + " " + styles.treeTwo}>✿</div>
             <div className={styles.locationDecor} aria-hidden="true"><span>✦</span><span>🌸</span><span>🕊️</span><span>✧</span></div>
+            <div className={styles.cultureSet + " " + (current.scene === "global" ? styles.cultureGermany : styles.cultureKyrgyz)} aria-hidden="true">
+              <div className={styles.cultureHouse}><i/><b/></div>
+              <span className={styles.cultureSymbol}>{current.scene === "global" ? "🌼" : "🪕"}</span>
+              <span className={styles.cultureFlag}>{current.scene === "global" ? "🇩🇪" : "🇰🇬"}</span>
+              <small>{current.scene === "global" ? "BAVARIA · GERMANY" : "KYRGYZSTAN · HERITAGE"}</small>
+            </div>
+            <div className={styles.filmCat + " " + styles.filmCatOne} aria-hidden="true"><span>🐈</span><small>МЯУ!</small></div>
+            <div className={styles.filmCat + " " + styles.filmCatTwo} aria-hidden="true"><span>🐈‍⬛</span></div>
+            <div className={styles.filmPetals} aria-hidden="true"><span>✿</span><span>✦</span><span>❀</span><span>✧</span><span>✿</span></div>
             <div className={styles.sceneProps} aria-hidden="true">{current.scene === "study" ? <><span className={styles.bookStack}>📚</span><span className={styles.deskProp}>🪴</span><span className={styles.laptopProp}>💻</span></> : current.scene === "creative" ? <><span className={styles.bookStack}>🎮</span><span className={styles.deskProp}>🎨</span><span className={styles.laptopProp}>🖥️</span></> : current.scene === "global" ? <><span className={styles.bookStack}>🧳</span><span className={styles.deskProp}>✈️</span><span className={styles.laptopProp}>🌍</span></> : current.scene === "future" ? <><span className={styles.bookStack}>✨</span><span className={styles.deskProp}>🌙</span><span className={styles.laptopProp}>🌠</span></> : <><span className={styles.bookStack}>🌷</span><span className={styles.deskProp}>🕊️</span><span className={styles.laptopProp}>🎓</span></>}</div>
             {(current.scene === "creative" || current.scene === "global") && <div className={styles.companion} key={"friend-" + active}><span><ChibiSvg style={student.characterStyle === "boy" ? "girl" : "boy"} look={{ hair: student.characterStyle === "boy" ? "#211923" : "#302431", hairHi: "#827084", eyes: "#26364e", top: "#8a648f", bottom: "#394c68", accent: "#e8c17b" }}/></span><small>{current.scene === "global" ? "NEW FRIENDS" : "GAMELAB TEAM"}</small></div>}
             {current.country && <div className={styles.countryCard}><span>{countryFlag(current.country.countryCode)}</span><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
@@ -154,7 +170,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             </div>
             <div className={styles.playState}>{finished ? "КОНЕЦ ЭТОЙ ГЛАВЫ · ДАЛЬШЕ БОЛЬШЕ" : playing ? "МОЯ ИСТОРИЯ · ВОСПРОИЗВЕДЕНИЕ" : "ПАУЗА · МОЖНО ПРОДОЛЖИТЬ"}</div>
             <div className={styles.soundControls}>
-              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? "MUSIC ON" : "MUSIC OFF"}</span></button>
+              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "GERMAN FOLK" : "KYRGYZ KOMUZ") : "MUSIC OFF"}</span></button>
               <button onClick={() => setMuted((value) => !value)} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}</button>
             </div>
           </div>
