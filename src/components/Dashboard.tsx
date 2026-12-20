@@ -22,7 +22,7 @@ const nav: { id: Section; label: string; icon: typeof Home }[] = [
 export default function Dashboard() {
   const student = students[0];
   const [enteredId, setEnteredId] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
+  const [unlocked, setUnlocked] = useState(true);
   const [section, setSection] = useState<Section>("story");
   const [selectedPlace, setSelectedPlace] = useState(campusPlaces[0]);
   const [selectedMilestone, setSelectedMilestone] = useState(student.milestones[0]);
