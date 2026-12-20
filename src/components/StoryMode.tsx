@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight, Music2, VolumeX, Volume2, Film } from "lucide-react";
+import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight, Music2, VolumeX, Volume2, Film, BookOpen, Laptop, Palette, Plane, Sparkles, Flower2 } from "lucide-react";
 import styles from "./StoryMode.module.css";
 import { ChibiSvg } from "./Chibi";
 import { Building } from "./CampusArt";
-import { KyrgyzCat } from "./JourneyWorld";
 import type { Student } from "@/data/demo";
 
 type Props = { student: Student; onExploreMap: () => void };
@@ -19,11 +18,7 @@ const chapterCopy: Record<string, { place: string; title: string; copy: string; 
   next: { icon: "✦", place: "СЛЕДУЮЩАЯ ГЛАВА", title: "История продолжается", copy: "Сегодня в моём демонстрационном профиле указаны 156 кредитов, 7-й семестр, GPA 3.24 и средний балл 82.42. Эти цифры фиксируют пройденную часть пути, но не описывают всё: проекты, сомнения, маленькие победы и людей, которые встретились по дороге. Следующая глава ещё не написана. Её создадут новые идеи, решения и возможности.", stat: "156 кредитов · 7 семестр · путь продолжается", landmark: "TO BE CONTINUED…", scene: "future" },
 };
 
-function countryFlag(code: string) {
-  const normalized = code.trim().toUpperCase();
-  if (!/^[A-Z]{2}$/.test(normalized)) return "🌍";
-  return String.fromCodePoint(...[...normalized].map((letter) => 127397 + letter.charCodeAt(0)));
-}
+function countryFlag(code: string) { return code.trim().toUpperCase(); }
 
 function buildChapters(student: Student) {
   const scenes = ["arrival", "study", "creative", "global", "future"];
@@ -44,8 +39,8 @@ function buildChapters(student: Student) {
   });
 }
 
-const kyrgyzMelody = [293.66, 349.23, 392, 440, 392, 349.23, 293.66, 261.63, 293.66, 392, 440, 523.25, 440, 392, 349.23, 293.66];
-const germanMelody = [293.66, 369.99, 440, 369.99, 440, 493.88, 440, 369.99, 329.63, 392, 493.88, 440, 392, 349.23, 440, 392];
+const kyrgyzMelody = [293.66, 349.23, 392, 440, 523.25, 440, 392, 349.23, 293.66, 261.63, 329.63, 392, 440, 392, 349.23, 293.66];
+const germanMelody = [293.66, 369.99, 440, 493.88, 523.25, 493.88, 440, 369.99, 329.63, 392, 440, 493.88, 587.33, 523.25, 440, 392];
 
 export default function StoryMode({ student, onExploreMap }: Props) {
   const [active, setActive] = useState(0);
@@ -76,31 +71,37 @@ export default function StoryMode({ student, onExploreMap }: Props) {
     const isGerman = current.scene === "global" && current.country?.countryCode === "DE";
     const motif = isGerman ? germanMelody : kyrgyzMelody;
     if (ctx.state === "suspended") void ctx.resume();
+    let beat = 0;
+    const chords = isGerman
+      ? [[146.83, 185, 220], [164.81, 207.65, 246.94], [130.81, 164.81, 196], [146.83, 185, 220]]
+      : [[146.83, 196, 220], [130.81, 174.61, 196], [110, 146.83, 174.61], [130.81, 174.61, 196]];
+    const pluck = (hz: number, start: number, volume: number, decay: number, wave: OscillatorType = "triangle") => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(), tone = ctx.createBiquadFilter();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(hz, start);
+      tone.type = "lowpass";
+      tone.frequency.setValueAtTime(isGerman ? 3600 : 2900, start);
+      tone.Q.setValueAtTime(0.65, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
+      osc.connect(tone); tone.connect(gain); gain.connect(ctx.destination);
+      osc.start(start); osc.stop(start + decay + 0.03);
+    };
     const timer = window.setInterval(() => {
       if (ctx.state !== "running") return;
       const now = ctx.currentTime;
-      const frequency = motif[noteRef.current++ % motif.length];
-      const playNote = (hz: number, start: number, volume: number, decay: number, overtone = false) => {
-        const osc = ctx.createOscillator(), gain = ctx.createGain(), filterNode = ctx.createBiquadFilter();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(overtone ? hz * 2 : hz, start);
-        filterNode.type = "lowpass";
-        filterNode.frequency.setValueAtTime(isGerman ? 3200 : 2600, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(volume, start + (isGerman ? 0.018 : 0.012));
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
-        osc.connect(filterNode); filterNode.connect(gain); gain.connect(ctx.destination);
-        osc.start(start); osc.stop(start + decay + 0.025);
-      };
-      playNote(frequency, now, isGerman ? 0.012 : 0.016, isGerman ? 0.62 : 0.34);
-      if (isGerman) {
-        const beat = noteRef.current % 3;
-        if (beat === 1) playNote(frequency / 2, now + 0.025, 0.008, 0.82);
-        if (beat === 2) playNote(frequency * 1.25, now + 0.04, 0.004, 0.58, true);
-      } else if (noteRef.current % 4 === 0) {
-        playNote(frequency / 2, now + 0.035, 0.006, 0.48, true);
+      const step = beat++;
+      const frequency = motif[step % motif.length];
+      pluck(frequency, now, isGerman ? 0.018 : 0.021, isGerman ? 0.52 : 0.42);
+      pluck(frequency * 2, now + 0.012, 0.0045, 0.22, "sine");
+      if (step % 4 === 0) {
+        const chord = chords[Math.floor(step / 4) % chords.length];
+        chord.forEach((hz, i) => pluck(hz, now + i * 0.018, isGerman ? 0.004 : 0.0035, 1.35, "sine"));
+        pluck(chord[0] / 2, now, 0.012, 1.1, "sine");
       }
-    }, isGerman ? 500 : 430);
+      if (isGerman && step % 3 === 0) pluck(frequency * 1.5, now + 0.08, 0.004, 0.42, "sine");
+    }, isGerman ? 390 : 360);
     return () => window.clearInterval(timer);
   }, [musicOn, muted, current.scene, current.country?.countryCode]);
 
@@ -154,20 +155,17 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.ground}><span/><span/><span/></div>
             <div className={styles.lamp + " " + styles.lampOne}/><div className={styles.lamp + " " + styles.lampTwo}/>
             <div className={styles.tree + " " + styles.treeOne}>✿</div><div className={styles.tree + " " + styles.treeTwo}>✿</div>
-            <div className={styles.locationDecor} aria-hidden="true"><span>✦</span><span>🌸</span><span>🕊️</span><span>✧</span></div>
+            <div className={styles.locationDecor} aria-hidden="true"><span>✦</span><span>✧</span><span>◇</span><span>✧</span></div>
             <div className={styles.cultureSet + " " + (current.scene === "global" ? styles.cultureGermany : styles.cultureKyrgyz)} aria-hidden="true">
               <div className={styles.cultureHouse}><i/><b/></div>
-              <span className={styles.cultureSymbol}>{current.scene === "global" ? "🌼" : "🪕"}</span>
-              <span className={styles.cultureFlag}>{current.scene === "global" ? "🇩🇪" : "🇰🇬"}</span>
+              <span className={styles.cultureSymbol}>{current.scene === "global" ? "ZITHER" : "KOMUZ"}</span>
+              <span className={`${styles.cultureFlag} ${current.scene === "global" ? styles.flagGermany : styles.flagKyrgyz}` } aria-label={current.scene === "global" ? "German flag" : "Kyrgyzstan flag"} />
               <small>{current.scene === "global" ? "BAVARIA · GERMANY" : "KYRGYZSTAN · HERITAGE"}</small>
             </div>
-            <div className={`${styles.campusCat} ${styles.campusCatAkMoor}`} aria-label="AIU campus cat Ak-Moor"><KyrgyzCat outfit="white kalpak" fur="#f2eee5" pattern="calico"/><small>AK-MOOR</small></div>
-            <div className={`${styles.campusCat} ${styles.campusCatBaiBarys}`} aria-label="AIU campus cat Bai-Barys"><KyrgyzCat outfit="blue chapan" fur="#777d84" pattern="silver-tabby"/><small>BAI-BARYS</small></div>
-            <div className={`${styles.campusCat} ${styles.campusCatKymyz}`} aria-label="AIU campus cat Kymyz"><KyrgyzCat outfit="red velvet vest" fur="#d88943" pattern="ginger-tabby"/><small>KYMYZ</small></div>
             <div className={styles.filmPetals} aria-hidden="true"><span>✿</span><span>✦</span><span>❀</span><span>✧</span><span>✿</span></div>
-            <div className={styles.sceneProps} aria-hidden="true">{current.scene === "study" ? <><span className={styles.bookStack}>📚</span><span className={styles.deskProp}>🪴</span><span className={styles.laptopProp}>💻</span></> : current.scene === "creative" ? <><span className={styles.bookStack}>🎮</span><span className={styles.deskProp}>🎨</span><span className={styles.laptopProp}>🖥️</span></> : current.scene === "global" ? <><span className={styles.bookStack}>🧳</span><span className={styles.deskProp}>✈️</span><span className={styles.laptopProp}>🌍</span></> : current.scene === "future" ? <><span className={styles.bookStack}>✨</span><span className={styles.deskProp}>🌙</span><span className={styles.laptopProp}>🌠</span></> : <><span className={styles.bookStack}>🌷</span><span className={styles.deskProp}>🕊️</span><span className={styles.laptopProp}>🎓</span></>}</div>
+            <div className={styles.sceneProps} aria-hidden="true">{current.scene === "study" ? <><span className={styles.bookStack}><BookOpen/></span><span className={styles.deskProp}><Flower2/></span><span className={styles.laptopProp}><Laptop/></span></> : current.scene === "creative" ? <><span className={styles.bookStack}><Sparkles/></span><span className={styles.deskProp}><Palette/></span><span className={styles.laptopProp}><Laptop/></span></> : current.scene === "global" ? <><span className={styles.bookStack}><BookOpen/></span><span className={styles.deskProp}><Plane/></span><span className={styles.laptopProp}><Sparkles/></span></> : current.scene === "future" ? <><span className={styles.bookStack}><Sparkles/></span><span className={styles.deskProp}><Flower2/></span><span className={styles.laptopProp}><BookOpen/></span></> : <><span className={styles.bookStack}><Flower2/></span><span className={styles.deskProp}><BookOpen/></span><span className={styles.laptopProp}><Sparkles/></span></>}</div>
             {(current.scene === "creative" || current.scene === "global") && <div className={styles.companion} key={"friend-" + active}><span><ChibiSvg style={student.characterStyle === "boy" ? "girl" : "boy"} look={{ hair: student.characterStyle === "boy" ? "#211923" : "#302431", hairHi: "#827084", eyes: "#26364e", top: "#8a648f", bottom: "#394c68", accent: "#e8c17b" }}/></span><small>{current.scene === "global" ? "NEW FRIENDS" : "GAMELAB TEAM"}</small></div>}
-            {current.country && <div className={styles.countryCard}><span>{countryFlag(current.country.countryCode)}</span><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
+            {current.country && <div className={styles.countryCard}><span className={`${styles.flagBadge} ${current.country.countryCode === "DE" ? styles.flagGermany : styles.flagKyrgyz}` } aria-label={`${current.country.countryName} flag`} /><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
             <div className={styles.sceneLocation}><span>LOCATION</span><b>{current.scene === "arrival" ? "AIU · MAIN CAMPUS" : current.scene === "study" ? "UNIVERSITY LIBRARY" : current.scene === "creative" ? "GAMELAB · CREATIVE STUDIO" : current.scene === "global" ? (current.country?.institution ?? "INTERNATIONAL CAMPUS") : "THE NEXT CHAPTER"}</b></div>
             <div className={styles.walker} key={active}><span><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
             <div className={styles.filmGrain}/><div className={styles.vignette}/>
@@ -186,7 +184,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             </div>
             <div className={styles.playState}>{finished ? "КОНЕЦ ЭТОЙ ГЛАВЫ · ДАЛЬШЕ БОЛЬШЕ" : playing ? "МОЯ ИСТОРИЯ · ВОСПРОИЗВЕДЕНИЕ" : "ПАУЗА · МОЖНО ПРОДОЛЖИТЬ"}</div>
             <div className={styles.soundControls}>
-              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "GERMAN WALTZ" : "KYRGYZ KOMUZ") : "MUSIC OFF"}</span></button>
+              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "GERMAN WALTZ" : "KOMUZ & ORCHESTRA") : "MUSIC OFF"}</span></button>
               <button onClick={() => setMuted((value) => !value)} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}</button>
             </div>
           </div>
@@ -211,7 +209,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
         <div><b>YOUR STORY CAN ALWAYS BE REVISITED.</b><small>Explore the campus map or replay this journey at any time.</small></div>
         <div className={styles.footerActions}><button className={styles.secondary} onClick={replay}><RotateCcw size={17}/> Watch again</button><button className={styles.primary} onClick={onExploreMap}><MapPinned size={17}/> Explore campus map</button></div>
       </footer>
-      <p className={styles.disclaimer}>ЛИЧНАЯ ДЕМО-ИСТОРИЯ · Даты и достижения взяты из демонстрационного профиля Nurjamal. Музыка создана специально для фильма: комузный мотив для глав AIU и оригинальный немецкий вальсовый мотив для главы Hof. Культурные сцены художественные. Это не подключение к официальной системе AIU.</p>
+      <p className={styles.disclaimer}>ЛИЧНАЯ ДЕМО-ИСТОРИЯ · Даты и достижения взяты из демонстрационного профиля Nurjamal. Музыка создана специально для фильма: комузный мотив для глав AIU и оригинальный немецкий вальсовый мотив для главы Hof. Культурные сцены художественные. Музыкальные темы оригинальные и вдохновлены традиционными инструментами и ритмами. Это не подключение к официальной системе AIU.</p>
     </main>
   );
 }
