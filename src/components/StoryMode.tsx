@@ -49,6 +49,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const [volume, setVolume] = useState(0.65);
   const [filter, setFilter] = useState<Filter>("cinema");
   const audioRef = useRef<AudioContext | null>(null);
+  const masterGainRef = useRef<GainNode | null>(null);
   const chapters = useMemo(() => buildChapters(student), [student]);
   const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", country: undefined };
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
@@ -77,8 +78,17 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   }, [active, playing, finished]);
 
   useEffect(() => {
-    if (!musicOn || muted || !playing || !audioRef.current) return;
+    if (!audioRef.current) return;
     const ctx = audioRef.current;
+    const master = masterGainRef.current ?? ctx.createGain();
+    if (!masterGainRef.current) {
+      master.gain.value = 0;
+      master.connect(ctx.destination);
+      masterGainRef.current = master;
+    }
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(musicOn && !muted ? volume : 0, ctx.currentTime, 0.42);
+    if (!musicOn || muted || !playing) return;
     const isGerman = current.scene === "global" && current.country?.countryCode === "DE";
     const motif = isGerman ? germanMelody : kyrgyzMelody;
     if (ctx.state === "suspended") void ctx.resume();
@@ -96,7 +106,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       gain.gain.setValueAtTime(0.0001, start);
       gain.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume * level), start + 0.012);
       gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
-      osc.connect(tone); tone.connect(gain); gain.connect(ctx.destination);
+      osc.connect(tone); tone.connect(gain); gain.connect(master);
       osc.start(start); osc.stop(start + decay + 0.03);
     };
     const timer = window.setInterval(() => {
