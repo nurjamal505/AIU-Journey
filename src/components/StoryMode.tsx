@@ -9,13 +9,31 @@ import type { Student } from "@/data/demo";
 type Props = { student: Student; onExploreMap: () => void };
 type Filter = "cinema" | "sakura" | "golden";
 
-const chapters = [
-  { icon: "✦", place: "THE FIRST DAY", year: "2023", title: "A new chapter begins", copy: "The campus comes into view. A first step, a thousand possibilities, and a story that is only beginning.", scene: "arrival", stat: "The beginning of your AIU journey", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY" },
-  { icon: "⌁", place: "LEARNING & DISCOVERY", year: "2023–2024", title: "Finding your own rhythm", copy: "Lecture notes fill with ideas. New faces become familiar. Every small discovery starts to shape the person you are becoming.", scene: "study", stat: "Learning · projects · new connections", landmark: "LIBRARY & ACADEMIC LIFE" },
-  { icon: "✧", place: "GAMELAB", year: "2025", title: "Ideas become something real", copy: "A sketch becomes a prototype. Experiments become skills. You find the joy of making something that did not exist before.", scene: "creative", stat: "GameLab Club · creative technology", landmark: "GAME LAB & CREATIVE WORK" },
-  { icon: "◇", place: "BEYOND THE CAMPUS", year: "2025–2026", title: "A bigger world opens up", copy: "A new academic environment brings fresh perspectives. The journey reaches beyond familiar streets and familiar routines.", scene: "global", stat: "International academic mobility · Hof University", landmark: "A NEW PLACE. A NEW PERSPECTIVE." },
-  { icon: "✦", place: "THE NEXT CHAPTER", year: "2026–2027", title: "Your story is still unfolding", copy: "The next page is not written yet. Your projects, choices and discoveries will decide what comes next.", scene: "future", stat: "The next milestone is yours to create", landmark: "TO BE CONTINUED…" },
-];
+const chapterCopy: Record<string, { place: string; title: string; copy: string; stat: string; landmark: string; scene: string; icon: string }> = {
+  admission: { icon: "✦", place: "21 ИЮЛЯ 2023", title: "Всё началось с одного шага", copy: "21 июля 2023 года я прошла регистрацию в Ala-Too International University. Так началась моя история: новый университет, незнакомые люди и множество возможностей, о которых я тогда ещё не знала.", stat: "Поступление и начало пути в AIU", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", scene: "arrival" },
+  "first-year": { icon: "⌁", place: "2023–2024 · ПЕРВЫЙ ГОД", title: "Я находила свой ритм", copy: "Первый учебный год стал временем адаптации: новые предметы, первые проекты и знакомство с университетской жизнью. Постепенно я начала понимать, в каком направлении хочу развиваться.", stat: "Первый академический год", landmark: "ПЕРВЫЕ ШАГИ · УЧЁБА И ОТКРЫТИЯ", scene: "study" },
+  gamelab: { icon: "✧", place: "МАРТ – ИЮНЬ 2025 · GAMELAB", title: "От интереса к созданию", copy: "В 2025 году я стала участницей GameLab Club. Для меня это возможность соединить творческие идеи и технологии, пробовать новое и учиться через создание собственных проектов.", stat: "GameLab Club · участница", landmark: "GAMELAB · CREATIVE TECHNOLOGY", scene: "creative" },
+  hof: { icon: "◇", place: "2025–2026 · ГЕРМАНИЯ", title: "Мой мир стал шире", copy: "В моей истории появилась международная академическая мобильность в Hof University, Германия. Новый образовательный опыт и другая среда помогли взглянуть на привычные вещи по-новому.", stat: "International Academic Mobility · Hof University", landmark: "HOF UNIVERSITY · GERMANY", scene: "global" },
+  next: { icon: "✦", place: "СЛЕДУЮЩАЯ ГЛАВА", title: "История продолжается", copy: "Я уже прошла часть пути, но впереди ещё много возможностей. Следующие главы будут зависеть от моих решений, проектов, людей и открытий, которые ещё ждут меня.", stat: "156 кредитов · 7 семестр · путь продолжается", landmark: "TO BE CONTINUED…", scene: "future" },
+};
+
+function buildChapters(student: Student) {
+  const scenes = ["arrival", "study", "creative", "global", "future"];
+  const icons = ["✦", "⌁", "✧", "◇", "✦"];
+  return student.milestones.map((milestone, index) => {
+    const copy = chapterCopy[milestone.id];
+    return {
+      icon: copy?.icon ?? icons[index % icons.length],
+      place: copy?.place ?? milestone.date.toUpperCase(),
+      year: milestone.date,
+      title: copy?.title ?? milestone.title,
+      copy: copy?.copy ?? milestone.detail,
+      scene: copy?.scene ?? scenes[Math.min(index, scenes.length - 1)],
+      stat: copy?.stat ?? milestone.description,
+      landmark: copy?.landmark ?? milestone.title.toUpperCase(),
+    };
+  });
+}
 
 const melody = [293.66, 349.23, 392, 440, 523.25, 440, 392, 349.23, 293.66, 392, 440, 523.25, 587.33, 523.25, 440, 392];
 
@@ -28,8 +46,9 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const [filter, setFilter] = useState<Filter>("cinema");
   const audioRef = useRef<AudioContext | null>(null);
   const noteRef = useRef(0);
-  const current = chapters[active];
-  const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active]);
+  const chapters = useMemo(() => buildChapters(student), [student]);
+  const current = chapters[Math.min(active, chapters.length - 1)];
+  const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
 
   useEffect(() => {
     if (!playing || finished) return;
@@ -91,8 +110,8 @@ export default function StoryMode({ student, onExploreMap }: Props) {
 
       <section className={styles.intro}>
         <span className={styles.kicker}><Film size={13}/> A STUDENT'S STORY · ALA-TOO</span>
-        <h1>Every journey leaves<br/><em>a little light behind.</em></h1>
-        <p>A cinematic look back at the places, people and moments that shape a university life.</p>
+        <h1>История {student.name.split(" ")[0]}<br/><em>в Ala-Too</em></h1>
+        <p>Не шаблонная история студента, а твой путь: события, достижения и даты из личной учебной хроники.</p>
       </section>
 
       <section className={styles.film} aria-live="polite">
@@ -131,7 +150,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       </section>
 
       <section className={styles.chapter}>
-        <div className={styles.chapterCopy}><span className={styles.kicker}>CHAPTER {String(active + 1).padStart(2, "0")}</span><h2>{current.icon} {current.title}</h2><p>{current.copy}</p><strong>{current.stat}</strong></div>
+        <div className={styles.chapterCopy}><span className={styles.kicker}>ГЛАВА {String(active + 1).padStart(2, "0")} · {current.year}</span><h2>{current.icon} {current.title}</h2><p>{current.copy}</p><strong>{current.stat}</strong></div>
         <div className={styles.stats}>
           <div><b>{student.milestones.filter((item) => item.status === "completed").length}</b><small>COMPLETED MILESTONES</small></div>
           <div><b>{student.badges.length}</b><small>RECORDED HIGHLIGHTS</small></div>
@@ -140,7 +159,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       </section>
 
       <section className={styles.timeline}>
-        <div className={styles.timelineHead}><div><span className={styles.kicker}>YOUR TIMELINE</span><h3>Five chapters. One growing story.</h3></div><div className={styles.filters}><span>VISUAL MOOD</span><button className={filter === "cinema" ? styles.filterActive : ""} onClick={() => setFilter("cinema")}>CINEMA</button><button className={filter === "sakura" ? styles.filterActive : ""} onClick={() => setFilter("sakura")}>SAKURA</button><button className={filter === "golden" ? styles.filterActive : ""} onClick={() => setFilter("golden")}>GOLDEN</button></div></div>
+        <div className={styles.timelineHead}><div><span className={styles.kicker}>YOUR TIMELINE</span><h3>Пять глав моей истории</h3></div><div className={styles.filters}><span>VISUAL MOOD</span><button className={filter === "cinema" ? styles.filterActive : ""} onClick={() => setFilter("cinema")}>CINEMA</button><button className={filter === "sakura" ? styles.filterActive : ""} onClick={() => setFilter("sakura")}>SAKURA</button><button className={filter === "golden" ? styles.filterActive : ""} onClick={() => setFilter("golden")}>GOLDEN</button></div></div>
         <div className={styles.steps}>{chapters.map((chapter, index) => <button key={chapter.scene} className={index === active ? styles.activeStep : index < active ? styles.doneStep : ""} onClick={() => { setActive(index); setPlaying(false); setFinished(false); }}><span>{chapter.icon}</span><b>{chapter.year}</b><small>{chapter.place}</small></button>)}</div>
       </section>
 
@@ -148,7 +167,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
         <div><b>YOUR STORY CAN ALWAYS BE REVISITED.</b><small>Explore the campus map or replay this journey at any time.</small></div>
         <div className={styles.footerActions}><button className={styles.secondary} onClick={replay}><RotateCcw size={17}/> Watch again</button><button className={styles.primary} onClick={onExploreMap}><MapPinned size={17}/> Explore campus map</button></div>
       </footer>
-      <p className={styles.disclaimer}>DEMO STORY · Illustrative scenes and sample student data. Not connected to official AIU student systems.</p>
+      <p className={styles.disclaimer}>ЛИЧНАЯ ДЕМО-ИСТОРИЯ · Даты и достижения взяты из демонстрационного профиля Nurjamal. Это не подключение к официальной системе AIU.</p>
     </main>
   );
 }
