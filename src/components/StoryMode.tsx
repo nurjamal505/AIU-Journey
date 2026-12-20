@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./StoryMode.module.css";
 import type { Student } from "@/data/demo";
 
