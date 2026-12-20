@@ -10,7 +10,7 @@
 .frame{padding:7px;background:#172d3d}
 .scene{height:clamp(310px,38vw,460px);background:linear-gradient(#b7dce9 0 47%,#dce8c7 47% 100%);animation:sceneReveal .9s ease both;transition:filter .7s ease}
 @keyframes sceneReveal{from{opacity:.5;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
-.filtercinema{filter:saturate(.82) contrast(1.08) brightness(.91)}
+.filtercinema{filter:saturate(.96) contrast(1.025) brightness(1.035)}
 .filtersakura{filter:saturate(1.14) sepia(.06) hue-rotate(-8deg) brightness(1.04)}
 .filtergolden{filter:saturate(1.05) sepia(.2) contrast(1.02) brightness(1.07)}
 .skyGlow{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 25%,#fff9d977,transparent 34%),linear-gradient(180deg,#c6e9f2 0%,#d6e8e2 54%,transparent 55%);animation:skyDrift 16s ease-in-out infinite alternate}
@@ -229,7 +229,7 @@
 .mapBuilding small{font:800 clamp(5px,.62vw,8px)/1 Arial,sans-serif;letter-spacing:.12em;color:#fff;text-shadow:0 1px 4px #173448;background:#24495caa;padding:3px 5px;border-radius:5px;white-space:nowrap}
 .mapMain{width:22%;z-index:4}
 .mapLibrary,.mapFaculty,.mapGameLab,.mapInternational{width:13%}
-.mapBuildingFocus{opacity:1;z-index:6;transform:translate(-50%,-58%) scale(1.28);filter:drop-shadow(0 0 14px #fff1c9) drop-shadow(0 12px 9px #243d4566)}
+.mapBuildingFocus{opacity:1;z-index:6;transform:translate(-50%,-54%) scale(1.1);filter:drop-shadow(0 0 12px #fff1c9) drop-shadow(0 12px 9px #243d4566)}
 .arrival .mapMain{transform:translate(-50%,-58%) scale(1.28)}
 .study .mapLibrary,.creative .mapGameLab,.global .mapInternational{opacity:1}
 .scene>.building,.scene>.windows,.scene>.ground,.scene>.distantCampus{display:none}
@@ -513,4 +513,35 @@
 /* Pause the entire moving frame when the film playback is paused. */
 .paused,.paused *,.paused:before,.paused:after{
   animation-play-state:paused!important;
+}
+
+
+/* Camera and character blocking: the shot focuses on the real map landmark selected for each chapter. */
+.campusMapShot{
+  transform-origin:50% 50%;
+  transition:transform 1.25s cubic-bezier(.18,.72,.2,1);
+  will-change:transform;
+}
+.campusMapShot>img{filter:saturate(1.02) contrast(1.015) brightness(1.025)}
+.mapBuilding{transition:transform 1s cubic-bezier(.18,.72,.2,1),filter .8s,opacity .8s}
+.walker{
+  left:var(--walk-from);
+  top:var(--walk-from-y);
+  bottom:auto;
+  animation:sceneWalker 8.8s cubic-bezier(.42,.02,.28,1) both,walkerHop .55s ease-in-out infinite;
+}
+@keyframes sceneWalker{
+  0%{left:var(--walk-from);top:var(--walk-from-y)}
+  14%{top:calc(var(--walk-from-y) - 2%)}
+  100%{left:var(--walk-to);top:var(--walk-to-y)}
+}
+.sceneCaption{max-width:min(48%,650px)}
+@media(max-width:760px){
+  .campusMapShot{transform-origin:50% 50%}
+  .walker{animation-duration:7.8s,.55s}
+  .sceneCaption{max-width:calc(100% - 24px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .campusMapShot,.mapBuilding{transition:none!important}
+  .walker{animation:none!important;left:var(--walk-to);top:var(--walk-to-y)}
 }
