@@ -150,7 +150,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       <section className={styles.film} aria-live="polite">
         <div className={styles.frame}>
           <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter] + (!playing ? " " + styles.paused : "")} key={active}>
-            <div className={styles.campusMapShot} aria-hidden="true">
+            <div className={styles.campusMapShot} aria-hidden="true" style={{ transform: "scale(1.16)", transformOrigin: `${focusPlace?.x ?? 50}% ${focusPlace?.y ?? 50}%` }}>
               <img src="/aiu-campus-ground.svg" alt="" />
               <div className={`${styles.mapBuilding} ${styles.mapMain} ${focusBuilding === "main" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("main")}><Building kind="main"/><small>ALA-TOO · MAIN BLOCK</small></div>
               <div className={`${styles.mapBuilding} ${styles.mapLibrary} ${focusBuilding === "library" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("library")}><Building kind="library"/><small>LIBRARY</small></div>
