@@ -1712,3 +1712,103 @@
  .world-camera .campus-building .bld-label{min-width:54px;max-width:68px!important;font-size:6px!important;padding:2px 3px!important}
  .world-camera .campus-building.campus-main-building .bld-label{max-width:120px!important}
 }
+
+
+
+/* FINAL CAMPUS GRID RESET
+   One predictable anchor system replaces the conflicting historical overrides above. */
+.world-camera .campus-building,
+.world-camera .campus-building:not(.campus-main-building),
+.world-camera .campus-building.club-north,
+.world-camera .campus-building:not(.campus-main-building):hover,
+.world-camera .campus-building:hover,
+.world-camera .campus-building:focus-visible{
+  position:absolute!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  transform:translate(-50%,-50%)!important;
+  transform-origin:50% 50%!important;
+  width:clamp(78px,7.1cqw,112px)!important;
+  z-index:18!important;
+}
+.world-camera .campus-building.campus-building-club{
+  width:clamp(68px,6.2cqw,98px)!important;
+}
+.world-camera .campus-building.campus-main-building{
+  width:clamp(190px,15.5cqw,250px)!important;
+  z-index:20!important;
+}
+.world-camera .campus-building .bld-svg{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  flex:0 0 auto!important;
+  transform:none!important;
+  transform-origin:50% 90%!important;
+}
+.world-camera .campus-building .bld-label{
+  position:absolute!important;
+  top:100%!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  display:block!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:clamp(84px,8.4cqw,128px)!important;
+  padding:4px 7px!important;
+  margin-top:3px!important;
+  white-space:normal!important;
+  text-align:center!important;
+  line-height:1.12!important;
+  font-size:clamp(8px,.66cqw,10px)!important;
+  z-index:2!important;
+  border-radius:9px!important;
+  box-shadow:0 3px 8px #33495a20!important;
+}
+.world-camera .campus-building.campus-main-building .bld-label{
+  max-width:205px!important;
+  font-size:clamp(9px,.78cqw,12px)!important;
+  padding:5px 10px!important;
+}
+.world-camera .campus-building:hover .bld-svg,
+.world-camera .campus-building:focus-visible .bld-svg{
+  transform:translateY(-2px)!important;
+  filter:drop-shadow(0 8px 6px #43546b32)!important;
+}
+.world-camera .world-cat-friend{
+  transform:translate(-50%,-50%)!important;
+}
+.world-camera .world-cat-friend:hover{
+  transform:translate(-50%,-54%) scale(1.04)!important;
+}
+@media(max-width:700px){
+  .world-camera .campus-building,
+  .world-camera .campus-building:not(.campus-main-building),
+  .world-camera .campus-building.club-north,
+  .world-camera .campus-building:hover{
+    width:clamp(58px,10.4cqw,78px)!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  .world-camera .campus-building.campus-building-club{
+    width:clamp(52px,9cqw,68px)!important;
+  }
+  .world-camera .campus-building.campus-main-building{
+    width:clamp(132px,22cqw,166px)!important;
+  }
+  .world-camera .campus-building .bld-label{
+    max-width:clamp(62px,13cqw,84px)!important;
+    font-size:clamp(6px,1.15cqw,8px)!important;
+    padding:2px 4px!important;
+  }
+  .world-camera .campus-building.campus-main-building .bld-label{
+    max-width:140px!important;
+    font-size:8px!important;
+  }
+}
