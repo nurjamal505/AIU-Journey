@@ -164,7 +164,8 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.lamp + " " + styles.lampOne}/><div className={styles.lamp + " " + styles.lampTwo}/>
             <div className={styles.tree + " " + styles.treeOne} aria-hidden="true"/><div className={styles.tree + " " + styles.treeTwo} aria-hidden="true"/>
             <div className={styles.locationDecor} aria-hidden="true"><span/><span/><span/><span/></div>
-            <div className={styles.cultureSet + " " + (current.scene === "global" ? styles.cultureGermany : styles.cultureKyrgyz)} aria-hidden="true">
+            {current.scene === "global" && <div className={styles.germanyBackdrop} aria-hidden="true"><div className={styles.germanAlps}/><div className={styles.germanCampus}><div className={styles.germanRoof}/><div className={styles.germanTower}/><div className={styles.germanWindows}/><div className={styles.germanDoor}/></div><div className={styles.germanPath}/></div>}
+             <div className={styles.cultureSet + " " + (current.scene === "global" ? styles.cultureGermany : styles.cultureKyrgyz)} aria-hidden="true">
               <div className={styles.cultureHouse}><i/><b/></div>
               <span className={styles.cultureSymbol}>{current.scene === "global" ? "ZITHER" : "KOMUZ"}</span>
               <span className={`${styles.cultureFlag} ${current.scene === "global" ? styles.flagGermany : styles.flagKyrgyz}` } aria-label={current.scene === "global" ? "German flag" : "Kyrgyzstan flag"} />
