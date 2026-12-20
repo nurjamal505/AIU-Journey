@@ -106,7 +106,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
     <main className={styles.screen}>
       <header className={styles.top}>
         <div className={styles.brand}><span className={styles.brandMark}>A</span><span><b>ALA-TOO JOURNEY</b><small>AN INTERACTIVE STUDENT FILM</small></span></div>
-        <div className={styles.student}><span className={styles.avatar}><ChibiSvg style="girl" look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><span><b>{student.name}</b><small>{student.program}</small></span></div>
+        <div className={styles.student}><span className={styles.avatar}><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><span><b>{student.name}</b><small>{student.program}</small></span></div>
       </header>
 
       <section className={styles.intro}>
