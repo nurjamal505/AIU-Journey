@@ -5,7 +5,7 @@ import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight, Music2, V
 import styles from "./StoryMode.module.css";
 import { ChibiSvg } from "./Chibi";
 import { Building } from "./CampusArt";
-import type { Student } from "@/data/demo";
+import { campusPlaces, type Student } from "@/data/demo";
 
 type Props = { student: Student; onExploreMap: () => void };
 type Filter = "cinema" | "sakura" | "golden" | "aurora" | "dream";
@@ -54,7 +54,16 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const chapters = useMemo(() => buildChapters(student), [student]);
   const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", country: undefined };
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
-  const focusBuilding = current.scene === "arrival" ? "main" : current.scene === "study" ? "library" : current.scene === "creative" ? "gamelab" : current.scene === "global" ? "international" : "faculty";
+  const focusBuilding = current.scene === "arrival" ? "main" : current.scene === "study" ? "library" : current.scene === "creative" ? "gamelab" : current.scene === "global" ? "international" : "main";
+  const focusPlace = campusPlaces.find((place) => place.id === focusBuilding);
+  const sceneTargets: Record<string, number> = { arrival: 50, study: 12, creative: 63, global: 90, future: 50 };
+  const walkTo = sceneTargets[current.scene] ?? 50;
+  const previousScene = chapters[Math.max(0, active - 1)]?.scene ?? "arrival";
+  const walkFrom = active === 0 ? 8 : sceneTargets[previousScene] ?? 8;
+  const buildingStyle = (id: string) => {
+    const place = campusPlaces.find((item) => item.id === id);
+    return { left: `${place?.x ?? 50}%`, top: `${place?.y ?? 50}%` };
+  };
 
   useEffect(() => {
     if (!playing || finished) return;
@@ -141,11 +150,11 @@ export default function StoryMode({ student, onExploreMap }: Props) {
           <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter]} key={active}>
             <div className={styles.campusMapShot} aria-hidden="true">
               <img src="/aiu-campus-ground.svg" alt="" />
-              <div className={`${styles.mapBuilding} ${styles.mapMain} ${focusBuilding === "main" ? styles.mapBuildingFocus : ""}`}><Building kind="main"/><small>ALA-TOO · MAIN BLOCK</small></div>
-              <div className={`${styles.mapBuilding} ${styles.mapLibrary} ${focusBuilding === "library" ? styles.mapBuildingFocus : ""}`}><Building kind="library"/><small>LIBRARY</small></div>
-              <div className={`${styles.mapBuilding} ${styles.mapFaculty} ${focusBuilding === "faculty" ? styles.mapBuildingFocus : ""}`}><Building kind="faculty"/><small>FACULTY</small></div>
-              <div className={`${styles.mapBuilding} ${styles.mapGameLab} ${focusBuilding === "gamelab" ? styles.mapBuildingFocus : ""}`}><Building kind="gamelab"/><small>GAMELAB</small></div>
-              <div className={`${styles.mapBuilding} ${styles.mapInternational} ${focusBuilding === "international" ? styles.mapBuildingFocus : ""}`}><Building kind="international"/><small>INTERNATIONAL OFFICE</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapMain} ${focusBuilding === "main" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("main")}><Building kind="main"/><small>ALA-TOO · MAIN BLOCK</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapLibrary} ${focusBuilding === "library" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("library")}><Building kind="library"/><small>LIBRARY</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapFaculty} ${focusBuilding === "faculty" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("faculty")}><Building kind="faculty"/><small>FACULTY</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapGameLab} ${focusBuilding === "gamelab" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("gamelab")}><Building kind="gamelab"/><small>GAMELAB</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapInternational} ${focusBuilding === "international" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("international")}><Building kind="international"/><small>INTERNATIONAL OFFICE</small></div>
             </div>
             <div className={styles.skyGlow}/><div className={styles.sun}/><div className={styles.mountains}/>
             <div className={styles.cloud + " " + styles.cloudOne}/><div className={styles.cloud + " " + styles.cloudTwo}/>
@@ -154,20 +163,20 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.windows}/>
             <div className={styles.ground}><span/><span/><span/></div>
             <div className={styles.lamp + " " + styles.lampOne}/><div className={styles.lamp + " " + styles.lampTwo}/>
-            <div className={styles.tree + " " + styles.treeOne}>✿</div><div className={styles.tree + " " + styles.treeTwo}>✿</div>
-            <div className={styles.locationDecor} aria-hidden="true"><span>✦</span><span>✧</span><span>◇</span><span>✧</span></div>
+            <div className={styles.tree + " " + styles.treeOne} aria-hidden="true"/><div className={styles.tree + " " + styles.treeTwo} aria-hidden="true"/>
+            <div className={styles.locationDecor} aria-hidden="true"><span/><span/><span/><span/></div>
             <div className={styles.cultureSet + " " + (current.scene === "global" ? styles.cultureGermany : styles.cultureKyrgyz)} aria-hidden="true">
               <div className={styles.cultureHouse}><i/><b/></div>
               <span className={styles.cultureSymbol}>{current.scene === "global" ? "ZITHER" : "KOMUZ"}</span>
               <span className={`${styles.cultureFlag} ${current.scene === "global" ? styles.flagGermany : styles.flagKyrgyz}` } aria-label={current.scene === "global" ? "German flag" : "Kyrgyzstan flag"} />
               <small>{current.scene === "global" ? "BAVARIA · GERMANY" : "KYRGYZSTAN · HERITAGE"}</small>
             </div>
-            <div className={styles.filmPetals} aria-hidden="true"><span>✿</span><span>✦</span><span>❀</span><span>✧</span><span>✿</span></div>
+            <div className={styles.filmPetals} aria-hidden="true"><span/><span/><span/><span/><span/></div>
             <div className={styles.sceneProps} aria-hidden="true">{current.scene === "study" ? <><span className={styles.bookStack}><BookOpen/></span><span className={styles.deskProp}><Flower2/></span><span className={styles.laptopProp}><Laptop/></span></> : current.scene === "creative" ? <><span className={styles.bookStack}><Sparkles/></span><span className={styles.deskProp}><Palette/></span><span className={styles.laptopProp}><Laptop/></span></> : current.scene === "global" ? <><span className={styles.bookStack}><BookOpen/></span><span className={styles.deskProp}><Plane/></span><span className={styles.laptopProp}><Sparkles/></span></> : current.scene === "future" ? <><span className={styles.bookStack}><Sparkles/></span><span className={styles.deskProp}><Flower2/></span><span className={styles.laptopProp}><BookOpen/></span></> : <><span className={styles.bookStack}><Flower2/></span><span className={styles.deskProp}><BookOpen/></span><span className={styles.laptopProp}><Sparkles/></span></>}</div>
-            {(current.scene === "creative" || current.scene === "global") && <div className={styles.companion} key={"friend-" + active}><span><ChibiSvg style={student.characterStyle === "boy" ? "girl" : "boy"} look={{ hair: student.characterStyle === "boy" ? "#211923" : "#302431", hairHi: "#827084", eyes: "#26364e", top: "#8a648f", bottom: "#394c68", accent: "#e8c17b" }}/></span><small>{current.scene === "global" ? "NEW FRIENDS" : "GAMELAB TEAM"}</small></div>}
+            
             {current.country && <div className={styles.countryCard}><span className={`${styles.flagBadge} ${current.country.countryCode === "DE" ? styles.flagGermany : styles.flagKyrgyz}` } aria-label={`${current.country.countryName} flag`} /><div><b>{current.country.countryName}</b><small>{current.country.kind === "dual-degree" ? "DUAL DEGREE" : "ACADEMIC EXCHANGE"} · {current.country.institution}</small></div></div>}
             <div className={styles.sceneLocation}><span>LOCATION</span><b>{current.scene === "arrival" ? "AIU · MAIN CAMPUS" : current.scene === "study" ? "UNIVERSITY LIBRARY" : current.scene === "creative" ? "GAMELAB · CREATIVE STUDIO" : current.scene === "global" ? (current.country?.institution ?? "INTERNATIONAL CAMPUS") : "THE NEXT CHAPTER"}</b></div>
-            <div className={styles.walker} key={active}><span><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
+            <div className={styles.walker} key={active} style={{ "--walk-from": `${walkFrom}%`, "--walk-to": `${walkTo}%` } as React.CSSProperties}><span><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
             <div className={styles.filmGrain}/><div className={styles.vignette}/>
             <div className={styles.sceneCaption}><small>{current.year} · {current.place}</small><b>{current.title}</b><span>{current.copy}</span></div>
             <div className={styles.chapterCount}>{String(active + 1).padStart(2, "0")} <i/> {String(chapters.length).padStart(2, "0")}</div>
