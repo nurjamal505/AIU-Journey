@@ -10,11 +10,11 @@ type Props = { student: Student; onExploreMap: () => void };
 type Filter = "cinema" | "sakura" | "golden";
 
 const chapterCopy: Record<string, { place: string; title: string; copy: string; stat: string; landmark: string; scene: string; icon: string }> = {
-  admission: { icon: "✦", place: "21 ИЮЛЯ 2023", title: "Всё началось с одного шага", copy: "21 июля 2023 года я прошла регистрацию в Ala-Too International University. Так началась моя история: новый университет, незнакомые люди и множество возможностей, о которых я тогда ещё не знала.", stat: "Поступление и начало пути в AIU", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", scene: "arrival" },
-  "first-year": { icon: "⌁", place: "2023–2024 · ПЕРВЫЙ ГОД", title: "Я находила свой ритм", copy: "Первый учебный год стал временем адаптации: новые предметы, первые проекты и знакомство с университетской жизнью. Постепенно я начала понимать, в каком направлении хочу развиваться.", stat: "Первый академический год", landmark: "ПЕРВЫЕ ШАГИ · УЧЁБА И ОТКРЫТИЯ", scene: "study" },
-  gamelab: { icon: "✧", place: "МАРТ – ИЮНЬ 2025 · GAMELAB", title: "От интереса к созданию", copy: "В 2025 году я стала участницей GameLab Club. Для меня это возможность соединить творческие идеи и технологии, пробовать новое и учиться через создание собственных проектов.", stat: "GameLab Club · участница", landmark: "GAMELAB · CREATIVE TECHNOLOGY", scene: "creative" },
-  hof: { icon: "◇", place: "2025–2026 · ГЕРМАНИЯ", title: "Мой мир стал шире", copy: "В моей истории появилась международная академическая мобильность в Hof University, Германия. Новый образовательный опыт и другая среда помогли взглянуть на привычные вещи по-новому.", stat: "International Academic Mobility · Hof University", landmark: "HOF UNIVERSITY · GERMANY", scene: "global" },
-  next: { icon: "✦", place: "СЛЕДУЮЩАЯ ГЛАВА", title: "История продолжается", copy: "Я уже прошла часть пути, но впереди ещё много возможностей. Следующие главы будут зависеть от моих решений, проектов, людей и открытий, которые ещё ждут меня.", stat: "156 кредитов · 7 семестр · путь продолжается", landmark: "TO BE CONTINUED…", scene: "future" },
+  admission: { icon: "✦", place: "21 ИЮЛЯ 2023", title: "Всё началось с одного шага", copy: "21 июля 2023 года я зарегистрировалась в Ala-Too International University. Это была точка отсчёта: новый кампус, новая специальность и незнакомая университетская жизнь. Впереди были лекции, дедлайны, первые знакомства и вопросы о том, кем я хочу стать. Тогда я ещё не знала, что этот путь приведёт меня к GameLab, международному опыту и собственным проектам.", stat: "Поступление и начало пути в AIU", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", scene: "arrival" },
+  "first-year": { icon: "⌁", place: "2023–2024 · ПЕРВЫЙ ГОД", title: "Я находила свой ритм", copy: "Первый год научил меня привыкать к новому ритму и постепенно находить своё место. Я осваивала программу Creative Industries Foundation, знакомилась с разными дисциплинами и училась соединять творческое мышление с технологиями. В моём учебном профиле отмечены A+ по Startup: From Idea to Launch, Design Thinking и History of Kyrgyzstan. Это не просто оценки, а следы усилий, любопытства и роста.", stat: "Первый академический год", landmark: "ПЕРВЫЕ ШАГИ · УЧЁБА И ОТКРЫТИЯ", scene: "study" },
+  gamelab: { icon: "✧", place: "МАРТ – ИЮНЬ 2025 · GAMELAB", title: "От интереса к созданию", copy: "Весной 2025 года началась моя глава GameLab Club. Я стала участницей сообщества, где можно исследовать игровые идеи, дизайн и цифровое творчество. Мне близок путь от простого вопроса «а что, если?» до прототипа, который можно показать, проверить и улучшить. Этот опыт укрепил мой интерес к созданию интерактивных проектов.", stat: "GameLab Club · участница", landmark: "GAMELAB · CREATIVE TECHNOLOGY", scene: "creative" },
+  hof: { icon: "◇", place: "2025–2026 · ГЕРМАНИЯ", title: "Мой мир стал шире", copy: "В 2025–2026 годах мой путь вышел за пределы привычного кампуса: в профиле отмечена международная академическая мобильность в Hof University, Германия. Другая образовательная среда открывает возможность сравнить подходы, встретить людей с другим опытом и посмотреть на собственные цели шире. Это важная глава не потому, что путь стал легче, а потому, что горизонт стал больше.", stat: "International Academic Mobility · Hof University", landmark: "HOF UNIVERSITY · GERMANY", scene: "global" },
+  next: { icon: "✦", place: "СЛЕДУЮЩАЯ ГЛАВА", title: "История продолжается", copy: "Сегодня в моём демонстрационном профиле указаны 156 кредитов, 7-й семестр, GPA 3.24 и средний балл 82.42. Эти цифры фиксируют пройденную часть пути, но не описывают всё: проекты, сомнения, маленькие победы и людей, которые встретились по дороге. Следующая глава ещё не написана. Её создадут новые идеи, решения и возможности.", stat: "156 кредитов · 7 семестр · путь продолжается", landmark: "TO BE CONTINUED…", scene: "future" },
 };
 
 function buildChapters(student: Student) {
@@ -47,7 +47,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const audioRef = useRef<AudioContext | null>(null);
   const noteRef = useRef(0);
   const chapters = useMemo(() => buildChapters(student), [student]);
-  const current = chapters[Math.min(active, chapters.length - 1)];
+  const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY" };
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
 
   useEffect(() => {
@@ -140,7 +140,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
               <button className={styles.play} onClick={() => { if (finished) replay(); else setPlaying((value) => !value); }} aria-label={playing ? "Pause story" : "Play story"}>{playing ? <Pause/> : finished ? <RotateCcw/> : <Play/>}</button>
               <button onClick={next} aria-label="Next chapter"><ChevronRight/></button>
             </div>
-            <div className={styles.playState}>{finished ? "THE END · FOR NOW" : playing ? "PLAYING YOUR STORY" : "PAUSED · TAKE YOUR TIME"}</div>
+            <div className={styles.playState}>{finished ? "КОНЕЦ ЭТОЙ ГЛАВЫ · ДАЛЬШЕ БОЛЬШЕ" : playing ? "МОЯ ИСТОРИЯ · ВОСПРОИЗВЕДЕНИЕ" : "ПАУЗА · МОЖНО ПРОДОЛЖИТЬ"}</div>
             <div className={styles.soundControls}>
               <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? "MUSIC ON" : "MUSIC OFF"}</span></button>
               <button onClick={() => setMuted((value) => !value)} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}</button>
@@ -159,7 +159,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       </section>
 
       <section className={styles.timeline}>
-        <div className={styles.timelineHead}><div><span className={styles.kicker}>YOUR TIMELINE</span><h3>Пять глав моей истории</h3></div><div className={styles.filters}><span>VISUAL MOOD</span><button className={filter === "cinema" ? styles.filterActive : ""} onClick={() => setFilter("cinema")}>CINEMA</button><button className={filter === "sakura" ? styles.filterActive : ""} onClick={() => setFilter("sakura")}>SAKURA</button><button className={filter === "golden" ? styles.filterActive : ""} onClick={() => setFilter("golden")}>GOLDEN</button></div></div>
+        <div className={styles.timelineHead}><div><span className={styles.kicker}>YOUR TIMELINE</span><h3>Мой путь: от первого дня до новых горизонтов</h3></div><div className={styles.filters}><span>VISUAL MOOD</span><button className={filter === "cinema" ? styles.filterActive : ""} onClick={() => setFilter("cinema")}>CINEMA</button><button className={filter === "sakura" ? styles.filterActive : ""} onClick={() => setFilter("sakura")}>SAKURA</button><button className={filter === "golden" ? styles.filterActive : ""} onClick={() => setFilter("golden")}>GOLDEN</button></div></div>
         <div className={styles.steps}>{chapters.map((chapter, index) => <button key={chapter.scene} className={index === active ? styles.activeStep : index < active ? styles.doneStep : ""} onClick={() => { setActive(index); setPlaying(false); setFinished(false); }}><span>{chapter.icon}</span><b>{chapter.year}</b><small>{chapter.place}</small></button>)}</div>
       </section>
 
