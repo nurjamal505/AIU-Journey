@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight, Music2, VolumeX, Volume2, Film } from "lucide-react";
 import styles from "./StoryMode.module.css";
 import { ChibiSvg } from "./Chibi";
+import { Building } from "./CampusArt";
+import { KyrgyzCat } from "./JourneyWorld";
 import type { Student } from "@/data/demo";
 
 type Props = { student: Student; onExploreMap: () => void };
@@ -43,7 +45,7 @@ function buildChapters(student: Student) {
 }
 
 const kyrgyzMelody = [293.66, 349.23, 392, 440, 392, 349.23, 293.66, 261.63, 293.66, 392, 440, 523.25, 440, 392, 349.23, 293.66];
-const germanMelody = [293.66, 369.99, 440, 493.88, 440, 369.99, 329.63, 293.66, 349.23, 440, 523.25, 493.88, 440, 369.99, 329.63, 293.66];
+const germanMelody = [293.66, 369.99, 440, 369.99, 440, 493.88, 440, 369.99, 329.63, 392, 493.88, 440, 392, 349.23, 440, 392];
 
 export default function StoryMode({ student, onExploreMap }: Props) {
   const [active, setActive] = useState(0);
@@ -57,6 +59,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
   const chapters = useMemo(() => buildChapters(student), [student]);
   const current = chapters[Math.min(active, Math.max(0, chapters.length - 1))] ?? { icon: "✦", place: "МОЯ ИСТОРИЯ", year: "2023–2026", title: "Мой путь в Ala-Too", copy: "История студента начинается с первого шага и складывается из учебных открытий, проектов и встреч.", scene: "arrival", stat: "Ala-Too International University", landmark: "ALA-TOO INTERNATIONAL UNIVERSITY", country: undefined };
   const progress = useMemo(() => ((active + 1) / chapters.length) * 100, [active, chapters.length]);
+  const focusBuilding = current.scene === "arrival" ? "main" : current.scene === "study" ? "library" : current.scene === "creative" ? "gamelab" : current.scene === "global" ? "international" : "faculty";
 
   useEffect(() => {
     if (!playing || finished) return;
@@ -89,11 +92,15 @@ export default function StoryMode({ student, onExploreMap }: Props) {
         osc.connect(filterNode); filterNode.connect(gain); gain.connect(ctx.destination);
         osc.start(start); osc.stop(start + decay + 0.025);
       };
-      playNote(frequency, now, isGerman ? 0.008 : 0.016, isGerman ? 0.46 : 0.34);
-      if (noteRef.current % 4 === 0) {
-        playNote(frequency / 2, now + 0.035, 0.006, isGerman ? 0.72 : 0.48, true);
+      playNote(frequency, now, isGerman ? 0.012 : 0.016, isGerman ? 0.62 : 0.34);
+      if (isGerman) {
+        const beat = noteRef.current % 3;
+        if (beat === 1) playNote(frequency / 2, now + 0.025, 0.008, 0.82);
+        if (beat === 2) playNote(frequency * 1.25, now + 0.04, 0.004, 0.58, true);
+      } else if (noteRef.current % 4 === 0) {
+        playNote(frequency / 2, now + 0.035, 0.006, 0.48, true);
       }
-    }, isGerman ? 560 : 430);
+    }, isGerman ? 500 : 430);
     return () => window.clearInterval(timer);
   }, [musicOn, muted, current.scene, current.country?.countryCode]);
 
@@ -130,7 +137,15 @@ export default function StoryMode({ student, onExploreMap }: Props) {
 
       <section className={styles.film} aria-live="polite">
         <div className={styles.frame}>
-          <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter]}>
+          <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter]} key={active}>
+            <div className={styles.campusMapShot} aria-hidden="true">
+              <img src="/aiu-campus-ground.svg" alt="" />
+              <div className={`${styles.mapBuilding} ${styles.mapMain} ${focusBuilding === "main" ? styles.mapBuildingFocus : ""}`}><Building kind="main"/><small>ALA-TOO · MAIN BLOCK</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapLibrary} ${focusBuilding === "library" ? styles.mapBuildingFocus : ""}`}><Building kind="library"/><small>LIBRARY</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapFaculty} ${focusBuilding === "faculty" ? styles.mapBuildingFocus : ""}`}><Building kind="faculty"/><small>FACULTY</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapGameLab} ${focusBuilding === "gamelab" ? styles.mapBuildingFocus : ""}`}><Building kind="gamelab"/><small>GAMELAB</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapInternational} ${focusBuilding === "international" ? styles.mapBuildingFocus : ""}`}><Building kind="international"/><small>INTERNATIONAL OFFICE</small></div>
+            </div>
             <div className={styles.skyGlow}/><div className={styles.sun}/><div className={styles.mountains}/>
             <div className={styles.cloud + " " + styles.cloudOne}/><div className={styles.cloud + " " + styles.cloudTwo}/>
             <div className={styles.distantCampus}><i/><i/><i/></div>
@@ -146,8 +161,9 @@ export default function StoryMode({ student, onExploreMap }: Props) {
               <span className={styles.cultureFlag}>{current.scene === "global" ? "🇩🇪" : "🇰🇬"}</span>
               <small>{current.scene === "global" ? "BAVARIA · GERMANY" : "KYRGYZSTAN · HERITAGE"}</small>
             </div>
-            <div className={styles.filmCat + " " + styles.filmCatOne} aria-hidden="true"><span>🐈</span><small>МЯУ!</small></div>
-            <div className={styles.filmCat + " " + styles.filmCatTwo} aria-hidden="true"><span>🐈‍⬛</span></div>
+            <div className={`${styles.campusCat} ${styles.campusCatAkMoor}`} aria-label="AIU campus cat Ak-Moor"><KyrgyzCat outfit="white kalpak" fur="#f2eee5" pattern="calico"/><small>AK-MOOR</small></div>
+            <div className={`${styles.campusCat} ${styles.campusCatBaiBarys}`} aria-label="AIU campus cat Bai-Barys"><KyrgyzCat outfit="blue chapan" fur="#777d84" pattern="silver-tabby"/><small>BAI-BARYS</small></div>
+            <div className={`${styles.campusCat} ${styles.campusCatKymyz}`} aria-label="AIU campus cat Kymyz"><KyrgyzCat outfit="red velvet vest" fur="#d88943" pattern="ginger-tabby"/><small>KYMYZ</small></div>
             <div className={styles.filmPetals} aria-hidden="true"><span>✿</span><span>✦</span><span>❀</span><span>✧</span><span>✿</span></div>
             <div className={styles.sceneProps} aria-hidden="true">{current.scene === "study" ? <><span className={styles.bookStack}>📚</span><span className={styles.deskProp}>🪴</span><span className={styles.laptopProp}>💻</span></> : current.scene === "creative" ? <><span className={styles.bookStack}>🎮</span><span className={styles.deskProp}>🎨</span><span className={styles.laptopProp}>🖥️</span></> : current.scene === "global" ? <><span className={styles.bookStack}>🧳</span><span className={styles.deskProp}>✈️</span><span className={styles.laptopProp}>🌍</span></> : current.scene === "future" ? <><span className={styles.bookStack}>✨</span><span className={styles.deskProp}>🌙</span><span className={styles.laptopProp}>🌠</span></> : <><span className={styles.bookStack}>🌷</span><span className={styles.deskProp}>🕊️</span><span className={styles.laptopProp}>🎓</span></>}</div>
             {(current.scene === "creative" || current.scene === "global") && <div className={styles.companion} key={"friend-" + active}><span><ChibiSvg style={student.characterStyle === "boy" ? "girl" : "boy"} look={{ hair: student.characterStyle === "boy" ? "#211923" : "#302431", hairHi: "#827084", eyes: "#26364e", top: "#8a648f", bottom: "#394c68", accent: "#e8c17b" }}/></span><small>{current.scene === "global" ? "NEW FRIENDS" : "GAMELAB TEAM"}</small></div>}
@@ -170,7 +186,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             </div>
             <div className={styles.playState}>{finished ? "КОНЕЦ ЭТОЙ ГЛАВЫ · ДАЛЬШЕ БОЛЬШЕ" : playing ? "МОЯ ИСТОРИЯ · ВОСПРОИЗВЕДЕНИЕ" : "ПАУЗА · МОЖНО ПРОДОЛЖИТЬ"}</div>
             <div className={styles.soundControls}>
-              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "BAVARIAN ZITHER" : "KYRGYZ KOMUZ") : "MUSIC OFF"}</span></button>
+              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "GERMAN WALTZ" : "KYRGYZ KOMUZ") : "MUSIC OFF"}</span></button>
               <button onClick={() => setMuted((value) => !value)} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}</button>
             </div>
           </div>
@@ -195,7 +211,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
         <div><b>YOUR STORY CAN ALWAYS BE REVISITED.</b><small>Explore the campus map or replay this journey at any time.</small></div>
         <div className={styles.footerActions}><button className={styles.secondary} onClick={replay}><RotateCcw size={17}/> Watch again</button><button className={styles.primary} onClick={onExploreMap}><MapPinned size={17}/> Explore campus map</button></div>
       </footer>
-      <p className={styles.disclaimer}>ЛИЧНАЯ ДЕМО-ИСТОРИЯ · Даты и достижения взяты из демонстрационного профиля Nurjamal. Музыка создана специально для фильма и стилизована под комуз и баварскую цитру. Это не подключение к официальной системе AIU.</p>
+      <p className={styles.disclaimer}>ЛИЧНАЯ ДЕМО-ИСТОРИЯ · Даты и достижения взяты из демонстрационного профиля Nurjamal. Музыка создана специально для фильма: комузный мотив для глав AIU и оригинальный немецкий вальсовый мотив для главы Hof. Культурные сцены художественные. Это не подключение к официальной системе AIU.</p>
     </main>
   );
 }
