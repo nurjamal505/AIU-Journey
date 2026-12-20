@@ -159,7 +159,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
 
       <section className={styles.film} aria-live="polite">
         <div className={styles.frame}>
-          <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter] + (!playing ? " " + styles.paused : "")} key={active}>
+          <div className={styles.scene + " " + styles[current.scene] + " " + styles["filter" + filter] + (!playing ? " " + styles.paused : "")}>
             <div className={styles.campusMapShot} aria-hidden="true" style={{ transform: "scale(1.16)", transformOrigin: `${focusPlace?.x ?? 50}% ${focusPlace?.y ?? 50}%` }}>
               <img src="/aiu-campus-ground.svg" alt="" />
               <div className={`${styles.mapBuilding} ${styles.mapMain} ${focusBuilding === "main" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("main")}><Building kind="main"/><small>ALA-TOO · MAIN BLOCK</small></div>
@@ -191,7 +191,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             <div className={styles.sceneLocation}><span>LOCATION</span><b>{current.scene === "arrival" ? "AIU · MAIN CAMPUS" : current.scene === "study" ? "UNIVERSITY LIBRARY" : current.scene === "creative" ? "GAMELAB · CREATIVE STUDIO" : current.scene === "global" ? (current.country?.institution ?? "INTERNATIONAL CAMPUS") : "THE NEXT CHAPTER"}</b></div>
             <div className={styles.walker} key={active} style={{ "--walk-from": `${walkFrom}%`, "--walk-to": `${walkTo}%`, "--walk-from-y": `${walkFromY}%`, "--walk-to-y": `${walkToY}%` } as CSSProperties}><span><ChibiSvg style={student.characterStyle ?? "girl"} look={{ hair: "#17131c", hairHi: "#66576d", eyes: "#171322", top: "#536f9c", bottom: "#a66f91", accent: "#f1bfd0" }}/></span><small>{student.name.split(" ")[0]}</small></div>
             <div className={styles.filmGrain}/><div className={styles.vignette}/>
-            <div className={styles.sceneCaption}><small>{current.year} · {current.place}</small><b>{current.title}</b><span>{current.copy}</span></div>
+            <div className={styles.sceneCaption} key={active}><small>{current.year} · {current.place}</small><b>{current.title}</b><span>{current.copy}</span></div>
             <div className={styles.chapterCount}>{String(active + 1).padStart(2, "0")} <i/> {String(chapters.length).padStart(2, "0")}</div>
             <div className={styles.landmarkTag}>{current.landmark}</div>
           </div>
