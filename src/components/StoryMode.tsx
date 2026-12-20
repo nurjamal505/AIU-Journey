@@ -79,19 +79,19 @@ export default function StoryMode({ student, onExploreMap }: Props) {
       const frequency = motif[noteRef.current++ % motif.length];
       const playNote = (hz: number, start: number, volume: number, decay: number, overtone = false) => {
         const osc = ctx.createOscillator(), gain = ctx.createGain(), filterNode = ctx.createBiquadFilter();
-        osc.type = isGerman ? "sawtooth" : "triangle";
+        osc.type = "triangle";
         osc.frequency.setValueAtTime(overtone ? hz * 2 : hz, start);
         filterNode.type = "lowpass";
-        filterNode.frequency.setValueAtTime(isGerman ? 1250 : 2600, start);
+        filterNode.frequency.setValueAtTime(isGerman ? 3200 : 2600, start);
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(volume, start + (isGerman ? 0.055 : 0.012));
+        gain.gain.exponentialRampToValueAtTime(volume, start + (isGerman ? 0.018 : 0.012));
         gain.gain.exponentialRampToValueAtTime(0.0001, start + decay);
         osc.connect(filterNode); filterNode.connect(gain); gain.connect(ctx.destination);
         osc.start(start); osc.stop(start + decay + 0.025);
       };
-      playNote(frequency, now, isGerman ? 0.008 : 0.016, isGerman ? 0.58 : 0.34);
+      playNote(frequency, now, isGerman ? 0.008 : 0.016, isGerman ? 0.46 : 0.34);
       if (noteRef.current % 4 === 0) {
-        playNote(frequency / 2, now + 0.035, 0.006, isGerman ? 0.82 : 0.48, true);
+        playNote(frequency / 2, now + 0.035, 0.006, isGerman ? 0.72 : 0.48, true);
       }
     }, isGerman ? 560 : 430);
     return () => window.clearInterval(timer);
@@ -170,7 +170,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
             </div>
             <div className={styles.playState}>{finished ? "КОНЕЦ ЭТОЙ ГЛАВЫ · ДАЛЬШЕ БОЛЬШЕ" : playing ? "МОЯ ИСТОРИЯ · ВОСПРОИЗВЕДЕНИЕ" : "ПАУЗА · МОЖНО ПРОДОЛЖИТЬ"}</div>
             <div className={styles.soundControls}>
-              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "GERMAN FOLK" : "KYRGYZ KOMUZ") : "MUSIC OFF"}</span></button>
+              <button onClick={toggleMusic} className={musicOn ? styles.soundActive : ""} aria-label={musicOn ? "Pause music" : "Play music"}><Music2 size={15}/><span>{musicOn ? (current.scene === "global" ? "BAVARIAN ZITHER" : "KYRGYZ KOMUZ") : "MUSIC OFF"}</span></button>
               <button onClick={() => setMuted((value) => !value)} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}</button>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
         <div><b>YOUR STORY CAN ALWAYS BE REVISITED.</b><small>Explore the campus map or replay this journey at any time.</small></div>
         <div className={styles.footerActions}><button className={styles.secondary} onClick={replay}><RotateCcw size={17}/> Watch again</button><button className={styles.primary} onClick={onExploreMap}><MapPinned size={17}/> Explore campus map</button></div>
       </footer>
-      <p className={styles.disclaimer}>ЛИЧНАЯ ДЕМО-ИСТОРИЯ · Даты и достижения взяты из демонстрационного профиля Nurjamal. Это не подключение к официальной системе AIU.</p>
+      <p className={styles.disclaimer}>ЛИЧНАЯ ДЕМО-ИСТОРИЯ · Даты и достижения взяты из демонстрационного профиля Nurjamal. Музыка создана специально для фильма и стилизована под комуз и баварскую цитру. Это не подключение к официальной системе AIU.</p>
     </main>
   );
 }
