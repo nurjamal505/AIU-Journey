@@ -154,7 +154,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
               <img src="/aiu-campus-ground.svg" alt="" />
               <div className={`${styles.mapBuilding} ${styles.mapMain} ${focusBuilding === "main" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("main")}><Building kind="main"/><small>ALA-TOO · MAIN BLOCK</small></div>
               <div className={`${styles.mapBuilding} ${styles.mapLibrary} ${focusBuilding === "library" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("library")}><Building kind="library"/><small>LIBRARY</small></div>
-              <div className={`${styles.mapBuilding} ${styles.mapFaculty} ${focusBuilding === "faculty" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("faculty")}><Building kind="faculty"/><small>FACULTY</small></div>
+              <div className={`${styles.mapBuilding} ${styles.mapFaculty} `} style={buildingStyle("faculty")}><Building kind="faculty"/><small>FACULTY</small></div>
               <div className={`${styles.mapBuilding} ${styles.mapGameLab} ${focusBuilding === "gamelab" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("gamelab")}><Building kind="gamelab"/><small>GAMELAB</small></div>
               <div className={`${styles.mapBuilding} ${styles.mapInternational} ${focusBuilding === "international" ? styles.mapBuildingFocus : ""}`} style={buildingStyle("international")}><Building kind="international"/><small>INTERNATIONAL OFFICE</small></div>
             </div>
