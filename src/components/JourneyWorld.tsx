@@ -64,7 +64,10 @@ function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; patt
 
 // The avatar photo prop is intentionally unused: portraits are not rendered or uploaded anywhere.
 function ChibiAvatar({ style }: { avatar: string; style: "girl" | "boy" }) {
-  return <div className={"cb-wrap " + style}><ChibiSvg style={style} /></div>;
+  const look = style === "girl"
+    ? { hair: "#17131c", hairHi: "#75627c", eyes: "#171322", top: "#607ba9", bottom: "#a8759c", accent: "#f1c4d2" }
+    : { hair: "#24202a", hairHi: "#74657a", eyes: "#201a2b", top: "#5d8aaa", bottom: "#405878", accent: "#e9c47d" };
+  return <div className={"cb-wrap " + style}><ChibiSvg style={style} look={look} /></div>;
 }
 
 
