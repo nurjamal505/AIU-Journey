@@ -508,3 +508,9 @@
 @media(prefers-reduced-motion:reduce){
   .global .germanyBackdrop{animation:none}
 }
+
+
+/* Pause the entire moving frame when the film playback is paused. */
+.paused,.paused *,.paused:before,.paused:after{
+  animation-play-state:paused!important;
+}
