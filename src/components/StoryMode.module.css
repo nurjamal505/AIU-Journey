@@ -519,7 +519,7 @@
 /* Camera and character blocking: the shot focuses on the real map landmark selected for each chapter. */
 .campusMapShot{
   transform-origin:50% 50%;
-  transition:transform 1.25s cubic-bezier(.18,.72,.2,1);
+  transition:transform 1.25s cubic-bezier(.18,.72,.2,1),transform-origin 1.25s cubic-bezier(.18,.72,.2,1);
   will-change:transform;
 }
 .campusMapShot>img{filter:saturate(1.02) contrast(1.015) brightness(1.025)}
@@ -545,3 +545,7 @@
   .campusMapShot,.mapBuilding{transition:none!important}
   .walker{animation:none!important;left:var(--walk-to);top:var(--walk-to-y)}
 }
+
+.sceneCaption{animation:captionReveal .85s cubic-bezier(.2,.72,.2,1) both}
+@keyframes captionReveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.sceneCaption{animation:none!important}}
