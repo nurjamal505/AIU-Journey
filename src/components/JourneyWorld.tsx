@@ -13,9 +13,9 @@ type CatFriend = { id: string; name: string; x: number; y: number; outfit: strin
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const friends: CatFriend[] = [
-  { id: "ak-moor", name: "Ak-Moor", x: 2, y: 20, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
-  { id: "bai-barys", name: "Bai-Barys", x: 98, y: 20, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
-  { id: "kymyz", name: "Kymyz", x: 2, y: 65, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
+  { id: "ak-moor", name: "Ak-Moor", x: 4, y: 44, outfit: "white kalpak", fur: "#f2eee5", pattern: "calico", line: "Салам! Кош келиңиз! I am Ak-Moor. Welcome to our little campus! 🐾" },
+  { id: "bai-barys", name: "Bai-Barys", x: 96, y: 44, outfit: "blue chapan", fur: "#777d84", pattern: "silver-tabby", line: "Билим — түгөнбөгөн байлык! Knowledge is your superpower. ✨" },
+  { id: "kymyz", name: "Kymyz", x: 50, y: 78, outfit: "red velvet vest", fur: "#d88943", pattern: "ginger-tabby", line: "Take a break, досум! A little rest is part of the adventure. 🌷" },
 ];
 
 function KyrgyzCat({ outfit, fur, pattern }: { outfit: string; fur: string; pattern: string }) {
