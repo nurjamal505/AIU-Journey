@@ -312,13 +312,13 @@
 @media(max-width:720px){.cultureSymbol{font-size:7px;padding:5px}.cultureFlag{width:32px;height:21px}.flagBadge{width:32px;height:21px}}
 
 /* Character finish: selectors target the SVG's intentional global animation hooks. */
-:global(.cb-redrawn){overflow:visible;filter:drop-shadow(0 10px 12px #26354b2b)}
-:global(.cb-redrawn .cb-bob){transform-origin:60px 95px;animation:heroIdle 3.8s ease-in-out infinite}
-:global(.cb-redrawn .cb-eye){transform-box:fill-box;animation:heroBlink 6.2s infinite}
-:global(.cb-redrawn .cb-armL){transform-box:fill-box;animation:heroGesture 4.2s ease-in-out infinite}
-:global(.cb-redrawn .cb-armR){transform-box:fill-box;animation:heroGesture 4.6s ease-in-out infinite reverse}
-:global(.cb-redrawn .cb-kyrgyz-trim){filter:drop-shadow(0 1px 1px #fff7)}
+.scene :global(.cb-redrawn){overflow:visible;filter:drop-shadow(0 10px 12px #26354b2b)}
+.scene :global(.cb-redrawn .cb-bob){transform-origin:60px 95px;animation:heroIdle 3.8s ease-in-out infinite}
+.scene :global(.cb-redrawn .cb-eye){transform-box:fill-box;animation:heroBlink 6.2s infinite}
+.scene :global(.cb-redrawn .cb-armL){transform-box:fill-box;animation:heroGesture 4.2s ease-in-out infinite}
+.scene :global(.cb-redrawn .cb-armR){transform-box:fill-box;animation:heroGesture 4.6s ease-in-out infinite reverse}
+.scene :global(.cb-redrawn .cb-kyrgyz-trim){filter:drop-shadow(0 1px 1px #fff7)}
 @keyframes heroIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-.45deg)}}
 @keyframes heroBlink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.1)}}
 @keyframes heroGesture{0%,100%{transform:rotate(0)}45%{transform:rotate(-5deg)}}
-@media(prefers-reduced-motion:reduce){:global(.cb-redrawn *){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.scene :global(.cb-redrawn *){animation:none!important}}
