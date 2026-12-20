@@ -217,3 +217,52 @@
 @keyframes emblemPulse{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.13) rotate(5deg)}}
 @media(max-width:700px){.cultureSet{right:2%;top:42%;transform:scale(.78);transform-origin:right bottom}.filmCatOne{left:2%}.filmCatTwo{right:2%}.filmCat small{display:none}.filmPetals span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.filmCat span,.filmPetals span,.cultureSet,.cultureSymbol,.cultureFlag{animation:none!important}}
+
+
+/* The film now travels across the actual AIU campus map and uses the same building illustrations as the explorable world. */
+.scene{isolation:isolate;perspective:900px}
+.campusMapShot{position:absolute;inset:-3%;z-index:0;overflow:hidden;background:#b9d7c4;animation:mapCameraIn 1.2s cubic-bezier(.2,.7,.2,1) both}
+.campusMapShot>img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.88) contrast(1.02)}
+.campusMapShot:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#203b4b22 0%,transparent 42%,#203b4b55 100%);pointer-events:none}
+.mapBuilding{position:absolute;z-index:2;width:13%;min-width:54px;display:flex;flex-direction:column;align-items:center;gap:2px;transform:translate(-50%,-50%);filter:drop-shadow(0 7px 5px #243d4533);transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .8s,opacity .8s;opacity:.72}
+.mapBuilding svg{width:100%;height:auto;overflow:visible}
+.mapBuilding small{font:800 clamp(5px,.62vw,8px)/1 Arial,sans-serif;letter-spacing:.12em;color:#fff;text-shadow:0 1px 4px #173448;background:#24495caa;padding:3px 5px;border-radius:5px;white-space:nowrap}
+.mapMain{left:50%;top:51%;width:22%;z-index:4}
+.mapLibrary{left:12%;top:33%}
+.mapFaculty{left:88%;top:33%}
+.mapGameLab{left:63%;top:33%}
+.mapInternational{left:90%;top:51%}
+.mapBuildingFocus{opacity:1;z-index:6;transform:translate(-50%,-58%) scale(1.48);filter:drop-shadow(0 0 16px #fff1c9) drop-shadow(0 12px 9px #243d4566)}
+.arrival .mapMain{transform:translate(-50%,-58%) scale(1.08)}
+.study .mapLibrary,.creative .mapGameLab,.global .mapInternational,.future .mapFaculty{opacity:1}
+.scene>.building,.scene>.windows,.scene>.ground,.scene>.distantCampus{display:none}
+.scene>.mountains{opacity:.2;z-index:1}
+.scene>.skyGlow{z-index:1;mix-blend-mode:screen;opacity:.48}
+.scene>.sun{z-index:2;opacity:.68}
+.scene>.cloud{z-index:3}
+.scene>.tree{z-index:4}
+.scene>.cultureSet{z-index:5}
+.walker{z-index:8;animation:cinematicWalk 8.8s cubic-bezier(.45,0,.25,1) both}
+@keyframes cinematicWalk{0%{left:8%;transform:translateY(0) scale(.82)}18%{transform:translateY(-5px) scale(.9)}52%{left:42%;transform:translateY(0) scale(1.02)}78%{left:55%;transform:translateY(-4px) scale(1.08)}100%{left:67%;transform:translateY(0) scale(1.1)}}
+.scene{animation:sceneReveal .9s ease both, sceneDrift 18s ease-in-out infinite alternate}
+@keyframes sceneDrift{from{background-position:0 0}to{background-position:4% 2%}}
+.campusCat{position:absolute;z-index:7;width:clamp(42px,6vw,76px);display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 5px 5px #263b4933);animation:campusCatHop 3.4s ease-in-out infinite}
+.campusCat svg{width:100%;height:auto;overflow:visible}
+.campusCat small{font:900 clamp(5px,.58vw,8px)/1 Arial,sans-serif;letter-spacing:.12em;color:#fff;background:#28495bbd;padding:3px 5px;border-radius:5px;white-space:nowrap}
+.campusCatAkMoor{left:7%;bottom:17%;animation-delay:-.5s}
+.campusCatBaiBarys{right:7%;bottom:17%;animation-delay:-1.8s}
+.campusCatKymyz{left:48%;bottom:7%;width:clamp(38px,5vw,64px);animation-delay:-2.6s}
+@keyframes campusCatHop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.sceneCaption{z-index:12;max-width:min(50%,570px);background:linear-gradient(90deg,#1b354bc9,#1b354b7a);backdrop-filter:blur(7px);border:1px solid #fff4;padding:clamp(12px,2vw,22px);left:clamp(14px,4vw,54px);bottom:clamp(16px,4vw,38px)}
+.sceneCaption span{display:block;max-height:5.4em;overflow:hidden}
+.chapterCount{z-index:12}
+.landmarkTag{z-index:12}
+.filmGrain{z-index:10}
+.vignette{z-index:11}
+.scene:after{z-index:9}
+.global .campusMapShot>img{filter:saturate(.65) hue-rotate(8deg) brightness(.82)}
+.global .campusMapShot:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(125deg,#1d355f44,#f3d6a333 55%,#fff0d633);mix-blend-mode:screen}
+.global .mapBuildingFocus{filter:drop-shadow(0 0 18px #f4dcaa) drop-shadow(0 12px 9px #243d4566)}
+.global .cultureGermany{transform:scale(1.12);transform-origin:78% 70%}
+@media(max-width:720px){.mapMain{width:29%}.mapBuilding{width:16%}.mapLibrary{left:13%}.mapFaculty{left:88%}.mapGameLab{left:65%}.mapInternational{left:89%}.campusCat{width:42px}.campusCatKymyz{width:36px}.sceneCaption{max-width:68%;bottom:12px}.sceneCaption span{max-height:4.4em}.mapBuildingFocus{transform:translate(-50%,-55%) scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.campusMapShot,.campusCat,.walker,.scene{animation:none!important}.mapBuilding{transition:none}}
