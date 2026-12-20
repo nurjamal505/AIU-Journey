@@ -27,9 +27,9 @@ function buildChapters(student: Student) {
       place: copy?.place ?? milestone.date.toUpperCase(),
       year: milestone.date,
       title: copy?.title ?? milestone.title,
-      copy: copy?.copy ?? milestone.detail,
+      copy: milestone.id === "first-year" ? (copy?.copy ?? milestone.detail) + " В моём профиле также отмечены оценки A+ по Startup: From Idea to Launch, Design Thinking и History of Kyrgyzstan." : (copy?.copy ?? milestone.detail),
       scene: copy?.scene ?? scenes[Math.min(index, scenes.length - 1)],
-      stat: copy?.stat ?? milestone.description,
+      stat: milestone.id === "faculty" ? "156 кредитов · GPA 3.24 · средний балл 82.42" : copy?.stat ?? milestone.description,
       landmark: copy?.landmark ?? milestone.title.toUpperCase(),
     };
   });
