@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Pause, Play, RotateCcw, MapPinned, ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./StoryMode.module.css";
+import { ChibiSvg } from "./Chibi";
 import type { Student } from "@/data/demo";
 
 type Props = {
@@ -80,7 +81,7 @@ export default function StoryMode({ student, onExploreMap }: Props) {
           <div className={styles.sun}/><div className={styles.mountains}/><div className={styles.building}><span>ALA-TOO<br/>INTERNATIONAL<br/>UNIVERSITY</span><i/></div>
           <div className={styles.path}/>
           <div className={styles.sceneDetails}><span>✦</span><span>🌳</span><span>🌸</span><span>🌳</span></div>
-          <div className={styles.walker} key={active}><span>👩🏻‍🎓</span><small>{student.name.split(" ")[0]}</small></div>
+          <div className={styles.walker} key={active}><span><ChibiSvg style="girl" /></span><small>{student.name.split(" ")[0]}</small></div>
           <div className={styles.sceneCaption}><small>{current.year} · {current.place}</small><b>{current.title}</b></div>
           <div className={styles.chapterCount}>{String(active + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}</div>
         </div>
