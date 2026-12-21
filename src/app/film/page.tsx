@@ -57,7 +57,7 @@ export default function FilmPage() {
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
-        <a className={styles.brand} href="/"><span className={styles.seal}>A</span><span><b>AIU JOURNEY</b><small>CINEMATIC STUDENT STORY</small></span></a>
+        <a className={styles.brand} href="/" target="_top"><span className={styles.seal}>A</span><span><b>AIU JOURNEY</b><small>CINEMATIC STUDENT STORY</small></span></a>
         <div className={styles.student}><b>{student.name}</b><small>{student.program}</small></div>
         <a className={styles.back} href="/">Back to journey ↗</a>
       </header>
