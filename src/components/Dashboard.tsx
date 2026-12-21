@@ -6,10 +6,11 @@ import { campusPlaces, memories, students } from "@/data/demo";
 import JourneyWorld from "@/components/JourneyWorld";
 import ShowcaseKiosk from "@/components/ShowcaseKiosk";
 
-type Section = "journey" | "campus" | "achievements" | "grades" | "memories" | "profile" | "settings";
+type Section = "journey" | "film" | "campus" | "achievements" | "grades" | "memories" | "profile" | "settings";
 
 const nav: { id: Section; label: string; icon: typeof Home }[] = [
   { id: "journey", label: "My Journey", icon: Home },
+  { id: "film", label: "Journey Film", icon: Camera },
   { id: "campus", label: "Campus Map", icon: Map },
   { id: "achievements", label: "Achievements", icon: Trophy },
   { id: "grades", label: "My Grades", icon: BookOpen },
@@ -77,8 +78,7 @@ export default function Dashboard() {
   if (!unlocked) {
     return (
       <main className="welcome-screen">
-        <div className="welcome-sky"><span>✦</span><span>♡</span><span>✧</span><span>🌸</span></div>
-        <div className="welcome-card">
+        <div className="welcome-sky"><span>✦</span><span>♡</span><span>✧</span><span>🌸</span></div>        <div className="welcome-card">
           <div className="welcome-logo">AIU <span>JOURNEY</span></div>
           <div className="welcome-mascot">🐱</div>
           <p className="eyebrow">A LITTLE CAMPUS, A BIG STORY</p>
@@ -127,6 +127,14 @@ export default function Dashboard() {
             </button>
           </div>
         </header>
+
+        {section === "film" && <section className="page-card" style={{ padding: 0, overflow: "hidden" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 20px", background: "linear-gradient(110deg,#fff5f7,#f3f0ff)", borderBottom: "1px solid #f0e5ef" }}>
+            <div><strong style={{ color: "#684d72" }}>One student. One connected story.</strong><div style={{ fontSize: 12, color: "#8a7890" }}>Watch the chapters, then explore the campus map and milestones.</div></div>
+            <button className="nav-item" onClick={() => setSection("campus")} style={{ width: "auto", whiteSpace: "nowrap" }}><Map size={16} /> Explore map</button>
+          </div>
+          <iframe title="AIU student journey film" src="/film?embed=1" loading="lazy" style={{ display: "block", width: "100%", height: "min(920px, calc(100vh - 190px))", minHeight: 760, border: 0, background: "#111" }} />
+        </section>}
 
         {section === "journey" && <>
           <section className="hero-row">
