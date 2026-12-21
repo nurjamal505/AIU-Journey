@@ -91,6 +91,7 @@ export default function Dashboard() {
             {message && <p className="form-error" role="alert">{message}</p>}
           </form>
           <button type="button" className="public-showcase-entry" onClick={() => setShowKiosk(true)}><Sparkles size={16}/> Explore the public student showcase <ChevronRight size={16}/></button>
+          <a className="public-showcase-entry" href="/film" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 8, textDecoration: "none" }}>🎬 Watch the cinematic student film <ChevronRight size={16}/></a>
           <div className="demo-hint">Demo prototype · Sample student profile</div>
         </div>
         <div className="welcome-footer">Made with ♡ for your AIU days</div>
